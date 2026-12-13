@@ -35,6 +35,13 @@ export default defineConfig({
   // Désactiver le cache des modules en développement
   build: {
     rollupOptions: {
+      // Pages publiques statiques (accueil, confidentialité, mentions légales) + ancienne application (app.html)
+      input: {
+        index: path.resolve(__dirname, 'index.html'),
+        confidentialite: path.resolve(__dirname, 'confidentialite.html'),
+        'mentions-legales': path.resolve(__dirname, 'mentions-legales.html'),
+        app: path.resolve(__dirname, 'app.html'),
+      },
       output: {
         // Ajouter un hash pour forcer le rechargement
         entryFileNames: 'assets/[name].[hash].js',

@@ -1,0 +1,14 @@
+# Arpet
+
+> Arpet est un logiciel français de gestion pour les artisans et les entreprises du bâtiment : clients, planning, devis, contrats d'entretien et SAV, avec un assistant qui répond à partir des documents de l'entreprise. Il est édité par Confer SAS (Toulouse).
+
+## Pages
+
+- [Accueil](https://www.arpet.ai/) : ce que fait le logiciel, à qui il s'adresse, mise en place.
+- [Politique de confidentialité](https://www.arpet.ai/confidentialite) : données traitées, hébergement, usage des accès Google, droits.
+- [Mentions légales](https://www.arpet.ai/mentions-legales) : éditeur et hébergeur.
+
+## Application
+
+- L'application est à l'adresse https://app.arpet.ai (accès réservé aux entreprises clientes).
+- Contact : contact@arpet.ai

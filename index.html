@@ -1,47 +1,111 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
-    <!-- Favicon -->
+    <title>Arpet, logiciel de gestion pour les artisans du bâtiment</title>
+    <meta
+      name="description"
+      content="Arpet est un logiciel français de gestion pour les artisans et les entreprises du bâtiment : clients, planning, devis, contrats d’entretien et SAV, avec un assistant qui répond à partir de vos documents."
+    />
+    <link rel="canonical" href="https://www.arpet.ai/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    
-    <!-- SEO de base -->
-    <title>Arpet - Assistant IA pour conducteurs de travaux BTP</title>
-    <meta name="description" content="Arpet est l'assistant intelligent qui cherche les réponses dans vos documents techniques, CCTP, CCAG et réglementations BTP. Vous prenez les décisions." />
-    <meta name="keywords" content="BTP, construction, assistant IA, conducteur de travaux, CCTP, CCAG, réglementation, documents techniques" />
-    <meta name="author" content="Arpet" />
-    <meta name="theme-color" content="#FAFAF9" />
-    
-    <!-- URL Canonique -->
-    <link rel="canonical" href="https://arpet.ai/" />
-    
-    <!-- Open Graph (Facebook, LinkedIn) -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://arpet.ai/" />
-    <meta property="og:title" content="Arpet - Assistant IA pour le BTP" />
-    <meta property="og:description" content="Il cherche les réponses, vous prenez les décisions. Assistant intelligent pour conducteurs de travaux." />
-    <meta property="og:image" content="https://arpet.ai/og-image.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:locale" content="fr_FR" />
-    <meta property="og:site_name" content="Arpet" />
-    
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://arpet.ai/" />
-    <meta name="twitter:title" content="Arpet - Assistant IA pour le BTP" />
-    <meta name="twitter:description" content="Il cherche les réponses, vous prenez les décisions. Assistant intelligent pour conducteurs de travaux." />
-    <meta name="twitter:image" content="https://arpet.ai/og-image.png" />
-    
-    <!-- Google Fonts: Lora (Branding) + Instrument Serif (Titres) + Inter (UI) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#F7F5F1" />
 
-    <!-- Privacy-friendly analytics by Plausible -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.arpet.ai/" />
+    <meta property="og:site_name" content="Arpet" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content="Arpet, logiciel de gestion pour les artisans du bâtiment" />
+    <meta
+      property="og:description"
+      content="Clients, planning, devis, contrats d’entretien et SAV dans un seul logiciel, avec un assistant qui répond à partir de vos documents."
+    />
+
+    <link rel="stylesheet" href="/site/site.css" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://www.arpet.ai/#editeur",
+            "name": "Confer SAS",
+            "url": "https://www.confer-sas.fr",
+            "email": "contact@arpet.ai",
+            "address": { "@type": "PostalAddress", "addressLocality": "Toulouse", "addressCountry": "FR" }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://www.arpet.ai/#site",
+            "url": "https://www.arpet.ai/",
+            "name": "Arpet",
+            "inLanguage": "fr-FR",
+            "publisher": { "@id": "https://www.arpet.ai/#editeur" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://www.arpet.ai/#logiciel",
+            "name": "Arpet",
+            "url": "https://www.arpet.ai/",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "inLanguage": "fr-FR",
+            "description": "Logiciel de gestion pour les artisans et les entreprises du bâtiment : clients, planning, devis, contrats d’entretien et SAV, avec un assistant qui répond à partir des documents de l’entreprise.",
+            "audience": { "@type": "BusinessAudience", "audienceType": "Artisans et entreprises du bâtiment" },
+            "publisher": { "@id": "https://www.arpet.ai/#editeur" }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "À quels métiers Arpet s’adresse-t-il ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Arpet s’adresse aux artisans et aux entreprises du bâtiment qui installent, entretiennent et dépannent des équipements : chauffage, climatisation, pompes à chaleur, poêles, photovoltaïque."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Où sont enregistrées les données de mon entreprise ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Les données de votre entreprise sont enregistrées dans une base de données hébergée à Paris. Chaque entreprise ne voit que ses propres données."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Puis-je reprendre mon fichier de clients ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Oui. Arpet importe un fichier Excel ou CSV exporté de votre ancien logiciel, signale les doublons avant l’import et permet de retirer un import."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Arpet fonctionne-t-il avec Pennylane ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Oui. Une entreprise qui utilise Pennylane y retrouve ses clients, ses devis et ses factures d’entretien. Arpet s’utilise aussi sans Pennylane."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Arpet s’utilise-t-il sur tablette et sur téléphone ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Oui. Arpet s’ouvre dans le navigateur d’un ordinateur, d’une tablette ou d’un téléphone, sans installation."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <!-- Mesure d'audience sans cookie (Plausible) -->
     <script async src="https://plausible.io/js/pa-UeZa-i7Ch8fwWU1WKEsJS.js"></script>
     <script>
       window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
@@ -49,7 +113,261 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+
+    <header class="entete">
+      <div class="cadre">
+        <a class="marque" href="/" translate="no">Arpet</a>
+        <nav class="menu" aria-label="Sections de la page">
+          <a href="#fonctions">Fonctions</a>
+          <a href="#assistant">Assistant</a>
+          <a href="#agenda">Agenda Google</a>
+          <a href="#questions">Questions</a>
+        </nav>
+        <div class="actions">
+          <a class="bouton bouton-second" href="https://app.arpet.ai/login">Se connecter</a>
+          <a class="bouton bouton-principal bouton-demo" href="mailto:contact@arpet.ai?subject=Demande%20de%20d%C3%A9monstration%20Arpet">Demander une démonstration</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenu">
+      <section class="hero">
+        <div class="cadre">
+          <h1>Le logiciel de gestion des artisans du bâtiment</h1>
+          <p class="chapeau">
+            <span translate="no">Arpet</span> réunit vos clients, votre planning, vos devis, vos contrats d’entretien et votre SAV.
+            Une entreprise de chauffage et de climatisation du Tarn l’utilise chaque jour, au bureau et sur le terrain.
+          </p>
+          <div class="actions">
+            <a class="bouton bouton-principal" href="mailto:contact@arpet.ai?subject=Demande%20de%20d%C3%A9monstration%20Arpet">Demander une démonstration</a>
+            <a class="bouton bouton-second" href="#fonctions">Voir les fonctions</a>
+          </div>
+
+          <div class="apercu" role="img" aria-label="Aperçu de l’écran d’accueil d’Arpet avec des données fictives : les rendez-vous du jour et la liste de ce qui reste à traiter.">
+            <div class="apercu-barre" aria-hidden="true">
+              <strong>Aujourd’hui</strong>
+              <span>mardi 12 janvier</span>
+              <span>6 rendez-vous</span>
+            </div>
+            <div class="apercu-corps" aria-hidden="true">
+              <div>
+                <h3>Rendez-vous du jour</h3>
+                <ul>
+                  <li class="rdv">
+                    <time>8 h 30</time>
+                    <span class="pastille" style="background: #2d5bc7">PL</span>
+                    <span class="rdv-texte"><b>Entretien poêle à granulés</b> <span class="etat etat-ok">Confirmé</span><small>Mme Lacoste, Albi</small></span>
+                  </li>
+                  <li class="rdv">
+                    <time>9 h 00</time>
+                    <span class="pastille" style="background: #7d7468">MB</span>
+                    <span class="rdv-texte"><b>Pose climatisation, jour 1 sur 2</b> <span class="etat etat-info">Planifié</span><small>SCI des Cordeliers, Gaillac</small></span>
+                  </li>
+                  <li class="rdv">
+                    <time>10 h 15</time>
+                    <span class="pastille" style="background: #2d5bc7">PL</span>
+                    <span class="rdv-texte"><b>Entretien pompe à chaleur</b> <span class="etat etat-info">Planifié</span><small>M. Vidal, Lescure-d’Albigeois</small></span>
+                  </li>
+                  <li class="rdv">
+                    <time>14 h 00</time>
+                    <span class="pastille" style="background: #a86a0e">JD</span>
+                    <span class="rdv-texte"><b>Visite technique</b> <span class="etat etat-attente">À confirmer</span><small>M. et Mme Roussel, Rabastens</small></span>
+                  </li>
+                  <li class="rdv">
+                    <time>16 h 30</time>
+                    <span class="pastille" style="background: #2d5bc7">PL</span>
+                    <span class="rdv-texte"><b>Dépannage chaudière</b> <span class="etat etat-sav">SAV</span><small>M. Ferrand, Lisle-sur-Tarn</small></span>
+                  </li>
+                </ul>
+              </div>
+              <div class="apercu-cote">
+                <h3>À traiter</h3>
+                <ul class="a-traiter">
+                  <li><span>Demandes à rappeler</span><b>3</b></li>
+                  <li><span>Devis sans réponse depuis 21 jours</span><b>5</b></li>
+                  <li><span>Demandes de SAV ouvertes</span><b>2</b></li>
+                  <li><span>Entretiens à planifier ce mois-ci</span><b>14</b></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="fonctions">
+        <div class="cadre">
+          <h2>Ce que fait Arpet</h2>
+          <p class="intro">
+            Chaque information est saisie une fois. Le rendez-vous posé au planning apparaît sur la fiche du client,
+            le devis accepté ouvre le chantier, l’entretien réalisé prépare la facture.
+          </p>
+          <dl class="fonctions">
+            <div>
+              <dt>Clients et équipements</dt>
+              <dd>Une fiche par client avec ses appareils, son contrat, ses interventions, ses devis et l’historique de ce qui a été modifié.</dd>
+            </div>
+            <div>
+              <dt>Planning</dt>
+              <dd>Les rendez-vous de l’équipe à la semaine ou à la journée, avec l’itinéraire de chaque technicien et les rappels par SMS.</dd>
+            </div>
+            <div>
+              <dt>Demandes et devis</dt>
+              <dd>Les demandes reçues, les visites techniques et les devis sont suivis jusqu’à la signature. Un devis de dépannage s’accepte en ligne, par une signature du client.</dd>
+            </div>
+            <div>
+              <dt>Contrats d’entretien</dt>
+              <dd>Les entretiens de l’année sont programmés par secteur. Le technicien remplit le certificat sur place et le client le reçoit par e-mail.</dd>
+            </div>
+            <div>
+              <dt>SAV</dt>
+              <dd>Chaque demande de dépannage est suivie du premier appel à la facture, avec les pièces de l’appareil et le rapport d’intervention.</dd>
+            </div>
+            <div>
+              <dt>Chantiers</dt>
+              <dd>Commandes, jours de pose et procès-verbal de réception, signé en ligne par le client.</dd>
+            </div>
+            <div>
+              <dt>E-mails et SMS</dt>
+              <dd>Les messages partent au nom de votre entreprise : confirmations, rappels de rendez-vous, relances de devis, campagnes.</dd>
+            </div>
+            <div>
+              <dt>Comptabilité</dt>
+              <dd>Arpet échange clients, devis et factures d’entretien avec Pennylane pour les entreprises qui l’utilisent.</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="section" id="assistant">
+        <div class="cadre deux">
+          <div class="texte">
+            <h2>Un assistant qui répond à partir de vos documents</h2>
+            <p>
+              Notices de fabricant, fiches techniques, procédures : l’assistant d’Arpet lit les documents de vos appareils
+              et répond à une question posée en français. Chaque réponse indique le document et la page d’où elle vient.
+            </p>
+            <p>
+              Devant un appareil en panne, le technicien retrouve la référence d’une pièce ou la marche à suivre sans feuilleter la notice.
+            </p>
+          </div>
+          <div class="echange" role="img" aria-label="Exemple d’échange avec l’assistant : une question sur le nettoyage d’un poêle à granulés, et une réponse qui cite la notice et sa page.">
+            <div aria-hidden="true">
+              <p class="question">À quelle fréquence faut-il vider le brasier de ce poêle à granulés ?</p>
+              <p class="reponse">
+                La notice demande de vider et de brosser le brasier tous les deux à trois jours d’utilisation,
+                et de vider le cendrier une fois par semaine.
+              </p>
+              <p class="source">Source : notice d’utilisation du poêle, page 14 (exemple)</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="agenda">
+        <div class="cadre deux">
+          <div class="texte">
+            <h2>Vos rendez-vous dans Google Agenda</h2>
+            <p>
+              Chaque personne de l’équipe peut relier son compte Google à Arpet depuis son profil.
+              Arpet inscrit alors ses rendez-vous dans son agenda Google, les met à jour quand ils sont déplacés
+              et les retire quand ils sont annulés.
+            </p>
+          </div>
+          <div class="texte">
+            <h3>Ce qu’Arpet fait de cet accès</h3>
+            <p>
+              Arpet écrit dans l’agenda les rendez-vous créés dans le logiciel. Il ne lit pas vos autres événements
+              et ne les modifie pas. La liaison se coupe en un clic depuis le profil : l’accès est alors révoqué auprès de Google
+              et supprimé d’Arpet.
+            </p>
+            <p>Le détail figure dans la <a href="/confidentialite#google">politique de confidentialité</a>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="demarrer">
+        <div class="cadre">
+          <h2>Mise en place</h2>
+          <p class="intro">Arpet s’ouvre aux entreprises une par une, avec un accompagnement au démarrage.</p>
+          <ol class="etapes">
+            <li>
+              <h3>Démonstration</h3>
+              <p>Nous vous montrons le logiciel sur des cas de votre métier et nous répondons à vos questions.</p>
+            </li>
+            <li>
+              <h3>Reprise de vos clients</h3>
+              <p>Votre fichier de clients, exporté en Excel ou en CSV, est importé avec un contrôle des doublons.</p>
+            </li>
+            <li>
+              <h3>Réglages de votre entreprise</h3>
+              <p>Identité, équipe, types d’appareils, tarifs d’entretien et modèles de documents se règlent dans les paramètres.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section" id="questions">
+        <div class="cadre">
+          <h2>Questions fréquentes</h2>
+          <div class="questions">
+            <details>
+              <summary>À quels métiers Arpet s’adresse-t-il ?</summary>
+              <p>
+                Arpet s’adresse aux artisans et aux entreprises du bâtiment qui installent, entretiennent et dépannent des équipements :
+                chauffage, climatisation, pompes à chaleur, poêles, photovoltaïque.
+              </p>
+            </details>
+            <details>
+              <summary>Où sont enregistrées les données de mon entreprise ?</summary>
+              <p>
+                Les données de votre entreprise sont enregistrées dans une base de données hébergée à Paris.
+                Chaque entreprise ne voit que ses propres données.
+              </p>
+            </details>
+            <details>
+              <summary>Puis-je reprendre mon fichier de clients ?</summary>
+              <p>
+                Oui. Arpet importe un fichier Excel ou CSV exporté de votre ancien logiciel, signale les doublons avant l’import
+                et permet de retirer un import.
+              </p>
+            </details>
+            <details>
+              <summary>Arpet fonctionne-t-il avec Pennylane ?</summary>
+              <p>
+                Oui. Une entreprise qui utilise Pennylane y retrouve ses clients, ses devis et ses factures d’entretien.
+                Arpet s’utilise aussi sans Pennylane.
+              </p>
+            </details>
+            <details>
+              <summary>Arpet s’utilise-t-il sur tablette et sur téléphone ?</summary>
+              <p>Oui. Arpet s’ouvre dans le navigateur d’un ordinateur, d’une tablette ou d’un téléphone, sans installation.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="appel">
+        <div class="cadre">
+          <h2>Voir Arpet sur un cas de votre entreprise</h2>
+          <p>Écrivez-nous en indiquant votre métier et la taille de votre équipe. Nous vous répondons sous deux jours ouvrés.</p>
+          <div class="actions">
+            <a class="bouton bouton-principal" href="mailto:contact@arpet.ai?subject=Demande%20de%20d%C3%A9monstration%20Arpet">Demander une démonstration</a>
+            <a href="mailto:contact@arpet.ai">contact@arpet.ai</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pied">
+      <div class="cadre">
+        <p><span translate="no">Arpet</span> est édité par Confer SAS, Toulouse.</p>
+        <nav aria-label="Informations légales">
+          <a href="/confidentialite">Politique de confidentialité</a>
+          <a href="/mentions-legales">Mentions légales</a>
+          <a href="mailto:contact@arpet.ai">Contact</a>
+        </nav>
+      </div>
+    </footer>
   </body>
 </html>

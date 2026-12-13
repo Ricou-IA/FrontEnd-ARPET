@@ -1,0 +1,746 @@
+/* Site public d'Arpet (accueil, confidentialité, mentions légales).
+   Feuille écrite à la main, sans Tailwind : trois pages statiques, lues sans JavaScript.
+   Palette et polices reprises de l'application (papier chaud, cuivre réservé aux actions). */
+
+@import '@fontsource-variable/bricolage-grotesque/index.css';
+@import '@fontsource-variable/figtree/index.css';
+
+:root {
+  --papier: #f7f5f1;
+  --blanc: #ffffff;
+  --trait: #e8e4dc;
+  --trait-fort: #ddd7cd;
+  --texte: #1c1915;
+  --texte-2: #5e564c;
+  --cuivre: #c2532b;
+  --cuivre-fonce: #a0421f;
+  --cuivre-pale: #fdf3ee;
+  --info: #2d5bc7;
+  --info-fond: #eaf0fc;
+  --ok: #1e7a4c;
+  --ok-fond: #e5f3eb;
+  --attente: #a86a0e;
+  --attente-fond: #fbf0da;
+  --violet: #7a4bb8;
+  --violet-fond: #f0e9fa;
+  --titres: 'Bricolage Grotesque Variable', 'Segoe UI', system-ui, sans-serif;
+  --courant: 'Figtree Variable', 'Segoe UI', system-ui, sans-serif;
+  --large: 70rem;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--papier);
+  color: var(--texte);
+  font-family: var(--courant);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  caret-color: var(--cuivre);
+}
+
+::selection {
+  background: #f9e1d5;
+  color: #5a2410;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--titres);
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.25rem, 5.4vw, 4rem);
+  letter-spacing: -0.03em;
+}
+
+h2 {
+  font-size: clamp(1.625rem, 3vw, 2.25rem);
+  letter-spacing: -0.022em;
+}
+
+h3 {
+  font-size: 1.125rem;
+  letter-spacing: -0.012em;
+  line-height: 1.3;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--cuivre-fonce);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: #7d3318;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cuivre);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+.cadre {
+  max-width: var(--large);
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.evitement {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  background: var(--blanc);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  z-index: 20;
+}
+
+.evitement:focus {
+  top: 1rem;
+}
+
+/* ---------- En-tête ---------- */
+
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(247, 245, 241, 0.96);
+  border-bottom: 1px solid var(--trait);
+}
+
+.entete .cadre {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  min-height: 4.25rem;
+}
+
+.marque {
+  font-family: var(--titres);
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: -0.03em;
+  color: var(--texte);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.marque:hover {
+  color: var(--texte);
+}
+
+.menu {
+  display: none;
+  gap: 1.5rem;
+  margin-left: 1rem;
+}
+
+.menu a {
+  color: var(--texte-2);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.menu a:hover {
+  color: var(--texte);
+  text-decoration: underline;
+}
+
+.entete .actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.entete .bouton-demo {
+  display: none;
+}
+
+@media (min-width: 52rem) {
+  .menu {
+    display: flex;
+  }
+  .entete .bouton-demo {
+    display: inline-flex;
+  }
+}
+
+/* ---------- Boutons ---------- */
+
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.875rem;
+  padding: 0 1.25rem;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition:
+    background-color 160ms ease-out,
+    border-color 160ms ease-out,
+    transform 160ms ease-out;
+}
+
+.bouton:active {
+  transform: translateY(1px);
+}
+
+.bouton-principal {
+  background: var(--cuivre);
+  color: #fff;
+}
+
+.bouton-principal:hover {
+  background: var(--cuivre-fonce);
+  color: #fff;
+}
+
+.bouton-second {
+  background: var(--blanc);
+  color: var(--texte);
+  border-color: var(--trait-fort);
+}
+
+.bouton-second:hover {
+  border-color: #a39a8e;
+  color: var(--texte);
+}
+
+/* ---------- Premier écran ---------- */
+
+.hero {
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(3rem, 6vw, 5rem);
+}
+
+.hero h1 {
+  max-width: 17ch;
+}
+
+.hero .chapeau {
+  margin-top: 1.25rem;
+  max-width: 58ch;
+  font-size: 1.1875rem;
+  color: var(--texte-2);
+}
+
+.hero .actions {
+  margin-top: 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (max-width: 30rem) {
+  .hero .actions .bouton {
+    width: 100%;
+  }
+}
+
+/* ---------- Aperçu de l'application (HTML, données fictives) ---------- */
+
+.apercu {
+  margin-top: clamp(2rem, 5vw, 3.25rem);
+  background: var(--blanc);
+  border: 1px solid var(--trait);
+  border-radius: 14px;
+  box-shadow: 0 18px 40px -24px rgba(28, 25, 21, 0.35);
+  overflow: hidden;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.apercu-barre {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  background: #fcfbf9;
+  border-bottom: 1px solid var(--trait);
+  color: var(--texte-2);
+}
+
+.apercu-barre strong {
+  font-family: var(--titres);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  color: var(--texte);
+}
+
+.apercu-barre span:last-child {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.apercu-corps {
+  display: grid;
+}
+
+@media (min-width: 52rem) {
+  .apercu-corps {
+    grid-template-columns: 1.7fr 1fr;
+  }
+  .apercu-cote {
+    border-left: 1px solid var(--trait);
+    border-top: 0;
+  }
+}
+
+.apercu h3 {
+  font-family: var(--courant);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--texte-2);
+  padding: 1rem 1.25rem 0.5rem;
+}
+
+.apercu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0.5rem;
+}
+
+.rdv {
+  display: grid;
+  grid-template-columns: 3.75rem 2rem 1fr;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.625rem 1.25rem;
+  border-top: 1px solid #f0ede7;
+}
+
+
+.rdv time {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--texte-2);
+}
+
+.pastille {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.rdv-texte {
+  min-width: 0;
+}
+
+.rdv-texte b {
+  font-weight: 600;
+}
+
+.rdv-texte small {
+  display: block;
+  color: var(--texte-2);
+  font-size: 0.875rem;
+}
+
+.etat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-left: 0.5rem;
+  padding: 0.0625rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.etat::before {
+  content: '';
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.etat-info {
+  color: var(--info);
+  background: var(--info-fond);
+}
+.etat-ok {
+  color: var(--ok);
+  background: var(--ok-fond);
+}
+.etat-attente {
+  color: var(--attente);
+  background: var(--attente-fond);
+}
+.etat-sav {
+  color: var(--violet);
+  background: var(--violet-fond);
+}
+
+.apercu-cote {
+  border-top: 1px solid var(--trait);
+  background: #fcfbf9;
+}
+
+.a-traiter li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.625rem 1.25rem;
+  border-top: 1px solid #f0ede7;
+}
+
+.a-traiter b {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+/* ---------- Sections ---------- */
+
+.section {
+  padding: clamp(3rem, 7vw, 5.5rem) 0;
+  border-top: 1px solid var(--trait);
+}
+
+.section > .cadre > .intro {
+  margin-top: 1rem;
+  max-width: 62ch;
+  color: var(--texte-2);
+}
+
+.fonctions {
+  margin: 2.5rem 0 0;
+  display: grid;
+  gap: 0 3rem;
+}
+
+@media (min-width: 52rem) {
+  .fonctions {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.fonctions div {
+  padding: 1.125rem 0;
+  border-top: 1px solid var(--trait-fort);
+}
+
+.fonctions dt {
+  font-family: var(--titres);
+  font-weight: 600;
+  font-size: 1.125rem;
+  letter-spacing: -0.012em;
+}
+
+.fonctions dd {
+  margin: 0.25rem 0 0;
+  color: var(--texte-2);
+  max-width: 52ch;
+}
+
+.deux {
+  display: grid;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (min-width: 56rem) {
+  .deux {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+}
+
+.deux p + p {
+  margin-top: 1rem;
+}
+
+.deux .texte p {
+  color: var(--texte-2);
+  max-width: 56ch;
+}
+
+.deux .texte h2 + p {
+  margin-top: 1rem;
+}
+
+.echange {
+  background: var(--blanc);
+  border: 1px solid var(--trait);
+  border-radius: 14px;
+  padding: 1.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.echange .question {
+  background: var(--papier);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+}
+
+.echange .reponse {
+  margin-top: 1rem;
+  padding: 0 0.25rem;
+}
+
+.echange .source {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--trait);
+  color: var(--texte-2);
+  font-size: 0.875rem;
+}
+
+.etapes {
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: etape;
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 52rem) {
+  .etapes {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+  }
+}
+
+.etapes li {
+  counter-increment: etape;
+  border-top: 2px solid var(--texte);
+  padding-top: 1rem;
+}
+
+.etapes li::before {
+  content: counter(etape);
+  font-family: var(--titres);
+  font-weight: 600;
+  font-size: 1.5rem;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.etapes p {
+  margin-top: 0.375rem;
+  color: var(--texte-2);
+}
+
+.questions {
+  margin-top: 2rem;
+  max-width: 48rem;
+  border-bottom: 1px solid var(--trait-fort);
+}
+
+.questions details {
+  border-top: 1px solid var(--trait-fort);
+}
+
+.questions summary {
+  cursor: pointer;
+  padding: 1rem 0;
+  min-height: 2.75rem;
+  font-family: var(--titres);
+  font-weight: 600;
+  font-size: 1.125rem;
+  letter-spacing: -0.012em;
+}
+
+.questions summary:hover {
+  color: var(--cuivre-fonce);
+}
+
+.questions details p {
+  padding: 0 0 1.25rem;
+  color: var(--texte-2);
+  max-width: 62ch;
+}
+
+.appel {
+  background: var(--texte);
+  color: #f7f5f1;
+  padding: clamp(3rem, 7vw, 5rem) 0;
+}
+
+.appel p {
+  margin-top: 1rem;
+  max-width: 56ch;
+  color: #ddd7cd;
+}
+
+.appel .actions {
+  margin-top: 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: center;
+}
+
+.appel a:not(.bouton) {
+  color: #f2c2ab;
+}
+
+.appel :focus-visible {
+  outline-color: #f2c2ab;
+}
+
+/* ---------- Pied ---------- */
+
+.pied {
+  padding: 2.5rem 0 3rem;
+  color: var(--texte-2);
+  font-size: 0.9375rem;
+  border-top: 1px solid var(--trait);
+}
+
+.pied .cadre {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  justify-content: space-between;
+}
+
+.pied nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+
+.pied a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+/* ---------- Pages de texte (confidentialité, mentions légales) ---------- */
+
+.page-texte {
+  padding: clamp(2.5rem, 6vw, 4rem) 0 clamp(3rem, 7vw, 5rem);
+}
+
+.page-texte .colonne {
+  max-width: 44rem;
+}
+
+.page-texte h1 {
+  font-size: clamp(2rem, 4.5vw, 3rem);
+}
+
+.page-texte .date {
+  margin-top: 0.75rem;
+  color: var(--texte-2);
+}
+
+.page-texte h2 {
+  font-size: 1.5rem;
+  margin-top: 3rem;
+}
+
+.page-texte h3 {
+  margin-top: 1.75rem;
+}
+
+.page-texte p,
+.page-texte ul,
+.page-texte table {
+  margin-top: 1rem;
+}
+
+.page-texte ul {
+  padding-left: 1.25rem;
+}
+
+.page-texte li + li {
+  margin-top: 0.375rem;
+}
+
+.page-texte table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.page-texte th,
+.page-texte td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.75rem 0.75rem 0.75rem 0;
+  border-top: 1px solid var(--trait-fort);
+}
+
+.page-texte th {
+  font-weight: 600;
+}
+
+.page-texte tbody th {
+  width: 32%;
+}
+
+.defilant {
+  overflow-x: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .bouton {
+    transition: none;
+  }
+}
+
+@media (max-width: 30rem) {
+  .apercu-barre {
+    white-space: nowrap;
+  }
+  .apercu-barre span:last-child {
+    display: none;
+  }
+  .rdv-texte .etat {
+    margin-left: 0;
+  }
+}
