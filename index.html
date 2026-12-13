@@ -98,6 +98,14 @@
                   "@type": "Answer",
                   "text": "Oui. Arpet s’ouvre dans le navigateur d’un ordinateur, d’une tablette ou d’un téléphone, sans installation."
                 }
+              },
+              {
+                "@type": "Question",
+                "name": "Arpet se relie-t-il à Google Agenda ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Oui, si vous le souhaitez. Chaque personne peut relier son agenda Google depuis son profil : Arpet y inscrit ses rendez-vous, sans lire ses autres événements."
+                }
               }
             ]
           }
@@ -119,9 +127,8 @@
       <div class="cadre">
         <a class="marque" href="/" translate="no">Arpet</a>
         <nav class="menu" aria-label="Sections de la page">
-          <a href="#fonctions">Fonctions</a>
-          <a href="#assistant">Assistant</a>
-          <a href="#agenda">Agenda Google</a>
+          <a href="#fonctions">Modules</a>
+          <a href="#demarrer">Mise en place</a>
           <a href="#questions">Questions</a>
         </nav>
         <div class="actions">
@@ -141,7 +148,7 @@
           </p>
           <div class="actions">
             <a class="bouton bouton-principal" href="mailto:contact@arpet.ai?subject=Demande%20de%20d%C3%A9monstration%20Arpet">Demander une démonstration</a>
-            <a class="bouton bouton-second" href="#fonctions">Voir les fonctions</a>
+            <a class="bouton bouton-second" href="#fonctions">Voir les modules</a>
           </div>
 
           <div class="apercu" role="img" aria-label="Aperçu de l’écran d’accueil d’Arpet avec des données fictives : les rendez-vous du jour et la liste de ce qui reste à traiter.">
@@ -197,91 +204,56 @@
 
       <section class="section" id="fonctions">
         <div class="cadre">
-          <h2>Ce que fait Arpet</h2>
+          <h2>Les modules d’Arpet</h2>
           <p class="intro">
-            Chaque information est saisie une fois. Le rendez-vous posé au planning apparaît sur la fiche du client,
-            le devis accepté ouvre le chantier, l’entretien réalisé prépare la facture.
+            Chaque module répond à un problème précis du quotidien. Une entreprise active ceux dont elle a besoin.
           </p>
-          <dl class="fonctions">
-            <div>
-              <dt>Clients et équipements</dt>
-              <dd>Une fiche par client avec ses appareils, son contrat, ses interventions, ses devis et l’historique de ce qui a été modifié.</dd>
+          <div class="modules">
+            <div class="module">
+              <h3>Clients et équipements</h3>
+              <p class="douleur"><span>Le problème</span>L’historique d’un client est dispersé entre un classeur, un tableur et la mémoire de celui qui est passé chez lui.</p>
+              <p class="reponse-module"><span>Avec Arpet</span>Une fiche par client réunit ses appareils, son contrat, ses interventions, ses devis et ses documents. Le logiciel garde la trace de qui a modifié quoi, et quand.</p>
             </div>
-            <div>
-              <dt>Planning</dt>
-              <dd>Les rendez-vous de l’équipe à la semaine ou à la journée, avec l’itinéraire de chaque technicien et les rappels par SMS.</dd>
+            <div class="module">
+              <h3>Planning</h3>
+              <p class="douleur"><span>Le problème</span>Un rendez-vous déplacé au téléphone n’arrive pas jusqu’au technicien, qui se présente à la mauvaise heure.</p>
+              <p class="reponse-module"><span>Avec Arpet</span>Toute l’équipe voit le même planning, à jour. Chaque technicien a sa journée et son itinéraire, le client reçoit un rappel par SMS, et les rendez-vous peuvent s’inscrire dans l’agenda Google de chacun.</p>
             </div>
-            <div>
-              <dt>Demandes et devis</dt>
-              <dd>Les demandes reçues, les visites techniques et les devis sont suivis jusqu’à la signature. Un devis de dépannage s’accepte en ligne, par une signature du client.</dd>
+            <div class="module">
+              <h3>Demandes et devis</h3>
+              <p class="douleur"><span>Le problème</span>Un devis envoyé reste sans réponse et personne ne pense à relancer.</p>
+              <p class="reponse-module"><span>Avec Arpet</span>Chaque demande est suivie du premier appel à la signature. Les devis sans réponse depuis trois semaines ressortent dans la liste de ce qui reste à traiter.</p>
             </div>
-            <div>
-              <dt>Contrats d’entretien</dt>
-              <dd>Les entretiens de l’année sont programmés par secteur. Le technicien remplit le certificat sur place et le client le reçoit par e-mail.</dd>
+            <div class="module">
+              <h3>Contrats d’entretien</h3>
+              <p class="douleur"><span>Le problème</span>Les entretiens de l’année se planifient un par un, et certains clients sous contrat sont oubliés.</p>
+              <p class="reponse-module"><span>Avec Arpet</span>Les entretiens sont programmés par secteur et le reste à faire de l’année se lit d’un coup d’œil. Le technicien remplit le certificat sur place, sur sa tablette.</p>
             </div>
-            <div>
-              <dt>SAV</dt>
-              <dd>Chaque demande de dépannage est suivie du premier appel à la facture, avec les pièces de l’appareil et le rapport d’intervention.</dd>
+            <div class="module">
+              <h3>SAV</h3>
+              <p class="douleur"><span>Le problème</span>Une demande de dépannage notée sur un papier se perd, et le client rappelle trois jours plus tard.</p>
+              <p class="reponse-module"><span>Avec Arpet</span>Chaque demande est enregistrée avec son urgence et suivie jusqu’à la facture : devis, pièces à commander, intervention, rapport remis au client.</p>
             </div>
-            <div>
-              <dt>Chantiers</dt>
-              <dd>Commandes, jours de pose et procès-verbal de réception, signé en ligne par le client.</dd>
+            <div class="module">
+              <h3>Chantiers</h3>
+              <p class="douleur"><span>Le problème</span>La pose est planifiée alors que le matériel n’est pas arrivé.</p>
+              <p class="reponse-module"><span>Avec Arpet</span>Commandes et réceptions sont suivies par chantier. Une pose reste signalée comme provisoire tant que le matériel n’est pas reçu, et le client signe le procès-verbal de réception en ligne.</p>
             </div>
-            <div>
-              <dt>E-mails et SMS</dt>
-              <dd>Les messages partent au nom de votre entreprise : confirmations, rappels de rendez-vous, relances de devis, campagnes.</dd>
+            <div class="module">
+              <h3>E-mails et SMS</h3>
+              <p class="douleur"><span>Le problème</span>Confirmer, rappeler, relancer : ces messages sont écrits à la main, quand quelqu’un en a le temps.</p>
+              <p class="reponse-module"><span>Avec Arpet</span>Confirmations, rappels de rendez-vous et relances de devis partent seuls, au nom de votre entreprise et avec vos textes.</p>
             </div>
-            <div>
-              <dt>Comptabilité</dt>
-              <dd>Arpet échange clients, devis et factures d’entretien avec Pennylane pour les entreprises qui l’utilisent.</dd>
+            <div class="module">
+              <h3>Assistant</h3>
+              <p class="douleur"><span>Le problème</span>Devant un appareil en panne, trouver une référence de pièce oblige à feuilleter la notice.</p>
+              <p class="reponse-module"><span>Avec Arpet</span>L’assistant lit les notices et les fiches techniques de vos appareils. Il répond à une question posée en français et indique le document et la page d’où vient sa réponse.</p>
             </div>
-          </dl>
-        </div>
-      </section>
-
-      <section class="section" id="assistant">
-        <div class="cadre deux">
-          <div class="texte">
-            <h2>Un assistant qui répond à partir de vos documents</h2>
-            <p>
-              Notices de fabricant, fiches techniques, procédures : l’assistant d’Arpet lit les documents de vos appareils
-              et répond à une question posée en français. Chaque réponse indique le document et la page d’où elle vient.
-            </p>
-            <p>
-              Devant un appareil en panne, le technicien retrouve la référence d’une pièce ou la marche à suivre sans feuilleter la notice.
-            </p>
-          </div>
-          <div class="echange" role="img" aria-label="Exemple d’échange avec l’assistant : une question sur le nettoyage d’un poêle à granulés, et une réponse qui cite la notice et sa page.">
-            <div aria-hidden="true">
-              <p class="question">À quelle fréquence faut-il vider le brasier de ce poêle à granulés ?</p>
-              <p class="reponse">
-                La notice demande de vider et de brosser le brasier tous les deux à trois jours d’utilisation,
-                et de vider le cendrier une fois par semaine.
-              </p>
-              <p class="source">Source : notice d’utilisation du poêle, page 14 (exemple)</p>
+            <div class="module">
+              <h3>Comptabilité</h3>
+              <p class="douleur"><span>Le problème</span>Le même devis et la même facture sont saisis deux fois, dans l’outil de gestion puis en comptabilité.</p>
+              <p class="reponse-module"><span>Avec Arpet</span>Arpet échange clients, devis et factures d’entretien avec Pennylane. Il s’utilise aussi sans Pennylane.</p>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="agenda">
-        <div class="cadre deux">
-          <div class="texte">
-            <h2>Vos rendez-vous dans Google Agenda</h2>
-            <p>
-              Chaque personne de l’équipe peut relier son compte Google à Arpet depuis son profil.
-              Arpet inscrit alors ses rendez-vous dans son agenda Google, les met à jour quand ils sont déplacés
-              et les retire quand ils sont annulés.
-            </p>
-          </div>
-          <div class="texte">
-            <h3>Ce qu’Arpet fait de cet accès</h3>
-            <p>
-              Arpet écrit dans l’agenda les rendez-vous créés dans le logiciel. Il ne lit pas vos autres événements
-              et ne les modifie pas. La liaison se coupe en un clic depuis le profil : l’accès est alors révoqué auprès de Google
-              et supprimé d’Arpet.
-            </p>
-            <p>Le détail figure dans la <a href="/confidentialite#google">politique de confidentialité</a>.</p>
           </div>
         </div>
       </section>
@@ -342,6 +314,13 @@
             <details>
               <summary>Arpet s’utilise-t-il sur tablette et sur téléphone ?</summary>
               <p>Oui. Arpet s’ouvre dans le navigateur d’un ordinateur, d’une tablette ou d’un téléphone, sans installation.</p>
+            </details>
+            <details>
+              <summary>Arpet se relie-t-il à Google Agenda ?</summary>
+              <p>
+                Oui, si vous le souhaitez. Chaque personne peut relier son agenda Google depuis son profil : Arpet y inscrit ses rendez-vous,
+                sans lire ses autres événements. Le détail figure dans la <a href="/confidentialite#google">politique de confidentialité</a>.
+              </p>
             </details>
           </div>
         </div>
