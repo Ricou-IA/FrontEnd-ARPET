@@ -1,6 +1,24 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import path from 'path'
+import fs from 'fs'
+
+// Pages publiques statiques produites par site/generer.mjs, plus l'ancienne application (app.html).
+function pagesDuSite(): Record<string, string> {
+  const pages: Record<string, string> = {
+    index: path.resolve(__dirname, 'index.html'),
+    confidentialite: path.resolve(__dirname, 'confidentialite.html'),
+    'mentions-legales': path.resolve(__dirname, 'mentions-legales.html'),
+    app: path.resolve(__dirname, 'app.html'),
+  }
+  const dossier = path.resolve(__dirname, 'modules')
+  if (fs.existsSync(dossier)) {
+    for (const f of fs.readdirSync(dossier)) {
+      if (f.endsWith('.html')) pages[`modules/${f.replace(/\.html$/, '')}`] = path.join(dossier, f)
+    }
+  }
+  return pages
+}
 
 export default defineConfig({
   plugins: [react()],
@@ -35,13 +53,7 @@ export default defineConfig({
   // Désactiver le cache des modules en développement
   build: {
     rollupOptions: {
-      // Pages publiques statiques (accueil, confidentialité, mentions légales) + ancienne application (app.html)
-      input: {
-        index: path.resolve(__dirname, 'index.html'),
-        confidentialite: path.resolve(__dirname, 'confidentialite.html'),
-        'mentions-legales': path.resolve(__dirname, 'mentions-legales.html'),
-        app: path.resolve(__dirname, 'app.html'),
-      },
+      input: pagesDuSite(),
       output: {
         // Ajouter un hash pour forcer le rechargement
         entryFileNames: 'assets/[name].[hash].js',

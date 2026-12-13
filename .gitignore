@@ -49,3 +49,9 @@ yarn-error.log*
 
 
 
+
+# Pages du site public, produites par site/generer.mjs
+/index.html
+/confidentialite.html
+/mentions-legales.html
+/modules/

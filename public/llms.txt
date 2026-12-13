@@ -1,10 +1,20 @@
 # Arpet
 
-> Arpet est un logiciel français de gestion pour les artisans et les entreprises du bâtiment : clients, planning, devis, contrats d'entretien et SAV. L'intelligence artificielle n'y est pas un module à part : elle augmente chaque module (lecture des notices, des offres de prix, aide à la rédaction). Il est édité par Confer SAS (Toulouse).
+> Arpet est un logiciel français de gestion pour les artisans et les entreprises du bâtiment : clients, planning, devis et chantiers dans un socle commun, des modules par métier, et l'intelligence artificielle intégrée à chacun. Il est édité par Confer SAS (Toulouse).
 
 ## Pages
 
-- [Accueil](https://www.arpet.ai/) : ce que fait le logiciel, à qui il s'adresse, mise en place.
+- [Accueil](https://www.arpet.ai/) : le socle (clients, planning, devis, chantiers), l'intelligence artificielle, les connecteurs, la mise en place.
+- [Module Entretiens et contrats](https://www.arpet.ai/modules/entretiens-contrats) : Le module programme les entretiens de l'année, remplit les journées des techniciens et suit chaque dépannage jusqu'à la facture.
+- [Module Communication](https://www.arpet.ai/modules/communication) : Le module envoie les confirmations, les rappels et les relances au nom de votre entreprise, avec vos textes et vos couleurs.
+- [Module Solaire](https://www.arpet.ai/modules/solaire) : Le module chiffre la production, l'autoconsommation et la rentabilité d'une installation, pendant le rendez-vous.
+- [Module Thermique](https://www.arpet.ai/modules/thermique) : Le module calcule les déperditions d'un logement pièce par pièce et en déduit la puissance de la pompe à chaleur.
+- [Module Climatisation](https://www.arpet.ai/modules/climatisation) : Le module calcule la puissance nécessaire dans chaque pièce et prépare le devis avec les unités de votre catalogue.
+- [Module Fumisterie](https://www.arpet.ai/modules/fumisterie) : Le module établit la liste chiffrée des pièces d'un conduit à partir de quelques cotes, et joint un plan coté au devis.
+- [Module Boutique](https://www.arpet.ai/modules/boutique) : Le module réunit le catalogue, les commandes et les livraisons de votre boutique en ligne.
+- [Module Visibilité locale](https://www.arpet.ai/modules/visibilite-locale) : Le module mesure où votre entreprise apparaît dans les recherches locales, et comment cela évolue.
+- [Module Tâches récurrentes](https://www.arpet.ai/modules/taches-recurrentes) : Le module affiche les tâches du jour sur un écran d'atelier et garde la preuve de ce qui a été fait.
+- [Module DPE du logement](https://www.arpet.ai/modules/dpe) : Le module retrouve le diagnostic de performance énergétique du logement à partir de l'adresse du client.
 - [Politique de confidentialité](https://www.arpet.ai/confidentialite) : données traitées, hébergement, usage des accès Google, droits.
 - [Mentions légales](https://www.arpet.ai/mentions-legales) : éditeur et hébergeur.
 

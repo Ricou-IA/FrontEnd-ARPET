@@ -1,0 +1,208 @@
+// Contenu du site public d'Arpet.
+// Le découpage suit le catalogue de l'application (src/lib/modules.js du dépôt de l'application) :
+// un SOCLE toujours inclus, des MODULES activables, des CONNECTEURS (Pennylane, Google Agenda).
+// L'intelligence artificielle n'est pas un module : elle renforce le socle et les modules (champ `ia`).
+
+export const SITE = 'https://www.arpet.ai'
+export const APP = 'https://app.arpet.ai/login'
+export const DEMO = 'mailto:contact@arpet.ai?subject=Demande%20de%20d%C3%A9monstration%20Arpet'
+
+/** Modules présentés sur le site, dans l'ordre du menu. */
+export const MODULES = [
+  {
+    slug: 'entretiens-contrats',
+    nom: 'Entretiens et contrats',
+    court: 'Contrats, tournées, certificats et SAV',
+    titre: 'Contrats d’entretien, tournées et SAV',
+    chapeau:
+      'Le module programme les entretiens de l’année, remplit les journées des techniciens et suit chaque dépannage jusqu’à la facture.',
+    probleme:
+      'Les entretiens se planifient un par un, au téléphone. Des clients sous contrat sont oubliés, et une demande de dépannage notée sur un papier se perd.',
+    fonctions: [
+      ['Contrats', 'Le prix se calcule selon la zone et le type d’appareil. La proposition part par e-mail et le client la signe en ligne.'],
+      ['Programmation de l’année', 'Les contrats sont regroupés par secteur. Ce qui est fait, planifié et à planifier se lit sur un seul écran.'],
+      ['Tournées', 'Chaque journée se remplit en comptant les trajets et le temps de travail de chaque appareil.'],
+      ['Certificat d’entretien', 'Le technicien le remplit sur sa tablette, le client signe sur place et reçoit le document par e-mail.'],
+      ['SAV', 'Chaque demande est enregistrée avec son urgence : devis accepté en ligne, pièces à commander, intervention, rapport remis au client.'],
+      ['Facturation', 'La facture d’un entretien réalisé se prépare en un clic, avec les lignes et les prix du contrat.'],
+    ],
+    ia: 'Devant un appareil en panne, l’IA cherche la référence de la pièce ou la marche à suivre dans la notice du fabricant, et cite la page.',
+  },
+  {
+    slug: 'communication',
+    nom: 'Communication',
+    court: 'E-mails, SMS et campagnes',
+    titre: 'E-mails et SMS envoyés à vos clients',
+    chapeau:
+      'Le module envoie les confirmations, les rappels et les relances au nom de votre entreprise, avec vos textes et vos couleurs.',
+    probleme:
+      'Confirmer un rendez-vous, rappeler la veille, relancer un devis : ces messages sont écrits à la main, quand quelqu’un en a le temps.',
+    fonctions: [
+      ['E-mails automatiques', 'Confirmation de rendez-vous, proposition de contrat, procès-verbal, facture : chaque e-mail part au bon moment, avec un texte que vous pouvez modifier.'],
+      ['Rappels par SMS', 'Le client reçoit un rappel de son rendez-vous, la veille ou en début de semaine.'],
+      ['Relances', 'Un nouveau prospect est accueilli, un devis sans réponse est relancé après le délai que vous fixez.'],
+      ['Campagnes', 'Un message part vers un groupe de clients choisi par critères : type d’appareil, secteur, contrat.'],
+      ['Votre identité', 'Les e-mails portent votre logo, vos couleurs et partent de votre adresse.'],
+    ],
+    ia: 'L’IA propose une première rédaction de vos campagnes, que vous relisez et corrigez avant l’envoi.',
+  },
+  {
+    slug: 'solaire',
+    nom: 'Solaire',
+    court: 'Étude de rentabilité photovoltaïque',
+    titre: 'Étude photovoltaïque chez le client',
+    chapeau:
+      'Le module chiffre la production, l’autoconsommation et la rentabilité d’une installation, pendant le rendez-vous.',
+    probleme:
+      'Chiffrer la rentabilité d’une installation demande un tableur et une soirée. Le client attend son étude plusieurs jours.',
+    fonctions: [
+      ['Trois étapes', 'L’adresse et le toit, la consommation du foyer, puis les résultats.'],
+      ['Production estimée', 'Elle se calcule à partir des données d’ensoleillement PVGIS de la Commission européenne, pour l’orientation et la pente du toit.'],
+      ['Puissances comparées', 'Les paliers de 3, 6 et 9 kWc sont comparés, avec celui qui convient le mieux à la consommation du client.'],
+      ['Étude en PDF', 'Le client repart avec une étude à vos couleurs, à laquelle se joignent les fiches techniques du matériel.'],
+      ['Hypothèses prudentes', 'L’électricité produite en trop n’est jamais comptée en euros dans la rentabilité.'],
+    ],
+  },
+  {
+    slug: 'thermique',
+    nom: 'Thermique',
+    court: 'Déperditions et dimensionnement de pompe à chaleur',
+    titre: 'Déperditions et dimensionnement d’une pompe à chaleur',
+    chapeau:
+      'Le module calcule les déperditions d’un logement pièce par pièce et en déduit la puissance de la pompe à chaleur.',
+    probleme:
+      'Une pompe à chaleur choisie « à la surface » est souvent trop puissante ou trop juste. Le client n’a aucun document qui justifie le choix.',
+    fonctions: [
+      ['Pièce par pièce', 'Le calcul suit la norme EN 12831 : parois, vitrages, ventilation, température extérieure de base.'],
+      ['Dimensionnement', 'La puissance de la pompe à chaleur et sa consommation annuelle estimée découlent du calcul.'],
+      ['Rapport en PDF', 'Le client reçoit un rapport lisible, avec le détail par pièce.'],
+      ['Étude conservée', 'L’étude remise au client reste enregistrée telle qu’elle lui a été donnée.'],
+    ],
+  },
+  {
+    slug: 'climatisation',
+    nom: 'Climatisation',
+    court: 'Du relevé des pièces au devis',
+    titre: 'Dimensionnement d’une climatisation, jusqu’au devis',
+    chapeau: 'Le module calcule la puissance nécessaire dans chaque pièce et prépare le devis avec les unités de votre catalogue.',
+    probleme:
+      'Les unités se choisissent pièce par pièce sur un carnet, puis tout est ressaisi dans le devis.',
+    fonctions: [
+      ['Relevé des pièces', 'Surface, exposition et vitrage de chaque pièce à climatiser.'],
+      ['Puissance par pièce', 'Le module propose un mono-split ou un multi-split selon le nombre de pièces et les liaisons.'],
+      ['Devis prérempli', 'Les unités, le groupe extérieur et les liaisons arrivent dans le devis, aux prix de votre catalogue.'],
+    ],
+  },
+  {
+    slug: 'fumisterie',
+    nom: 'Fumisterie',
+    court: 'Métré des conduits de fumée',
+    titre: 'Métré assisté des conduits de fumée',
+    chapeau: 'Le module établit la liste chiffrée des pièces d’un conduit à partir de quelques cotes, et joint un plan coté au devis.',
+    probleme:
+      'Lister à la main les éléments d’un conduit prend du temps. Une pièce oubliée dans le devis est une pièce offerte au client.',
+    fonctions: [
+      ['Relevé en quelques cotes', 'Type de pose, hauteurs, traversées, diamètre : le relevé tient sur un écran.'],
+      ['Liste des pièces', 'Chaque élément est repris du tarif du fabricant, avec sa référence et son prix.'],
+      ['Plan coté', 'Une coupe cotée du conduit est jointe au devis.'],
+      ['Règles de l’art', 'Les points à vérifier (hauteur de sortie, écart au feu) sont signalés avec le texte qui s’applique.'],
+      ['Rien n’est deviné', 'Une pièce absente du tarif est marquée « à chiffrer », jamais remplacée par une autre.'],
+    ],
+  },
+  {
+    slug: 'boutique',
+    nom: 'Boutique',
+    court: 'Commandes de votre boutique en ligne',
+    titre: 'Les commandes de votre boutique en ligne',
+    chapeau: 'Le module réunit le catalogue, les commandes et les livraisons de votre boutique en ligne.',
+    probleme:
+      'Les commandes de la boutique arrivent par e-mail et se suivent à part, loin du planning et des fiches des clients.',
+    fonctions: [
+      ['Catalogue', 'Produits, prix, photos et frais d’expédition se règlent au même endroit.'],
+      ['Commandes', 'Chaque commande avance sur un tableau, de la préparation à la livraison.'],
+      ['Livraisons', 'Les livraisons sur palette s’organisent par secteur et par jour.'],
+    ],
+  },
+  {
+    slug: 'visibilite-locale',
+    nom: 'Visibilité locale',
+    court: 'Votre position sur Google, commune par commune',
+    titre: 'Votre position sur Google, commune par commune',
+    chapeau: 'Le module mesure où votre entreprise apparaît dans les recherches locales, et comment cela évolue.',
+    probleme:
+      'Savoir si l’entreprise ressort sur Google dans les communes voisines oblige à faire les recherches une par une.',
+    fonctions: [
+      ['Position par commune', 'Pour chaque mot-clé, la position de votre fiche d’établissement est relevée commune par commune ou sur un quadrillage.'],
+      ['Listes de mots-clés', 'Vos recherches importantes sont suivies ensemble et comparées d’un relevé à l’autre.'],
+      ['Recherches sur votre site', 'En reliant la Search Console de votre site, vous lisez les requêtes qui amènent des visiteurs.'],
+    ],
+  },
+  {
+    slug: 'taches-recurrentes',
+    nom: 'Tâches récurrentes',
+    court: 'Contrôles d’atelier, avec une borne',
+    titre: 'Tâches récurrentes et borne d’atelier',
+    chapeau: 'Le module affiche les tâches du jour sur un écran d’atelier et garde la preuve de ce qui a été fait.',
+    probleme:
+      'Les contrôles et nettoyages réguliers sont notés sur une feuille. Personne ne sait ce qui est en retard, ni qui a fait quoi.',
+    fonctions: [
+      ['Tâches à fréquence', 'Chaque machine ou zone a ses tâches, à faire certains jours ou tous les N jours.'],
+      ['Borne d’atelier', 'Un écran affiche ce qui est dû. L’opérateur valide avec son prénom et son code.'],
+      ['Suivi', 'Le responsable voit les retards et reçoit un résumé par e-mail chaque soir.'],
+      ['Registre', 'L’historique s’exporte en PDF. Il ne peut pas être modifié après coup.'],
+    ],
+  },
+  {
+    slug: 'dpe',
+    nom: 'DPE du logement',
+    court: 'Le logement du client avant la visite',
+    titre: 'Le DPE du logement, sur la fiche du client',
+    chapeau: 'Le module retrouve le diagnostic de performance énergétique du logement à partir de l’adresse du client.',
+    probleme:
+      'Avant une visite, on ne sait rien du logement : ni son isolation, ni son chauffage, ni son étiquette énergie.',
+    fonctions: [
+      ['Recherche par l’adresse', 'Le diagnostic est retrouvé dans les données publiques de l’ADEME. Un rattachement douteux n’est jamais fait d’office.'],
+      ['Lecture du logement', 'Étiquette, pertes de chaleur par poste et équipements déclarés s’affichent sur la fiche.'],
+      ['Rapport pour le client', 'Une analyse complète du logement peut lui être envoyée par e-mail.'],
+    ],
+  },
+]
+
+/** Ce que l'IA apporte, là où elle existe dans le logiciel. */
+export const IA = [
+  ['Sur la fiche d’un client', 'Posez une question sur ses appareils. La réponse vient de leurs notices et cite le document et la page.'],
+  ['En dépannage', 'L’IA cherche la référence d’une pièce ou la marche à suivre dans la notice du fabricant.'],
+  ['Dans vos articles', 'L’offre de prix d’un fournisseur, reçue en PDF, est lue et rangée dans vos articles.'],
+  ['Dans vos messages', 'Une campagne d’e-mails est rédigée en premier jet, que vous corrigez avant l’envoi.'],
+]
+
+export const QUESTIONS = [
+  [
+    'À quels métiers Arpet s’adresse-t-il ?',
+    'Arpet s’adresse aux artisans et aux entreprises du bâtiment qui installent, entretiennent et dépannent des équipements : chauffage, climatisation, pompes à chaleur, poêles, photovoltaïque.',
+  ],
+  [
+    'Que contient le socle, et que sont les modules ?',
+    'Le socle est toujours inclus : clients et équipements, planning, demandes et devis, chantiers, articles, équipe. Les modules s’ajoutent selon votre activité : entretiens et contrats, communication, solaire, thermique, climatisation, fumisterie.',
+  ],
+  [
+    'Où sont enregistrées les données de mon entreprise ?',
+    'Les données de votre entreprise sont enregistrées dans une base de données hébergée à Paris. Chaque entreprise ne voit que ses propres données.',
+  ],
+  [
+    'Puis-je reprendre mon fichier de clients ?',
+    'Oui. Arpet importe un fichier Excel ou CSV exporté de votre ancien logiciel, signale les doublons avant l’import et permet de retirer un import.',
+  ],
+  [
+    'Arpet fonctionne-t-il avec Pennylane ?',
+    'Oui, par un connecteur. Une entreprise qui utilise Pennylane y retrouve ses clients, ses devis et ses factures d’entretien. Arpet s’utilise aussi sans Pennylane.',
+  ],
+  [
+    'Arpet se relie-t-il à Google Agenda ?',
+    'Oui, si vous le souhaitez. Chaque personne peut relier son agenda Google depuis son profil : Arpet y inscrit ses rendez-vous, sans lire ses autres événements.',
+  ],
+  [
+    'Arpet s’utilise-t-il sur tablette et sur téléphone ?',
+    'Oui. Arpet s’ouvre dans le navigateur d’un ordinateur, d’une tablette ou d’un téléphone, sans installation.',
+  ],
+]
