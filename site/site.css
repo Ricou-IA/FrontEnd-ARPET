@@ -1241,3 +1241,41 @@ a:hover {
   font-size: 1.1875rem;
   color: var(--texte);
 }
+
+/* ---------- Deux familles : modules généraux, outils métier ---------- */
+
+.deroulant .panneau {
+  width: 44rem;
+  gap: 0 0.5rem;
+}
+
+.panneau p {
+  margin: 0.5rem 0.875rem 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--texte-2);
+}
+
+.famille {
+  margin-top: 2.75rem;
+}
+
+.famille > p {
+  margin-top: 0.25rem;
+  color: var(--texte-2);
+}
+
+.famille h3 {
+  font-size: 1.375rem;
+}
+
+.famille .liste-modules {
+  margin-top: 1.25rem;
+}
+
+@media (min-width: 64rem) {
+  .pied-colonnes {
+    grid-template-columns: 1.3fr 1fr 1fr 1fr 1fr;
+    gap: 2.5rem;
+  }
+}

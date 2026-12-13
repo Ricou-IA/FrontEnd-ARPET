@@ -7,7 +7,10 @@ export const SITE = 'https://www.arpet.ai'
 export const APP = 'https://app.arpet.ai/login'
 export const DEMO = 'mailto:contact@arpet.ai?subject=Demande%20de%20d%C3%A9monstration%20Arpet'
 
-/** Modules présentés sur le site, dans l'ordre du menu. */
+/**
+ * Modules présentés sur le site, dans l'ordre du menu.
+ * `famille: 'metier'` = outil propre à un métier (étude ou dimensionnement) ; sans famille = module général.
+ */
 export const MODULES = [
   {
     slug: 'entretiens-contrats',
@@ -48,6 +51,7 @@ export const MODULES = [
   },
   {
     slug: 'solaire',
+    famille: 'metier',
     nom: 'Solaire',
     court: 'Étude de rentabilité photovoltaïque',
     titre: 'Étude photovoltaïque chez le client',
@@ -65,6 +69,7 @@ export const MODULES = [
   },
   {
     slug: 'thermique',
+    famille: 'metier',
     nom: 'Thermique',
     court: 'Déperditions et dimensionnement de pompe à chaleur',
     titre: 'Déperditions et dimensionnement d’une pompe à chaleur',
@@ -81,6 +86,7 @@ export const MODULES = [
   },
   {
     slug: 'climatisation',
+    famille: 'metier',
     nom: 'Climatisation',
     court: 'Du relevé des pièces au devis',
     titre: 'Dimensionnement d’une climatisation, jusqu’au devis',
@@ -95,6 +101,7 @@ export const MODULES = [
   },
   {
     slug: 'fumisterie',
+    famille: 'metier',
     nom: 'Fumisterie',
     court: 'Métré des conduits de fumée',
     titre: 'Métré assisté des conduits de fumée',
@@ -183,7 +190,7 @@ export const QUESTIONS = [
   ],
   [
     'Que contient le socle, et que sont les modules ?',
-    'Le socle est toujours inclus : clients et équipements, planning, demandes et devis, chantiers, articles, équipe. Les modules s’ajoutent selon votre activité : entretiens et contrats, communication, solaire, thermique, climatisation, fumisterie.',
+    'Le socle est toujours inclus : clients et équipements, planning, demandes et devis, chantiers, articles, équipe. S’y ajoutent des modules généraux (entretiens et contrats, communication) et des outils métier (solaire, thermique, climatisation, fumisterie), selon votre activité.',
   ],
   [
     'Où sont enregistrées les données de mon entreprise ?',
@@ -205,4 +212,20 @@ export const QUESTIONS = [
     'Arpet s’utilise-t-il sur tablette et sur téléphone ?',
     'Oui. Arpet s’ouvre dans le navigateur d’un ordinateur, d’une tablette ou d’un téléphone, sans installation.',
   ],
+]
+
+/** Les deux familles de modules, dans l'ordre d'affichage. */
+export const FAMILLES = [
+  {
+    cle: 'general',
+    titre: 'Modules généraux',
+    intro: 'Ils servent à toute entreprise, quel que soit son métier.',
+    modules: MODULES.filter((m) => m.famille !== 'metier'),
+  },
+  {
+    cle: 'metier',
+    titre: 'Outils métier',
+    intro: 'Ils chiffrent et dimensionnent une installation, et préparent le devis.',
+    modules: MODULES.filter((m) => m.famille === 'metier'),
+  },
 ]

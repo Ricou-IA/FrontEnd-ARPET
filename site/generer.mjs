@@ -3,7 +3,7 @@
 import { mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { SITE, APP, DEMO, MODULES, IA, QUESTIONS } from './donnees.mjs'
+import { SITE, APP, DEMO, MODULES, FAMILLES, IA, QUESTIONS } from './donnees.mjs'
 
 const ici = path.dirname(fileURLToPath(import.meta.url))
 const racine = path.resolve(ici, '..')
@@ -30,10 +30,19 @@ const SCRIPT_MENU = `<script>
       })();
     </script>`
 
-const liensModules = (classe = '') =>
-  MODULES.map(
-    (m) => `<a${classe ? ` class="${classe}"` : ''} href="/modules/${m.slug}"><b>${m.nom}</b><span>${m.court}</span></a>`,
-  ).join('\n              ')
+const lienModule = (m) => `<a href="/modules/${m.slug}"><b>${m.nom}</b><span>${m.court}</span></a>`
+
+// Menu déroulant : une colonne par famille (modules généraux, outils métier).
+const menuModules = () =>
+  FAMILLES.map((f) => `<div>\n                <p>${f.titre}</p>\n                ${f.modules.map(lienModule).join('\n                ')}\n              </div>`).join('\n              ')
+
+// Listes de liens vers les modules, une par famille. `sauf` retire le module de la page courante.
+const listesModules = (sauf = null) =>
+  FAMILLES.map((f) => {
+    const liens = f.modules.filter((m) => m.slug !== sauf)
+    if (!liens.length) return ''
+    return `<div class="famille">\n            <h3>${f.titre}</h3>\n            <p>${f.intro}</p>\n            <div class="liste-modules">\n              ${liens.map(lienModule).join('\n              ')}\n            </div>\n          </div>`
+  }).join('\n          ')
 
 const entete = () => `<a class="evitement" href="#contenu">Aller au contenu</a>
 
@@ -45,7 +54,7 @@ const entete = () => `<a class="evitement" href="#contenu">Aller au contenu</a>
           <details class="deroulant" data-menu>
             <summary>Modules</summary>
             <div class="panneau">
-              ${liensModules()}
+              ${menuModules()}
             </div>
           </details>
           <a href="/#ia">IA</a>
@@ -62,8 +71,7 @@ const entete = () => `<a class="evitement" href="#contenu">Aller au contenu</a>
               <a href="/#ia"><b>IA</b></a>
               <a href="/#connecteurs"><b>Connecteurs</b></a>
               <a href="/#demarrer"><b>Mise en place</b></a>
-              <p>Modules</p>
-              ${liensModules()}
+              ${FAMILLES.map((f) => `<p>${f.titre}</p>\n              ${f.modules.map(lienModule).join('\n              ')}`).join('\n              ')}
               <a class="bouton bouton-second" href="${APP}">Se connecter</a>
               <a class="bouton bouton-principal" href="${DEMO}">Demander une démonstration</a>
             </nav>
@@ -88,10 +96,7 @@ const pied = () => `<footer class="pied">
             <a href="/#demarrer">Mise en place</a>
             <a href="/#questions">Questions fréquentes</a>
           </nav>
-          <nav aria-label="Modules">
-            <h2>Modules</h2>
-            ${MODULES.map((m) => `<a href="/modules/${m.slug}">${m.nom}</a>`).join('\n            ')}
-          </nav>
+${FAMILLES.map((f) => `          <nav aria-label="${f.titre}">\n            <h2>${f.titre}</h2>\n            ${f.modules.map((m) => `<a href="/modules/${m.slug}">${m.nom}</a>`).join('\n            ')}\n          </nav>`).join('\n')}
           <nav aria-label="Société">
             <h2>Société</h2>
             <a href="mailto:contact@arpet.ai">contact@arpet.ai</a>
@@ -323,11 +328,9 @@ ${lire('apercu-accueil.html')}
 
       <section class="section" id="modules">
         <div class="cadre">
-          <h2>Les modules, selon votre métier</h2>
+          <h2>Modules généraux et outils métier</h2>
           <p class="intro">Chaque module s’appuie sur le socle et s’active pour votre entreprise quand vous en avez besoin.</p>
-          <div class="liste-modules">
-            ${MODULES.map((m) => `<a href="/modules/${m.slug}"><b>${m.nom}</b><span>${m.court}</span></a>`).join('\n            ')}
-          </div>
+          ${listesModules()}
         </div>
       </section>
 
@@ -401,7 +404,7 @@ const pageModule = (m) => {
     corps: `<main id="contenu">
       <section class="hero hero-module">
         <div class="cadre">
-          <nav class="fil" aria-label="Fil d’Ariane"><a href="/">Arpet</a> <span aria-hidden="true">/</span> <a href="/#modules">Modules</a> <span aria-hidden="true">/</span> ${m.nom}</nav>
+          <nav class="fil" aria-label="Fil d’Ariane"><a href="/">Arpet</a> <span aria-hidden="true">/</span> <a href="/#modules">${m.famille === 'metier' ? 'Outils métier' : 'Modules généraux'}</a> <span aria-hidden="true">/</span> ${m.nom}</nav>
           <h1>${m.titre}</h1>
           <p class="chapeau">${m.chapeau}</p>
           <div class="actions">
@@ -418,7 +421,7 @@ const pageModule = (m) => {
             <p>${m.probleme}</p>
           </div>
           <div>
-            <h2>Ce que fait le module</h2>
+            <h2>${m.famille === 'metier' ? 'Ce que fait l’outil' : 'Ce que fait le module'}</h2>
             <dl class="fonctions fonctions-une">
               ${m.fonctions.map(([t, d]) => `<div>\n                <dt>${t}</dt>\n                <dd>${d}</dd>\n              </div>`).join('\n              ')}
             </dl>
@@ -441,11 +444,7 @@ ${
         <div class="cadre">
           <h2>Les autres modules</h2>
           <p class="intro">Ce module s’appuie sur <a href="/#socle">le socle d’Arpet</a> : clients, planning, devis et chantiers.</p>
-          <div class="liste-modules">
-            ${MODULES.filter((x) => x.slug !== m.slug)
-              .map((x) => `<a href="/modules/${x.slug}"><b>${x.nom}</b><span>${x.court}</span></a>`)
-              .join('\n            ')}
-          </div>
+          ${listesModules(m.slug)}
         </div>
       </section>
 
