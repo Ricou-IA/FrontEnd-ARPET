@@ -793,3 +793,18 @@ a:hover {
     align-items: start;
   }
 }
+
+.ia-module {
+  color: var(--texte);
+}
+
+.ia-module span {
+  color: var(--violet);
+}
+
+@media (min-width: 56rem) {
+  .ia-module {
+    grid-column: 3;
+    margin-top: -1.5rem;
+  }
+}
