@@ -5,16 +5,16 @@
 ## Pages
 
 - [Accueil](https://www.arpet.ai/) : le socle (clients, planning, devis, chantiers), l'intelligence artificielle, les connecteurs, la mise en place.
-- [Module Entretiens et contrats](https://www.arpet.ai/modules/entretiens-contrats) : Le module programme les entretiens de l'année, remplit les journées des techniciens et suit chaque dépannage jusqu'à la facture.
-- [Module Communication](https://www.arpet.ai/modules/communication) : Le module envoie les confirmations, les rappels et les relances au nom de votre entreprise, avec vos textes et vos couleurs.
-- [Module Solaire](https://www.arpet.ai/modules/solaire) : Le module chiffre la production, l'autoconsommation et la rentabilité d'une installation, pendant le rendez-vous.
-- [Module Thermique](https://www.arpet.ai/modules/thermique) : Le module calcule les déperditions d'un logement pièce par pièce et en déduit la puissance de la pompe à chaleur.
-- [Module Climatisation](https://www.arpet.ai/modules/climatisation) : Le module calcule la puissance nécessaire dans chaque pièce et prépare le devis avec les unités de votre catalogue.
-- [Module Fumisterie](https://www.arpet.ai/modules/fumisterie) : Le module établit la liste chiffrée des pièces d'un conduit à partir de quelques cotes, et joint un plan coté au devis.
-- [Module Boutique](https://www.arpet.ai/modules/boutique) : Le module réunit le catalogue, les commandes et les livraisons de votre boutique en ligne.
-- [Module Visibilité locale](https://www.arpet.ai/modules/visibilite-locale) : Le module mesure où votre entreprise apparaît dans les recherches locales, et comment cela évolue.
-- [Module Tâches récurrentes](https://www.arpet.ai/modules/taches-recurrentes) : Le module affiche les tâches du jour sur un écran d'atelier et garde la preuve de ce qui a été fait.
-- [Module DPE du logement](https://www.arpet.ai/modules/dpe) : Le module retrouve le diagnostic de performance énergétique du logement à partir de l'adresse du client.
+- [Module Entretiens et contrats](https://www.arpet.ai/modules/entretiens-contrats) : Les entretiens de l'année se programment par secteur, les journées des techniciens se remplissent en comptant les trajets, et chaque dépannage est suivi jusqu'à la facture.
+- [Module Communication](https://www.arpet.ai/modules/communication) : Confirmations, rappels de rendez-vous et relances de devis partent tout seuls, au nom de votre entreprise, avec vos textes et vos couleurs.
+- [Module Solaire](https://www.arpet.ai/modules/solaire) : Production, autoconsommation et rentabilité se chiffrent chez le client en trois étapes. Il repart avec son étude en PDF, à vos couleurs.
+- [Module Thermique](https://www.arpet.ai/modules/thermique) : Les déperditions du logement se calculent pièce par pièce selon la norme EN 12831. Le client reçoit un rapport qui justifie la puissance retenue.
+- [Module Climatisation](https://www.arpet.ai/modules/climatisation) : Vous relevez les pièces, le module calcule la puissance de chacune et remplit le devis avec les unités et les prix de votre catalogue.
+- [Module Fumisterie](https://www.arpet.ai/modules/fumisterie) : Vous saisissez le type de pose, les hauteurs et le diamètre. La liste chiffrée des pièces et le plan coté rejoignent le devis, sans pièce oubliée.
+- [Module Boutique](https://www.arpet.ai/modules/boutique) : Catalogue, commandes et livraisons se suivent dans Arpet, sur le même écran que le planning et les fiches des clients.
+- [Module Visibilité locale](https://www.arpet.ai/modules/visibilite-locale) : La position de votre entreprise est relevée dans chaque commune de votre secteur, pour chaque recherche qui compte, et comparée d'un relevé à l'autre.
+- [Module Tâches récurrentes](https://www.arpet.ai/modules/taches-recurrentes) : Un écran d'atelier affiche les tâches du jour. Chaque opérateur valide ce qu'il a fait, et le registre s'exporte en PDF.
+- [Module DPE du logement](https://www.arpet.ai/modules/dpe) : À partir de l'adresse du client, Arpet retrouve le diagnostic de performance énergétique : étiquette, pertes de chaleur et équipements déclarés.
 - [Politique de confidentialité](https://www.arpet.ai/confidentialite) : données traitées, hébergement, usage des accès Google, droits.
 - [Mentions légales](https://www.arpet.ai/mentions-legales) : éditeur et hébergeur.
 

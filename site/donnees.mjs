@@ -16,9 +16,9 @@ export const MODULES = [
     slug: 'entretiens-contrats',
     nom: 'Entretiens et contrats',
     court: 'Contrats, tournées, certificats et SAV',
-    titre: 'Contrats d’entretien, tournées et SAV',
+    titre: 'Plus un entretien oublié, plus un dépannage perdu',
     chapeau:
-      'Le module programme les entretiens de l’année, remplit les journées des techniciens et suit chaque dépannage jusqu’à la facture.',
+      'Les entretiens de l’année se programment par secteur, les journées des techniciens se remplissent en comptant les trajets, et chaque dépannage est suivi jusqu’à la facture.',
     probleme:
       'Les entretiens se planifient un par un, au téléphone. Des clients sous contrat sont oubliés, et une demande de dépannage notée sur un papier se perd.',
     fonctions: [
@@ -35,9 +35,9 @@ export const MODULES = [
     slug: 'communication',
     nom: 'Communication',
     court: 'E-mails, SMS et campagnes',
-    titre: 'E-mails et SMS envoyés à vos clients',
+    titre: 'Vos clients sont prévenus, sans que vous y pensiez',
     chapeau:
-      'Le module envoie les confirmations, les rappels et les relances au nom de votre entreprise, avec vos textes et vos couleurs.',
+      'Confirmations, rappels de rendez-vous et relances de devis partent tout seuls, au nom de votre entreprise, avec vos textes et vos couleurs.',
     probleme:
       'Confirmer un rendez-vous, rappeler la veille, relancer un devis : ces messages sont écrits à la main, quand quelqu’un en a le temps.',
     fonctions: [
@@ -54,9 +54,9 @@ export const MODULES = [
     famille: 'metier',
     nom: 'Solaire',
     court: 'Étude de rentabilité photovoltaïque',
-    titre: 'Étude photovoltaïque chez le client',
+    titre: 'L’étude photovoltaïque remise pendant le rendez-vous',
     chapeau:
-      'Le module chiffre la production, l’autoconsommation et la rentabilité d’une installation, pendant le rendez-vous.',
+      'Production, autoconsommation et rentabilité se chiffrent chez le client en trois étapes. Il repart avec son étude en PDF, à vos couleurs.',
     probleme:
       'Chiffrer la rentabilité d’une installation demande un tableur et une soirée. Le client attend son étude plusieurs jours.',
     fonctions: [
@@ -72,9 +72,9 @@ export const MODULES = [
     famille: 'metier',
     nom: 'Thermique',
     court: 'Déperditions et dimensionnement de pompe à chaleur',
-    titre: 'Déperditions et dimensionnement d’une pompe à chaleur',
+    titre: 'La bonne puissance de pompe à chaleur, calcul à l’appui',
     chapeau:
-      'Le module calcule les déperditions d’un logement pièce par pièce et en déduit la puissance de la pompe à chaleur.',
+      'Les déperditions du logement se calculent pièce par pièce selon la norme EN 12831. Le client reçoit un rapport qui justifie la puissance retenue.',
     probleme:
       'Une pompe à chaleur choisie « à la surface » est souvent trop puissante ou trop juste. Le client n’a aucun document qui justifie le choix.',
     fonctions: [
@@ -89,8 +89,9 @@ export const MODULES = [
     famille: 'metier',
     nom: 'Climatisation',
     court: 'Du relevé des pièces au devis',
-    titre: 'Dimensionnement d’une climatisation, jusqu’au devis',
-    chapeau: 'Le module calcule la puissance nécessaire dans chaque pièce et prépare le devis avec les unités de votre catalogue.',
+    titre: 'Du relevé des pièces au devis de climatisation, sans ressaisie',
+    chapeau:
+      'Vous relevez les pièces, le module calcule la puissance de chacune et remplit le devis avec les unités et les prix de votre catalogue.',
     probleme:
       'Les unités se choisissent pièce par pièce sur un carnet, puis tout est ressaisi dans le devis.',
     fonctions: [
@@ -104,8 +105,9 @@ export const MODULES = [
     famille: 'metier',
     nom: 'Fumisterie',
     court: 'Métré des conduits de fumée',
-    titre: 'Métré assisté des conduits de fumée',
-    chapeau: 'Le module établit la liste chiffrée des pièces d’un conduit à partir de quelques cotes, et joint un plan coté au devis.',
+    titre: 'Le métré d’un conduit de fumée en quelques cotes',
+    chapeau:
+      'Vous saisissez le type de pose, les hauteurs et le diamètre. La liste chiffrée des pièces et le plan coté rejoignent le devis, sans pièce oubliée.',
     probleme:
       'Lister à la main les éléments d’un conduit prend du temps. Une pièce oubliée dans le devis est une pièce offerte au client.',
     fonctions: [
@@ -120,8 +122,9 @@ export const MODULES = [
     slug: 'boutique',
     nom: 'Boutique',
     court: 'Commandes de votre boutique en ligne',
-    titre: 'Les commandes de votre boutique en ligne',
-    chapeau: 'Le module réunit le catalogue, les commandes et les livraisons de votre boutique en ligne.',
+    titre: 'Les commandes de votre boutique en ligne, à côté de vos clients',
+    chapeau:
+      'Catalogue, commandes et livraisons se suivent dans Arpet, sur le même écran que le planning et les fiches des clients.',
     probleme:
       'Les commandes de la boutique arrivent par e-mail et se suivent à part, loin du planning et des fiches des clients.',
     fonctions: [
@@ -134,8 +137,9 @@ export const MODULES = [
     slug: 'visibilite-locale',
     nom: 'Visibilité locale',
     court: 'Votre position sur Google, commune par commune',
-    titre: 'Votre position sur Google, commune par commune',
-    chapeau: 'Le module mesure où votre entreprise apparaît dans les recherches locales, et comment cela évolue.',
+    titre: 'Sachez où vous ressortez sur Google, commune par commune',
+    chapeau:
+      'La position de votre entreprise est relevée dans chaque commune de votre secteur, pour chaque recherche qui compte, et comparée d’un relevé à l’autre.',
     probleme:
       'Savoir si l’entreprise ressort sur Google dans les communes voisines oblige à faire les recherches une par une.',
     fonctions: [
@@ -148,8 +152,9 @@ export const MODULES = [
     slug: 'taches-recurrentes',
     nom: 'Tâches récurrentes',
     court: 'Contrôles d’atelier, avec une borne',
-    titre: 'Tâches récurrentes et borne d’atelier',
-    chapeau: 'Le module affiche les tâches du jour sur un écran d’atelier et garde la preuve de ce qui a été fait.',
+    titre: 'Les contrôles d’atelier faits à l’heure, preuve à l’appui',
+    chapeau:
+      'Un écran d’atelier affiche les tâches du jour. Chaque opérateur valide ce qu’il a fait, et le registre s’exporte en PDF.',
     probleme:
       'Les contrôles et nettoyages réguliers sont notés sur une feuille. Personne ne sait ce qui est en retard, ni qui a fait quoi.',
     fonctions: [
@@ -163,8 +168,9 @@ export const MODULES = [
     slug: 'dpe',
     nom: 'DPE du logement',
     court: 'Le logement du client avant la visite',
-    titre: 'Le DPE du logement, sur la fiche du client',
-    chapeau: 'Le module retrouve le diagnostic de performance énergétique du logement à partir de l’adresse du client.',
+    titre: 'Connaître le logement avant d’y entrer',
+    chapeau:
+      'À partir de l’adresse du client, Arpet retrouve le diagnostic de performance énergétique : étiquette, pertes de chaleur et équipements déclarés.',
     probleme:
       'Avant une visite, on ne sait rien du logement : ni son isolation, ni son chauffage, ni son étiquette énergie.',
     fonctions: [

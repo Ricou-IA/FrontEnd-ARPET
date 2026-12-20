@@ -413,7 +413,7 @@ ${
     ? `
       <section class="section section-ia">
         <div class="cadre deux">
-          <h2>Avec l’intelligence artificielle</h2>
+          <h2>Avec l’option IA</h2>
           <div class="texte"><p>${m.ia}</p></div>
         </div>
       </section>
