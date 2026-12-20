@@ -191,8 +191,12 @@ export const QUESTIONS = [
     'Oui. Si un besoin manque, nous développons un module pour votre entreprise, directement dans Arpet : mise en place à partir de 500 € HT selon la complexité, puis un abonnement mensuel.',
   ],
   [
-    'Comment voir Arpet ?',
-    'Demandez une démonstration de 20 minutes. Nous testons Arpet sur un cas concret de votre entreprise.',
+    'Comment est construit le prix ?',
+    'Un socle pour gérer l’entreprise, des options Pro et Premium selon votre activité, et des modules sur mesure dès 500 € HT de mise en place.',
+  ],
+  [
+    'Comment rejoindre Arpet ?',
+    'Réservez une démonstration de 20 minutes : nous testons Arpet sur un cas concret de votre entreprise.',
   ],
   [
     'Où sont enregistrées les données de mon entreprise ?',

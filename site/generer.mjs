@@ -168,12 +168,12 @@ function page({ chemin, titre, description, corps, ld = null, profondeur = 0 }) 
 `
 }
 
-const appel = (titre = 'Une démonstration sur un cas de votre entreprise') => `<section class="appel">
+const appel = (titre = 'Rejoignez les installateurs qui pilotent leur entreprise avec Arpet.') => `<section class="appel">
         <div class="cadre">
           <h2>${titre}</h2>
-          <p>20 minutes en visio sur un cas réel de votre entreprise. Vous voyez l’outil tourner, vous posez vos questions, vous décidez.</p>
+          <p>20 minutes en visio sur un cas réel de votre entreprise. Vous voyez l’outil tourner, vous décidez.</p>
           <div class="actions">
-            <a class="bouton bouton-principal" href="${DEMO}">Demander une démonstration</a>
+            <a class="bouton bouton-principal" href="${DEMO}">Réserver ma démo (20 min)</a>
           </div>
         </div>
       </section>`
@@ -241,16 +241,17 @@ const accueil = () =>
       <section class="hero hero-accueil">
         <div class="hero-plomb" aria-hidden="true">${plomb('', false)}</div>
         <div class="cadre">
-          <p class="surtitre">Logiciel de gestion &amp; assistant IA pour les installateurs</p>
-          <h1>Pilotez vos chantiers, vos devis et vos équipes.</h1>
+          <p class="surtitre">La référence des installateurs chauffage · climatisation · solaire</p>
+          <h1>L’outil qui structure les entreprises d’installation exigeantes.</h1>
           <p class="chapeau">
-            <span translate="no">Arpet</span> est le logiciel de gestion des installateurs de chauffage, de climatisation et de solaire.
-            Planning, devis, chantiers et entretiens sont au même endroit, avec un assistant IA en option.
+            Conçu pour les professionnels du chauffage, de la climatisation, du bois et du photovoltaïque.
+            Clients, planning, devis, chantiers, tournées d’entretien et assistant IA métier réunis dans un seul outil, pensé pour les équipes terrain de 3 à 30 personnes.
           </p>
           <div class="actions">
-            <a class="bouton bouton-principal" href="${DEMO}">Demander une démonstration</a>
+            <a class="bouton bouton-principal" href="${DEMO}">Réserver ma démo (20 min)</a>
             <a class="bouton bouton-second" href="#ia">Voir l’assistant IA</a>
           </div>
+          <p class="rassure">Rejoignez la communauté <span translate="no">Arpet</span> · Pensé pour les PME chauffage, PAC, clim, bois et photovoltaïque · Données hébergées à Paris · Connecté à Pennylane</p>
           ${ecran('application', 1528, 648, 'Application Arpet, écran du planning : le menu, et la semaine de trois techniciens, avec des entretiens, des dépannages et une pose de deux jours.', true)}
           <p class="note-ecran">Écran réel d’Arpet. Les clients et les rendez-vous sont ceux d’une entreprise de démonstration.</p>
         </div>
@@ -258,7 +259,7 @@ const accueil = () =>
 
       <section class="section section-origine" id="origine">
         <div class="cadre">
-          <h2>Un logiciel fait pour les installateurs</h2>
+          <h2>Rejoignez la communauté des installateurs qui ont tourné la page d’Excel et des logiciels usines à gaz.</h2>
           <p class="intro">
             Les logiciels généralistes du bâtiment s’arrêtent au devis. Les gros logiciels de gestion se paient par utilisateur et les techniciens mettent des mois à les adopter.
             <span translate="no">Arpet</span> est fait pour les entreprises qui vendent, posent, entretiennent et dépannent des équipements thermiques et solaires.
@@ -283,7 +284,7 @@ const accueil = () =>
 
       <section class="section" id="gestion">
         <div class="cadre">
-          <h2>La gestion de votre entreprise</h2>
+          <h2>Un socle complet, sans ressaisie du bureau au chantier</h2>
           <p class="intro">
             Vous saisissez un client une fois. Sa fiche sert ensuite au planning, aux devis, aux chantiers et aux entretiens. Ces fonctions sont incluses pour chaque entreprise.
           </p>
@@ -343,7 +344,7 @@ const accueil = () =>
 
       <section class="section section-ia" id="ia">
         <div class="cadre">
-          <h2>L’option IA</h2>
+          <h2>L’assistant IA métier : il lit vos notices, vos tarifs et vos dossiers</h2>
           <p class="intro">
             <span translate="no">Arpet</span> a d’abord été un assistant de chantier, qui lisait les notices, les normes et les pièces d’un marché et citait ses sources.
             Cette IA est maintenant une option du logiciel. Arpet fonctionne sans elle.
@@ -356,7 +357,7 @@ const accueil = () =>
 
       <section class="section" id="modules">
         <div class="cadre">
-          <h2>Les modules</h2>
+          <h2>Vous activez votre métier, rien de superflu</h2>
           <p class="intro">Vous activez les modules qui servent à votre activité : entretiens, solaire, thermique, climatisation, fumisterie.</p>
           ${ecran('entretiens', 786, 460, 'Module Entretiens et contrats d’Arpet : dix contrats actifs, huit entretiens planifiés avec leur date, leur prix et le certificat à remplir.')}
           <p class="note-ecran">Le module <a href="/modules/entretiens-contrats">Entretiens et contrats</a> : les entretiens de l’année, à planifier, planifiés et réalisés.</p>
@@ -374,7 +375,7 @@ const accueil = () =>
       <section class="section" id="demarrer">
         <div class="cadre deux">
           <div>
-            <h2>Mise en place</h2>
+            <h2>Opérationnel vite, sans bloquer vos chantiers</h2>
             <p class="intro">Nous reprenons votre fichier de clients et nous réglons Arpet avec vous. Vous commencez avec vos vraies données.</p>
             <ol class="etapes">
               <li>
