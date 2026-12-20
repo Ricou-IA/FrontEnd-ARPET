@@ -192,7 +192,7 @@ export const QUESTIONS = [
   ],
   [
     'Comment est construit le prix ?',
-    'Un socle pour gérer l’entreprise, des options Pro et Premium selon votre activité, et des modules sur mesure dès 500 € HT de mise en place.',
+    'Un socle pour gérer l’entreprise, des options Pro et Premium selon votre activité, et des modules sur mesure dès 500 € HT de mise en place. Le détail est sur la page Tarifs.',
   ],
   [
     'Comment rejoindre Arpet ?',
@@ -235,3 +235,28 @@ export const FAMILLES = [
     modules: MODULES.filter((m) => m.famille === 'metier'),
   },
 ]
+
+/**
+ * Offre commerciale. `prix` vide : la page affiche « Tarif sur démonstration ».
+ * `inclus` suit l'ordre des formules : Socle, Option Pro, Option Premium, Sur mesure.
+ */
+export const OFFRE = {
+  formules: [
+    { nom: 'Socle', prix: '', resume: 'Clients, planning, devis et chantiers.' },
+    { nom: 'Option Pro', prix: '', resume: 'Le socle, les entretiens et contrats, la communication et les outils métier.' },
+    { nom: 'Option Premium', prix: '', resume: 'L’option Pro, l’assistant IA, la visibilité locale et le DPE.' },
+    { nom: 'Sur mesure', prix: 'Dès 500 € HT de mise en place, selon la complexité, puis abonnement mensuel', resume: 'Un module développé pour votre entreprise.' },
+  ],
+  lignes: [
+    ['Clients, équipements, historique et carte de zone', [1, 1, 1, 0]],
+    ['Planning partagé, vue mobile du technicien, Google Agenda', [1, 1, 1, 0]],
+    ['Demandes, devis, relances, chantiers et réceptions', [1, 1, 1, 0]],
+    ['Entretiens, contrats, tournées, certificats et SAV', [0, 1, 1, 0]],
+    ['Communication automatique (confirmations, rappels, campagnes)', [0, 1, 1, 0]],
+    ['Outils métier (Solaire, Thermique EN 12831, Climatisation, Fumisterie)', [0, 1, 1, 0]],
+    ['Mensualisation des contrats (en cours de développement)', [0, 1, 1, 0]],
+    ['Assistant IA (questions sur vos données, notices, tarifs PDF)', [0, 0, 1, 0]],
+    ['Visibilité locale Google et DPE avant la visite', [0, 0, 1, 0]],
+    ['Module développé pour votre entreprise', [0, 0, 0, 1]],
+  ],
+}

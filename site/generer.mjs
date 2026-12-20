@@ -3,7 +3,7 @@
 import { mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { SITE, APP, DEMO, AGENDA_URL, TELEPHONE, FORMULAIRE_ENDPOINT, MODULES, FAMILLES, IA, QUESTIONS } from './donnees.mjs'
+import { SITE, APP, DEMO, AGENDA_URL, TELEPHONE, FORMULAIRE_ENDPOINT, OFFRE, MODULES, FAMILLES, IA, QUESTIONS } from './donnees.mjs'
 
 const ici = path.dirname(fileURLToPath(import.meta.url))
 const racine = path.resolve(ici, '..')
@@ -82,6 +82,7 @@ const entete = () => `<a class="evitement" href="#contenu">Aller au contenu</a>
           <a href="/#ia">Assistant IA</a>
           <a href="/#connecteurs">Connecteurs</a>
           <a href="/#demarrer">Mise en place</a>
+          <a href="/tarifs">Tarifs</a>
         </nav>
         <div class="actions">
           <a class="bouton bouton-second lien-connexion" href="${APP}">Se connecter</a>
@@ -93,6 +94,7 @@ const entete = () => `<a class="evitement" href="#contenu">Aller au contenu</a>
               <a href="/#ia"><b>IA</b></a>
               <a href="/#connecteurs"><b>Connecteurs</b></a>
               <a href="/#demarrer"><b>Mise en place</b></a>
+              <a href="/tarifs"><b>Tarifs</b></a>
               ${FAMILLES.map((f) => `<p>${f.titre}</p>\n              ${f.modules.map(lienModule).join('\n              ')}`).join('\n              ')}
               <a class="bouton bouton-second" href="${APP}">Se connecter</a>
               <a class="bouton bouton-principal" href="${DEMO}">Demander une démonstration</a>
@@ -116,6 +118,7 @@ const pied = () => `<footer class="pied">
             <a href="/#ia">Intelligence artificielle</a>
             <a href="/#connecteurs">Connecteurs</a>
             <a href="/#demarrer">Mise en place</a>
+            <a href="/tarifs">Tarifs</a>
             <a href="/#questions">Questions fréquentes</a>
           </nav>
 ${FAMILLES.map((f) => `          <nav aria-label="${f.titre}">\n            <h2>${f.titre}</h2>\n            ${f.modules.map((m) => `<a href="/modules/${m.slug}">${m.nom}</a>`).join('\n            ')}\n          </nav>`).join('\n')}
@@ -372,6 +375,20 @@ const accueil = () =>
         </div>
       </section>
 
+      <section class="section" id="offre">
+        <div class="cadre">
+          <h2>Quatre formules, selon votre activité</h2>
+          <div class="formules">
+            ${OFFRE.formules.map((f) => `<div class="formule">
+              <h3>${f.nom}</h3>
+              <p>${f.resume}</p>
+              <p class="prix">${f.prix || 'Tarif sur démonstration'}</p>
+            </div>`).join('\n            ')}
+          </div>
+          <p class="relance"><a class="bouton bouton-second" href="/tarifs">Voir les tarifs</a></p>
+        </div>
+      </section>
+
       <section class="section" id="demarrer">
         <div class="cadre deux">
           <div>
@@ -584,6 +601,45 @@ const pageDemo = () =>
     </script>`,
   })
 
+// ---------- Page des tarifs ----------
+
+const pageTarifs = () =>
+  page({
+    chemin: '/tarifs',
+    titre: 'Tarifs d’Arpet : socle, options Pro et Premium, sur mesure',
+    description: 'Ce que contient chaque formule d’Arpet : le socle de gestion, les options Pro et Premium, et les modules sur mesure à partir de 500 € HT de mise en place.',
+    corps: `<main id="contenu">
+      <section class="hero hero-module">
+        <div class="cadre">
+          <h1>Tarifs</h1>
+          <p class="chapeau">Un socle pour gérer l’entreprise, des options Pro et Premium selon votre activité, et des modules sur mesure. Le prix vous est donné pendant la démonstration, selon la taille de votre équipe.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="cadre">
+          <div class="tableau-defilant" tabindex="0" role="region" aria-label="Contenu des formules">
+            <table class="tarifs">
+              <caption>Ce que contient chaque formule</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Capacités</th>
+                  ${OFFRE.formules.map((f) => `<th scope="col">${f.nom}<span class="prix">${f.prix || 'Tarif sur démonstration'}</span></th>`).join('\n                  ')}
+                </tr>
+              </thead>
+              <tbody>
+                ${OFFRE.lignes.map(([l, c]) => `<tr>\n                  <th scope="row">${l}</th>\n                  ${c.map((x) => (x ? '<td><span aria-hidden="true">X</span><span class="sr-only">Inclus</span></td>' : '<td><span aria-hidden="true">—</span><span class="sr-only">Non inclus</span></td>')).join('\n                  ')}\n                </tr>`).join('\n                ')}
+              </tbody>
+            </table>
+          </div>
+          <p class="note-ecran">X : inclus. — : non inclus.</p>
+        </div>
+      </section>
+
+      ${appel()}
+    </main>`,
+  })
+
 // ---------- Pages de texte ----------
 
 const pageTexte = (chemin, fichier, titre, description) =>
@@ -612,6 +668,7 @@ rmSync(path.join(racine, 'modules'), { recursive: true, force: true })
 ecrire('index.html', accueil())
 for (const m of MODULES) ecrire(`modules/${m.slug}.html`, pageModule(m))
 ecrire('demo.html', pageDemo())
+ecrire('tarifs.html', pageTarifs())
 ecrire(
   'confidentialite.html',
   pageTexte(
@@ -631,7 +688,7 @@ ecrire(
   ),
 )
 
-const urls = ['/', '/demo', ...MODULES.map((m) => `/modules/${m.slug}`), '/confidentialite', '/mentions-legales']
+const urls = ['/', '/demo', '/tarifs', ...MODULES.map((m) => `/modules/${m.slug}`), '/confidentialite', '/mentions-legales']
 ecrire(
   'public/sitemap.xml',
   `<?xml version="1.0" encoding="UTF-8"?>
@@ -650,6 +707,7 @@ ecrire(
 
 - [Accueil](${SITE}/) : la gestion (clients, planning, devis, chantiers), l'intelligence artificielle, les connecteurs, la mise en place.
 ${MODULES.map((m) => `- [Module ${m.nom}](${SITE}/modules/${m.slug}) : ${m.chapeau.replace(/’/g, "'")}`).join('\n')}
+- [Tarifs](${SITE}/tarifs) : contenu du socle, des options Pro et Premium, et des modules sur mesure.
 - [Demander une démonstration](${SITE}/demo) : démonstration de 20 minutes sur un cas de votre entreprise.
 - [Politique de confidentialité](${SITE}/confidentialite) : données traitées, hébergement, usage des accès Google, droits.
 - [Mentions légales](${SITE}/mentions-legales) : éditeur et hébergeur.
