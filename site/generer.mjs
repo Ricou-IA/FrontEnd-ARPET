@@ -224,7 +224,7 @@ const accueil = () =>
             <a class="bouton bouton-principal" href="${DEMO}">Demander une démonstration</a>
             <a class="bouton bouton-second" href="#socle">Découvrir le socle</a>
           </div>
-          ${ecran('application', 1528, 665, 'Application Arpet, écran du planning : le menu, et la semaine de trois techniciens, avec des entretiens, des dépannages et une pose de deux jours.', true)}
+          ${ecran('application', 1528, 648, 'Application Arpet, écran du planning : le menu, et la semaine de trois techniciens, avec des entretiens, des dépannages et une pose de deux jours.', true)}
           <p class="note-ecran">Écran réel d’Arpet. Les clients et les rendez-vous sont ceux d’une entreprise de démonstration.</p>
         </div>
       </section>
@@ -248,7 +248,7 @@ const accueil = () =>
             'Planning',
             'Un rendez-vous déplacé au téléphone n’arrive pas jusqu’au technicien, qui se présente à la mauvaise heure.',
             'Toute l’équipe voit le même planning, à jour. Chaque technicien a sa journée et son itinéraire sur sa tablette ou son téléphone.',
-            ecran('planning-semaine', 1288, 450, 'Semaine du planning d’Arpet, vue de près : chaque rendez-vous avec son horaire, son client et sa ville, et le résumé de la journée de chaque technicien.'),
+            ecran('planning-semaine', 1284, 450, 'Semaine du planning d’Arpet, vue de près : chaque rendez-vous avec son horaire, son client et sa ville, et le résumé de la journée de chaque technicien.'),
           )}
 
           ${bloc(
