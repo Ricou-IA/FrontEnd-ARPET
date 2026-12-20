@@ -11,9 +11,7 @@
 - [Module Thermique](https://www.arpet.ai/modules/thermique) : Les déperditions du logement se calculent pièce par pièce selon la norme EN 12831. Le client reçoit un rapport qui justifie la puissance retenue.
 - [Module Climatisation](https://www.arpet.ai/modules/climatisation) : Vous relevez les pièces, le module calcule la puissance de chacune et remplit le devis avec les unités et les prix de votre catalogue.
 - [Module Fumisterie](https://www.arpet.ai/modules/fumisterie) : Vous saisissez le type de pose, les hauteurs et le diamètre. La liste chiffrée des pièces et le plan coté rejoignent le devis, sans pièce oubliée.
-- [Module Boutique](https://www.arpet.ai/modules/boutique) : Catalogue, commandes et livraisons se suivent dans Arpet, sur le même écran que le planning et les fiches des clients.
 - [Module Visibilité locale](https://www.arpet.ai/modules/visibilite-locale) : La position de votre entreprise est relevée dans chaque commune de votre secteur, pour chaque recherche qui compte, et comparée d'un relevé à l'autre.
-- [Module Tâches récurrentes](https://www.arpet.ai/modules/taches-recurrentes) : Un écran d'atelier affiche les tâches du jour. Chaque opérateur valide ce qu'il a fait, et le registre s'exporte en PDF.
 - [Module DPE du logement](https://www.arpet.ai/modules/dpe) : À partir de l'adresse du client, Arpet retrouve le diagnostic de performance énergétique : étiquette, pertes de chaleur et équipements déclarés.
 - [Politique de confidentialité](https://www.arpet.ai/confidentialite) : données traitées, hébergement, usage des accès Google, droits.
 - [Mentions légales](https://www.arpet.ai/mentions-legales) : éditeur et hébergeur.

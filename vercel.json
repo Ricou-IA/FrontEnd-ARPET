@@ -2,8 +2,29 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/login", "destination": "/app.html" },
-    { "source": "/app", "destination": "/app.html" },
-    { "source": "/app/:path*", "destination": "/app.html" }
+    {
+      "source": "/login",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/app",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/app/:path*",
+      "destination": "/app.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/modules/boutique",
+      "destination": "/#modules",
+      "permanent": true
+    },
+    {
+      "source": "/modules/taches-recurrentes",
+      "destination": "/#modules",
+      "permanent": true
+    }
   ]
 }

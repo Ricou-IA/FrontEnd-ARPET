@@ -127,6 +127,10 @@ function page({ chemin, titre, description, corps, ld = null, profondeur = 0 }) 
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:title" content="${titre}" />
     <meta property="og:description" content="${description}" />
+    <meta property="og:image" content="${SITE}/partage.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="/site/site.css" />
     ${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ''}
     ${PLAUSIBLE}
@@ -215,18 +219,30 @@ const accueil = () =>
     corps: `<main id="contenu">
       <section class="hero">
         <div class="cadre">
-          <h1>Le logiciel de gestion des artisans. Avec l’IA, il fait aussi le travail de bureau.</h1>
+          <h1>Le logiciel des installateurs, qui fait tourner le terrain et le bureau</h1>
           <p class="chapeau">
-            Vos clients, votre planning, vos devis et vos chantiers sont au même endroit, et tout fonctionne sans IA.
-            Ajoutez l’option IA : <span translate="no">Arpet</span> trouve la référence d’une pièce dans la notice du fabricant,
-            lit les offres de prix de vos fournisseurs et sort la liste des clients à rappeler.
+            Chauffage, climatisation, pompes à chaleur, poêles, photovoltaïque : vous gérez vos demandes, vos poses et vos tournées d’entretien au même endroit.
+            Avec l’option IA, <span translate="no">Arpet</span> lit vos notices, range les prix de vos fournisseurs et prépare vos relances.
           </p>
           <div class="actions">
             <a class="bouton bouton-principal" href="${DEMO}">Demander une démonstration</a>
             <a class="bouton bouton-second" href="#ia">Voir l’option IA</a>
           </div>
+          <p class="rassure">Reprise de votre fichier de clients incluse. Sur ordinateur, tablette et téléphone. Données hébergées à Paris.</p>
           ${ecran('application', 1528, 648, 'Application Arpet, écran du planning : le menu, et la semaine de trois techniciens, avec des entretiens, des dépannages et une pose de deux jours.', true)}
           <p class="note-ecran">Écran réel d’Arpet. Les clients et les rendez-vous sont ceux d’une entreprise de démonstration.</p>
+        </div>
+      </section>
+
+      <section class="section section-origine" id="origine">
+        <div class="cadre deux">
+          <h2>Conçu chez un installateur, pour des installateurs</h2>
+          <div class="texte">
+            <p>
+              <span translate="no">Arpet</span> est né chez Mayer Energie, une entreprise d’installation et d’entretien d’Occitanie : pompes à chaleur, climatisation, poêles, photovoltaïque.
+              Le planning des techniciens, la réception du matériel avant la pose et les certificats d’entretien y servent tous les jours, sur de vrais chantiers.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -312,6 +328,13 @@ const accueil = () =>
           ${ecran('entretiens', 786, 460, 'Module Entretiens et contrats d’Arpet : dix contrats actifs, huit entretiens planifiés avec leur date, leur prix et le certificat à remplir.')}
           <p class="note-ecran">Le module <a href="/modules/entretiens-contrats">Entretiens et contrats</a> : les entretiens de l’année, à planifier, planifiés et réalisés.</p>
           ${listesModules()}
+          <div class="sur-mesure">
+            <h3>Un module développé pour votre entreprise</h3>
+            <p>
+              Un certificat propre à votre activité, un calcul que vous faites sur Excel, une liaison avec un autre outil : nous le développons dans Arpet.
+              Mise en place à partir de 500 € HT selon la complexité, puis un abonnement mensuel.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -394,6 +417,12 @@ const pageModule = (m) => {
         </div>
       </section>
 
+${m.ecran ? `      <section class="section section-ecran">
+        <div class="cadre">
+          ${ecran(...m.ecran)}
+        </div>
+      </section>
+` : ''}
       <section class="section">
         <div class="cadre deux">
           <div class="texte">

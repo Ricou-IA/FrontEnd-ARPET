@@ -19,7 +19,7 @@
   --info-fond: #eaf0fc;
   --ok: #1e7a4c;
   --ok-fond: #e5f3eb;
-  --attente: #a86a0e;
+  --attente: #8c5508;
   --attente-fond: #fbf0da;
   --violet: #7a4bb8;
   --violet-fond: #f0e9fa;
@@ -1383,4 +1383,28 @@ a:hover {
 
 .relance {
   margin-top: 3rem;
+}
+
+.rassure {
+  margin-top: 1rem;
+  color: var(--texte-2);
+  font-size: 1rem;
+}
+
+.sur-mesure {
+  margin-top: 3rem;
+  padding: 1.75rem 2rem;
+  border: 1px solid var(--trait, #e3ddd3);
+  border-radius: 14px;
+  background: #fff;
+  max-width: 46rem;
+}
+
+.sur-mesure h3 {
+  margin-bottom: 0.5rem;
+}
+
+.section-ecran {
+  padding-block: 0 1rem;
+  border: 0;
 }

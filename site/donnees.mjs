@@ -14,6 +14,7 @@ export const DEMO = 'mailto:contact@arpet.ai?subject=Demande%20de%20d%C3%A9monst
 export const MODULES = [
   {
     slug: 'entretiens-contrats',
+    ecran: ['entretiens', 786, 460, 'Module Entretiens et contrats d’Arpet : dix contrats actifs, huit entretiens planifiés avec leur date, leur prix et le certificat à remplir.'],
     nom: 'Entretiens et contrats',
     court: 'Contrats, tournées, certificats et SAV',
     titre: 'Plus un entretien oublié, plus un dépannage perdu',
@@ -119,21 +120,6 @@ export const MODULES = [
     ],
   },
   {
-    slug: 'boutique',
-    nom: 'Boutique',
-    court: 'Commandes de votre boutique en ligne',
-    titre: 'Les commandes de votre boutique en ligne, à côté de vos clients',
-    chapeau:
-      'Catalogue, commandes et livraisons se suivent dans Arpet, sur le même écran que le planning et les fiches des clients.',
-    probleme:
-      'Les commandes de la boutique arrivent par e-mail et se suivent à part, loin du planning et des fiches des clients.',
-    fonctions: [
-      ['Catalogue', 'Produits, prix, photos et frais d’expédition se règlent au même endroit.'],
-      ['Commandes', 'Chaque commande avance sur un tableau, de la préparation à la livraison.'],
-      ['Livraisons', 'Les livraisons sur palette s’organisent par secteur et par jour.'],
-    ],
-  },
-  {
     slug: 'visibilite-locale',
     nom: 'Visibilité locale',
     court: 'Votre position sur Google, commune par commune',
@@ -146,22 +132,6 @@ export const MODULES = [
       ['Position par commune', 'Pour chaque mot-clé, la position de votre fiche d’établissement est relevée commune par commune ou sur un quadrillage.'],
       ['Listes de mots-clés', 'Vos recherches importantes sont suivies ensemble et comparées d’un relevé à l’autre.'],
       ['Recherches sur votre site', 'En reliant la Search Console de votre site, vous lisez les requêtes qui amènent des visiteurs.'],
-    ],
-  },
-  {
-    slug: 'taches-recurrentes',
-    nom: 'Tâches récurrentes',
-    court: 'Contrôles d’atelier, avec une borne',
-    titre: 'Les contrôles d’atelier faits à l’heure, preuve à l’appui',
-    chapeau:
-      'Un écran d’atelier affiche les tâches du jour. Chaque opérateur valide ce qu’il a fait, et le registre s’exporte en PDF.',
-    probleme:
-      'Les contrôles et nettoyages réguliers sont notés sur une feuille. Personne ne sait ce qui est en retard, ni qui a fait quoi.',
-    fonctions: [
-      ['Tâches à fréquence', 'Chaque machine ou zone a ses tâches, à faire certains jours ou tous les N jours.'],
-      ['Borne d’atelier', 'Un écran affiche ce qui est dû. L’opérateur valide avec son prénom et son code.'],
-      ['Suivi', 'Le responsable voit les retards et reçoit un résumé par e-mail chaque soir.'],
-      ['Registre', 'L’historique s’exporte en PDF. Il ne peut pas être modifié après coup.'],
     ],
   },
   {
@@ -201,6 +171,14 @@ export const QUESTIONS = [
   [
     'Arpet fonctionne-t-il sans intelligence artificielle ?',
     'Oui. Clients, planning, devis, chantiers et modules fonctionnent sans IA. L’IA est une option qui s’ajoute à votre abonnement : elle lit les notices et les offres de prix, répond à vos questions et rédige vos e-mails.',
+  ],
+  [
+    'Mes techniciens vont-ils réussir à s’en servir ?',
+    'Oui. Sur son téléphone ou sa tablette, le technicien ouvre sa journée : ses rendez-vous, son itinéraire, la fiche de l’appareil et le certificat à faire signer. Vous réglez ce que chaque personne voit, par exemple les marges.',
+  ],
+  [
+    'Puis-je demander une fonction propre à mon entreprise ?',
+    'Oui. Si un besoin manque, nous développons un module pour votre entreprise, directement dans Arpet : mise en place à partir de 500 € HT selon la complexité, puis un abonnement mensuel.',
   ],
   [
     'Où sont enregistrées les données de mon entreprise ?',
