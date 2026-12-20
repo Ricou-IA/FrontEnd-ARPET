@@ -44,11 +44,20 @@ const listesModules = (sauf = null) =>
     return `<div class="famille">\n            <h3>${f.titre}</h3>\n            <p>${f.intro}</p>\n            <div class="liste-modules">\n              ${liens.map(lienModule).join('\n              ')}\n            </div>\n          </div>`
   }).join('\n          ')
 
+const plomb = (classe) => `<svg class="${classe}" viewBox="0 0 16 64" aria-hidden="true" focusable="false">
+            <line x1="8" y1="0" x2="8" y2="36" stroke="#1c1915" stroke-width="1.2" />
+            <circle cx="8" cy="37.5" r="2" fill="none" stroke="#b08a3c" stroke-width="1.2" />
+            <rect x="5" y="39.5" width="6" height="2.5" fill="#b08a3c" />
+            <path d="M2.5 44.5 L8 42 L13.5 44.5 L9.6 59 L6.4 59 Z" fill="#c9a557" />
+            <path d="M8 42 L13.5 44.5 L9.6 59 L8 59 Z" fill="#a9873a" />
+            <path d="M6.4 59 L9.6 59 L8 64 Z" fill="#1c1915" />
+          </svg>`
+
 const entete = () => `<a class="evitement" href="#contenu">Aller au contenu</a>
 
     <header class="entete">
       <div class="cadre">
-        <a class="marque" href="/" translate="no">Arpet</a>
+        <a class="marque" href="/" translate="no" aria-label="Arpet">Arpet.${plomb('marque-plomb')}</a>
         <nav class="menu" aria-label="Menu principal">
           <a href="/#gestion">La gestion</a>
           <details class="deroulant" data-menu>
@@ -57,7 +66,7 @@ const entete = () => `<a class="evitement" href="#contenu">Aller au contenu</a>
               ${menuModules()}
             </div>
           </details>
-          <a href="/#ia">IA</a>
+          <a href="/#ia">Assistant IA</a>
           <a href="/#connecteurs">Connecteurs</a>
           <a href="/#demarrer">Mise en place</a>
         </nav>
@@ -84,7 +93,7 @@ const pied = () => `<footer class="pied">
       <div class="cadre">
         <div class="pied-colonnes">
           <div>
-            <a class="marque" href="/" translate="no">Arpet</a>
+            <a class="marque" href="/" translate="no" aria-label="Arpet">Arpet.${plomb('marque-plomb')}</a>
             <p>Le logiciel de gestion des artisans du bâtiment.</p>
             <p>Édité par Confer SAS, Toulouse.</p>
           </div>
@@ -217,18 +226,19 @@ const accueil = () =>
       ],
     },
     corps: `<main id="contenu">
-      <section class="hero">
+      <section class="hero hero-accueil">
+        <div class="hero-plomb" aria-hidden="true">${plomb('')}</div>
         <div class="cadre">
-          <h1>Le logiciel de gestion des installateurs de chauffage, de climatisation et de solaire</h1>
+          <p class="surtitre">Logiciel de gestion et assistant IA pour les installateurs</p>
+          <h1>Pilotez vos chantiers, vos devis et vos équipes.</h1>
           <p class="chapeau">
-            <span translate="no">Arpet</span> réunit vos clients, votre planning, vos devis, vos chantiers et vos entretiens.
-            En option, une IA lit les notices des fabricants et met à jour vos prix d’achat à partir des offres de vos fournisseurs.
+            <span translate="no">Arpet</span> est le logiciel de gestion des installateurs de chauffage, de climatisation et de solaire.
+            Planning, devis, chantiers et entretiens sont au même endroit, avec un assistant IA en option.
           </p>
           <div class="actions">
             <a class="bouton bouton-principal" href="${DEMO}">Demander une démonstration</a>
-            <a class="bouton bouton-second" href="#ia">Voir l’option IA</a>
+            <a class="bouton bouton-second" href="#ia">Voir l’assistant IA</a>
           </div>
-          <p class="rassure">Nous reprenons votre fichier de clients. Vos données sont hébergées à Paris.</p>
           ${ecran('application', 1528, 648, 'Application Arpet, écran du planning : le menu, et la semaine de trois techniciens, avec des entretiens, des dépannages et une pose de deux jours.', true)}
           <p class="note-ecran">Écran réel d’Arpet. Les clients et les rendez-vous sont ceux d’une entreprise de démonstration.</p>
         </div>
