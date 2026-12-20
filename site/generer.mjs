@@ -44,8 +44,8 @@ const listesModules = (sauf = null) =>
     return `<div class="famille">\n            <h3>${f.titre}</h3>\n            <p>${f.intro}</p>\n            <div class="liste-modules">\n              ${liens.map(lienModule).join('\n              ')}\n            </div>\n          </div>`
   }).join('\n          ')
 
-const plomb = (classe) => `<svg class="${classe}" viewBox="0 0 16 64" aria-hidden="true" focusable="false">
-            <line x1="8" y1="0" x2="8" y2="36" stroke="#1c1915" stroke-width="1.2" />
+const plomb = (classe, fil = true) => `<svg class="${classe}" viewBox="${fil ? '0 0 16 64' : '0 35 16 29'}" aria-hidden="true" focusable="false">
+            ${fil ? '<line x1="8" y1="0" x2="8" y2="36" stroke="#1c1915" stroke-width="1.2" />' : ''}
             <circle cx="8" cy="37.5" r="2" fill="none" stroke="#b08a3c" stroke-width="1.2" />
             <rect x="5" y="39.5" width="6" height="2.5" fill="#b08a3c" />
             <path d="M2.5 44.5 L8 42 L13.5 44.5 L9.6 59 L6.4 59 Z" fill="#c9a557" />
@@ -227,7 +227,7 @@ const accueil = () =>
     },
     corps: `<main id="contenu">
       <section class="hero hero-accueil">
-        <div class="hero-plomb" aria-hidden="true">${plomb('')}</div>
+        <div class="hero-plomb" aria-hidden="true">${plomb('', false)}</div>
         <div class="cadre">
           <p class="surtitre">Logiciel de gestion &amp; assistant IA pour les installateurs</p>
           <h1>Pilotez vos chantiers, vos devis et vos équipes.</h1>

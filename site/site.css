@@ -1542,7 +1542,7 @@ a:hover {
     top: 0;
     width: 2.25rem;
     height: 36rem;
-    background: linear-gradient(#1c1915, #1c1915) center top / 1.5px calc(100% - 4rem) no-repeat;
+    background: linear-gradient(#1c1915, #1c1915) center top / 1px calc(100% - 3.95rem) no-repeat;
     z-index: 1;
   }
 
@@ -1551,7 +1551,7 @@ a:hover {
     left: 0;
     bottom: 0;
     width: 100%;
-    height: 9rem;
+    height: 4.08rem;
     max-width: none;
   }
 }
