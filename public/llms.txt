@@ -1,6 +1,6 @@
 # Arpet
 
-> Arpet est un logiciel français de gestion pour les artisans et les entreprises du bâtiment : clients, planning, devis et chantiers au même endroit, des modules par métier, et une intelligence artificielle en option, qui lit les notices, les offres de prix et répond à vos questions. Il est édité par Confer SAS (Toulouse).
+> Arpet est un logiciel français de gestion pour les entreprises qui installent et entretiennent du chauffage, de la climatisation, des poêles et du photovoltaïque. Il réunit les clients, le planning, les devis, les chantiers et les entretiens. Une IA en option lit les notices et les offres de prix. Il est édité par Confer SAS (Toulouse).
 
 ## Pages
 

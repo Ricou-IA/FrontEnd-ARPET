@@ -146,10 +146,10 @@ function page({ chemin, titre, description, corps, ld = null, profondeur = 0 }) 
 `
 }
 
-const appel = (titre = 'Voyez Arpet travailler sur un cas de votre entreprise') => `<section class="appel">
+const appel = (titre = 'Une démonstration sur un cas de votre entreprise') => `<section class="appel">
         <div class="cadre">
           <h2>${titre}</h2>
-          <p>Écrivez-nous en indiquant votre métier et la taille de votre équipe. Nous vous répondons sous deux jours ouvrés.</p>
+          <p>Écrivez-nous votre métier et la taille de votre équipe. Nous vous répondons sous deux jours ouvrés.</p>
           <div class="actions">
             <a class="bouton bouton-principal" href="${DEMO}">Demander une démonstration</a>
             <a href="mailto:contact@arpet.ai">contact@arpet.ai</a>
@@ -186,12 +186,12 @@ const EDITEUR = {
 }
 
 const descriptionSite =
-  'Arpet est un logiciel français de gestion pour les artisans et les entreprises du bâtiment : clients, planning, devis et chantiers au même endroit, des modules par métier, et une intelligence artificielle en option, qui lit les notices, les offres de prix et répond à vos questions.'
+  'Arpet est un logiciel français de gestion pour les entreprises qui installent et entretiennent du chauffage, de la climatisation, des poêles et du photovoltaïque. Il réunit les clients, le planning, les devis, les chantiers et les entretiens. Une IA en option lit les notices et les offres de prix.'
 
 const accueil = () =>
   page({
     chemin: '/',
-    titre: 'Arpet, logiciel de gestion pour les artisans du bâtiment',
+    titre: 'Arpet, logiciel de gestion pour les installateurs de chauffage, de climatisation et de solaire',
     description: descriptionSite,
     ld: {
       '@context': 'https://schema.org',
@@ -219,16 +219,16 @@ const accueil = () =>
     corps: `<main id="contenu">
       <section class="hero">
         <div class="cadre">
-          <h1>Le logiciel des installateurs, qui fait tourner le terrain et le bureau</h1>
+          <h1>Le logiciel de gestion des installateurs de chauffage, de climatisation et de solaire</h1>
           <p class="chapeau">
-            Chauffage, climatisation, pompes à chaleur, poêles, photovoltaïque : vous gérez vos demandes, vos poses et vos tournées d’entretien au même endroit.
-            Avec l’option IA, <span translate="no">Arpet</span> lit vos notices, range les prix de vos fournisseurs et prépare vos relances.
+            <span translate="no">Arpet</span> réunit vos clients, votre planning, vos devis, vos chantiers et vos entretiens.
+            En option, une IA lit les notices des fabricants et met à jour vos prix d’achat à partir des offres de vos fournisseurs.
           </p>
           <div class="actions">
             <a class="bouton bouton-principal" href="${DEMO}">Demander une démonstration</a>
             <a class="bouton bouton-second" href="#ia">Voir l’option IA</a>
           </div>
-          <p class="rassure">Reprise de votre fichier de clients incluse. Sur ordinateur, tablette et téléphone. Données hébergées à Paris.</p>
+          <p class="rassure">Nous reprenons votre fichier de clients. Vos données sont hébergées à Paris.</p>
           ${ecran('application', 1528, 648, 'Application Arpet, écran du planning : le menu, et la semaine de trois techniciens, avec des entretiens, des dépannages et une pose de deux jours.', true)}
           <p class="note-ecran">Écran réel d’Arpet. Les clients et les rendez-vous sont ceux d’une entreprise de démonstration.</p>
         </div>
@@ -236,11 +236,11 @@ const accueil = () =>
 
       <section class="section section-origine" id="origine">
         <div class="cadre deux">
-          <h2>Conçu chez un installateur, pour des installateurs</h2>
+          <h2>Arpet vient d’une entreprise d’installation</h2>
           <div class="texte">
             <p>
-              <span translate="no">Arpet</span> est né chez Mayer Energie, une entreprise d’installation et d’entretien d’Occitanie : pompes à chaleur, climatisation, poêles, photovoltaïque.
-              Le planning des techniciens, la réception du matériel avant la pose et les certificats d’entretien y servent tous les jours, sur de vrais chantiers.
+              <span translate="no">Arpet</span> a été développé chez Mayer Energie, qui installe et entretient des pompes à chaleur, des climatisations, des poêles et des panneaux photovoltaïques en Occitanie.
+              Ses techniciens s’en servent tous les jours pour leur planning, leurs poses et leurs entretiens.
             </p>
           </div>
         </div>
@@ -248,42 +248,41 @@ const accueil = () =>
 
       <section class="section" id="socle">
         <div class="cadre">
-          <h2>Tout ce qui fait tourner votre entreprise, au même endroit</h2>
+          <h2>Le socle, inclus pour chaque entreprise</h2>
           <p class="intro">
             Vous saisissez un client une fois. Sa fiche sert ensuite au planning, aux devis, aux chantiers et aux entretiens.
-            Ce socle est inclus pour chaque entreprise.
           </p>
 
           ${bloc(
-            'Toute l’histoire d’un client en dix secondes',
-            'L’historique d’un client est dispersé entre un classeur, un tableur et la mémoire de celui qui est passé chez lui.',
-            'Une fiche par client réunit ses appareils, son contrat, ses interventions, ses devis et ses documents. Le logiciel garde la trace de qui a modifié quoi, et quand.',
+            'La fiche du client',
+            'L’historique d’un client est dans un classeur, dans un tableur ou dans la tête du technicien qui est passé chez lui.',
+            'La fiche d’un client réunit ses appareils, son contrat, ses interventions, ses devis et ses documents. Chaque modification est datée et porte le nom de son auteur.',
             ecran('fiche-client', 821, 456, 'Fiche d’une cliente dans Arpet : contrat actif, deux équipements, historique des modifications, coordonnées et trajet depuis le siège.'),
           )}
 
           ${bloc(
-            'Un seul planning, toujours juste',
+            'Le planning',
             'Un rendez-vous déplacé au téléphone n’arrive pas jusqu’au technicien, qui se présente à la mauvaise heure.',
-            'Toute l’équipe voit le même planning, à jour. Chaque technicien a sa journée et son itinéraire sur sa tablette ou son téléphone.',
+            'Toute l’équipe voit le même planning. Chaque technicien ouvre sa journée et son itinéraire sur son téléphone.',
             ecran('planning-semaine', 1284, 450, 'Semaine du planning d’Arpet, vue de près : chaque rendez-vous avec son horaire, son client et sa ville, et le résumé de la journée de chaque technicien.'),
           )}
 
           ${bloc(
-            'Plus un devis oublié',
+            'Les demandes et les devis',
             'Un devis envoyé reste sans réponse et personne ne pense à relancer.',
             'Chaque demande est suivie du premier appel à la signature. Les devis sans réponse depuis trois semaines ressortent dans la liste de ce qui reste à traiter.',
             ecran('leads', 1130, 246, 'Suivi des demandes dans Arpet : quatre colonnes, de la nouvelle demande au devis envoyé, avec le montant de chaque projet.'),
           )}
 
           ${bloc(
-            'Aucune pose sans le matériel',
+            'Les chantiers',
             'La pose est planifiée alors que le matériel n’est pas arrivé.',
-            'Un devis accepté ouvre son chantier. Commandes et réceptions y sont suivies, une pose reste signalée comme provisoire tant que le matériel n’est pas reçu, et le client signe le procès-verbal de réception en ligne.',
+            'Un devis accepté ouvre un chantier. Vous y suivez les commandes et les réceptions. La pose reste provisoire au planning tant que le matériel n’est pas reçu. Le client signe le procès-verbal de réception en ligne.',
             ecran('chantiers', 780, 181, 'Suivi des chantiers dans Arpet : un chantier à commander et un chantier planifié, dont l’équipement et les matériaux sont reçus.'),
           )}
 
           ${bloc(
-            'Moins de route, plus de rendez-vous',
+            'La carte des clients',
             'Un rendez-vous accepté trop loin du dépôt coûte une demi-journée de route.',
             'Une carte montre vos clients et votre zone d’intervention, calculée en minutes de route depuis votre siège.',
             ecran('carte', 1287, 557, 'Carte d’Arpet : les clients et les demandes autour d’Albi, et le contour de la zone d’intervention.'),
@@ -309,11 +308,10 @@ const accueil = () =>
 
       <section class="section section-ia" id="ia">
         <div class="cadre">
-          <h2>L’option IA : vous demandez, Arpet s’en occupe</h2>
+          <h2>L’option IA</h2>
           <p class="intro">
-            <span translate="no">Arpet</span> a commencé comme un assistant pour les chantiers : il lisait les notices, les normes et les pièces d’un marché,
-            et répondait en citant sa source. Cette intelligence s’ajoute maintenant au logiciel, en option.
-            Sans elle, Arpet garde toutes ses fonctions de gestion.
+            <span translate="no">Arpet</span> a d’abord été un assistant de chantier, qui lisait les notices, les normes et les pièces d’un marché et citait ses sources.
+            Cette IA est maintenant une option du logiciel. Arpet fonctionne sans elle.
           </p>
           <dl class="fonctions">
             ${IA.map(([t, d]) => `<div>\n              <dt>${t}</dt>\n              <dd>${d}</dd>\n            </div>`).join('\n            ')}
@@ -323,16 +321,16 @@ const accueil = () =>
 
       <section class="section" id="modules">
         <div class="cadre">
-          <h2>Les modules de votre métier</h2>
-          <p class="intro">Entretiens, solaire, thermique, climatisation, fumisterie : vous activez ce qui sert à votre activité, quand vous en avez besoin.</p>
+          <h2>Les modules</h2>
+          <p class="intro">Vous activez les modules qui servent à votre activité : entretiens, solaire, thermique, climatisation, fumisterie.</p>
           ${ecran('entretiens', 786, 460, 'Module Entretiens et contrats d’Arpet : dix contrats actifs, huit entretiens planifiés avec leur date, leur prix et le certificat à remplir.')}
           <p class="note-ecran">Le module <a href="/modules/entretiens-contrats">Entretiens et contrats</a> : les entretiens de l’année, à planifier, planifiés et réalisés.</p>
           ${listesModules()}
           <div class="sur-mesure">
-            <h3>Un module développé pour votre entreprise</h3>
+            <h3>Module sur mesure</h3>
             <p>
-              Un certificat propre à votre activité, un calcul que vous faites sur Excel, une liaison avec un autre outil : nous le développons dans Arpet.
-              Mise en place à partir de 500 € HT selon la complexité, puis un abonnement mensuel.
+              Vous avez un certificat propre à votre activité, un calcul sur Excel ou un outil à relier. Nous développons le module dans Arpet.
+              La mise en place coûte à partir de 500 € HT selon la complexité, puis vous payez un abonnement mensuel.
             </p>
           </div>
         </div>

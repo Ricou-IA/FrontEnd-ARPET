@@ -17,7 +17,7 @@ export const MODULES = [
     ecran: ['entretiens', 786, 460, 'Module Entretiens et contrats d’Arpet : dix contrats actifs, huit entretiens planifiés avec leur date, leur prix et le certificat à remplir.'],
     nom: 'Entretiens et contrats',
     court: 'Contrats, tournées, certificats et SAV',
-    titre: 'Plus un entretien oublié, plus un dépannage perdu',
+    titre: 'Les entretiens, les contrats et le SAV de vos clients',
     chapeau:
       'Les entretiens de l’année se programment par secteur, les journées des techniciens se remplissent en comptant les trajets, et chaque dépannage est suivi jusqu’à la facture.',
     probleme:
@@ -36,7 +36,7 @@ export const MODULES = [
     slug: 'communication',
     nom: 'Communication',
     court: 'E-mails, SMS et campagnes',
-    titre: 'Vos clients sont prévenus, sans que vous y pensiez',
+    titre: 'Confirmations, rappels et relances envoyés automatiquement',
     chapeau:
       'Confirmations, rappels de rendez-vous et relances de devis partent tout seuls, au nom de votre entreprise, avec vos textes et vos couleurs.',
     probleme:
@@ -73,7 +73,7 @@ export const MODULES = [
     famille: 'metier',
     nom: 'Thermique',
     court: 'Déperditions et dimensionnement de pompe à chaleur',
-    titre: 'La bonne puissance de pompe à chaleur, calcul à l’appui',
+    titre: 'Le dimensionnement d’une pompe à chaleur selon la norme EN 12831',
     chapeau:
       'Les déperditions du logement se calculent pièce par pièce selon la norme EN 12831. Le client reçoit un rapport qui justifie la puissance retenue.',
     probleme:
@@ -123,7 +123,7 @@ export const MODULES = [
     slug: 'visibilite-locale',
     nom: 'Visibilité locale',
     court: 'Votre position sur Google, commune par commune',
-    titre: 'Sachez où vous ressortez sur Google, commune par commune',
+    titre: 'Votre position sur Google, commune par commune',
     chapeau:
       'La position de votre entreprise est relevée dans chaque commune de votre secteur, pour chaque recherche qui compte, et comparée d’un relevé à l’autre.',
     probleme:
@@ -138,7 +138,7 @@ export const MODULES = [
     slug: 'dpe',
     nom: 'DPE du logement',
     court: 'Le logement du client avant la visite',
-    titre: 'Connaître le logement avant d’y entrer',
+    titre: 'Le DPE du logement avant la visite',
     chapeau:
       'À partir de l’adresse du client, Arpet retrouve le diagnostic de performance énergétique : étiquette, pertes de chaleur et équipements déclarés.',
     probleme:
@@ -153,10 +153,10 @@ export const MODULES = [
 
 /** Ce que l'IA apporte, là où elle existe dans le logiciel. */
 export const IA = [
-  ['Vous demandez, il trouve', 'Écrivez votre question comme vous la poseriez à un collègue : « Quels clients n’ont pas eu leur entretien cette année ? ». La liste s’affiche et chaque ligne ouvre sa fiche.'],
-  ['Il lit les notices', 'La référence d’une pièce, la marche à suivre d’un dépannage : la réponse vient de la notice du fabricant et cite la page.'],
-  ['Il range vos prix', 'L’offre de prix d’un fournisseur arrive en PDF. Arpet la lit et met vos articles à jour.'],
-  ['Il écrit le premier jet', 'Votre campagne d’e-mails est rédigée. Vous corrigez, puis vous envoyez.'],
+  ['Questions sur vos clients', 'Vous écrivez « Quels clients n’ont pas eu leur entretien cette année ? ». Arpet affiche la liste, et chaque ligne ouvre la fiche du client.'],
+  ['Notices des fabricants', 'Vous cherchez la référence d’une pièce ou la marche à suivre d’un dépannage. Arpet répond à partir de la notice du fabricant et indique la page.'],
+  ['Prix des fournisseurs', 'Un fournisseur vous envoie son offre de prix en PDF. Arpet la lit et met à jour les prix d’achat de vos articles.'],
+  ['Campagnes d’e-mails', 'Arpet rédige une première version de votre campagne. Vous la corrigez avant l’envoi.'],
 ]
 
 export const QUESTIONS = [

@@ -214,7 +214,8 @@ a:hover {
 }
 
 .hero h1 {
-  max-width: 17ch;
+  max-width: 26ch;
+  font-size: clamp(2.125rem, 4.4vw, 3.375rem);
 }
 
 .hero .chapeau {
@@ -1128,7 +1129,7 @@ a:hover {
 }
 
 .hero-module h1 {
-  max-width: 20ch;
+  max-width: 24ch;
   font-size: clamp(2rem, 4.6vw, 3.25rem);
 }
 
