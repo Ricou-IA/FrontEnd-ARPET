@@ -4,7 +4,7 @@
 
 ## Pages
 
-- [Accueil](https://www.arpet.ai/) : le socle (clients, planning, devis, chantiers), l'intelligence artificielle, les connecteurs, la mise en place.
+- [Accueil](https://www.arpet.ai/) : la gestion (clients, planning, devis, chantiers), l'intelligence artificielle, les connecteurs, la mise en place.
 - [Module Entretiens et contrats](https://www.arpet.ai/modules/entretiens-contrats) : Les entretiens de l'année se programment par secteur, les journées des techniciens se remplissent en comptant les trajets, et chaque dépannage est suivi jusqu'à la facture.
 - [Module Communication](https://www.arpet.ai/modules/communication) : Confirmations, rappels de rendez-vous et relances de devis partent tout seuls, au nom de votre entreprise, avec vos textes et vos couleurs.
 - [Module Solaire](https://www.arpet.ai/modules/solaire) : Production, autoconsommation et rentabilité se chiffrent chez le client en trois étapes. Il repart avec son étude en PDF, à vos couleurs.

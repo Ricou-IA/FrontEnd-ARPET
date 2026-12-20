@@ -165,8 +165,8 @@ export const QUESTIONS = [
     'Arpet s’adresse aux artisans et aux entreprises du bâtiment qui installent, entretiennent et dépannent des équipements : chauffage, climatisation, pompes à chaleur, poêles, photovoltaïque.',
   ],
   [
-    'Que contient le socle, et que sont les modules ?',
-    'Le socle est toujours inclus : clients et équipements, planning, demandes et devis, chantiers, articles, équipe. S’y ajoutent des modules généraux (entretiens et contrats, communication) et des outils métier (solaire, thermique, climatisation, fumisterie), selon votre activité.',
+    'Qu’est-ce qui est inclus, et que sont les modules ?',
+    'Chaque entreprise dispose des clients et de leurs équipements, du planning, des demandes et des devis, des chantiers, des articles et de la gestion de l’équipe. S’y ajoutent des modules généraux (entretiens et contrats, communication) et des outils métier (solaire, thermique, climatisation, fumisterie), selon votre activité.',
   ],
   [
     'Arpet fonctionne-t-il sans intelligence artificielle ?',

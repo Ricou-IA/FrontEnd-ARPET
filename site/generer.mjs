@@ -50,7 +50,7 @@ const entete = () => `<a class="evitement" href="#contenu">Aller au contenu</a>
       <div class="cadre">
         <a class="marque" href="/" translate="no">Arpet</a>
         <nav class="menu" aria-label="Menu principal">
-          <a href="/#socle">Le socle</a>
+          <a href="/#gestion">La gestion</a>
           <details class="deroulant" data-menu>
             <summary>Modules</summary>
             <div class="panneau">
@@ -67,7 +67,7 @@ const entete = () => `<a class="evitement" href="#contenu">Aller au contenu</a>
           <details class="menu-mobile" data-menu>
             <summary aria-label="Ouvrir le menu"><span></span></summary>
             <nav class="panneau" aria-label="Menu">
-              <a href="/#socle"><b>Le socle</b></a>
+              <a href="/#gestion"><b>La gestion</b></a>
               <a href="/#ia"><b>IA</b></a>
               <a href="/#connecteurs"><b>Connecteurs</b></a>
               <a href="/#demarrer"><b>Mise en place</b></a>
@@ -90,7 +90,7 @@ const pied = () => `<footer class="pied">
           </div>
           <nav aria-label="Produit">
             <h2>Produit</h2>
-            <a href="/#socle">Le socle</a>
+            <a href="/#gestion">La gestion</a>
             <a href="/#ia">Intelligence artificielle</a>
             <a href="/#connecteurs">Connecteurs</a>
             <a href="/#demarrer">Mise en place</a>
@@ -246,11 +246,11 @@ const accueil = () =>
         </div>
       </section>
 
-      <section class="section" id="socle">
+      <section class="section" id="gestion">
         <div class="cadre">
-          <h2>Le socle, inclus pour chaque entreprise</h2>
+          <h2>La gestion de votre entreprise</h2>
           <p class="intro">
-            Vous saisissez un client une fois. Sa fiche sert ensuite au planning, aux devis, aux chantiers et aux entretiens.
+            Vous saisissez un client une fois. Sa fiche sert ensuite au planning, aux devis, aux chantiers et aux entretiens. Ces fonctions sont incluses pour chaque entreprise.
           </p>
 
           ${bloc(
@@ -410,7 +410,7 @@ const pageModule = (m) => {
           <p class="chapeau">${m.chapeau}</p>
           <div class="actions">
             <a class="bouton bouton-principal" href="${DEMO}">Demander une démonstration</a>
-            <a class="bouton bouton-second" href="/#socle">Voir le socle</a>
+            <a class="bouton bouton-second" href="/#gestion">Voir tout le logiciel</a>
           </div>
         </div>
       </section>
@@ -450,7 +450,7 @@ ${
       <section class="section">
         <div class="cadre">
           <h2>Les autres modules</h2>
-          <p class="intro">Ce module s’appuie sur <a href="/#socle">le socle d’Arpet</a> : clients, planning, devis et chantiers.</p>
+          <p class="intro">Ce module utilise les clients, le planning, les devis et les chantiers d’<a href="/#gestion">Arpet</a>.</p>
           ${listesModules(m.slug)}
         </div>
       </section>
@@ -523,7 +523,7 @@ ecrire(
 
 ## Pages
 
-- [Accueil](${SITE}/) : le socle (clients, planning, devis, chantiers), l'intelligence artificielle, les connecteurs, la mise en place.
+- [Accueil](${SITE}/) : la gestion (clients, planning, devis, chantiers), l'intelligence artificielle, les connecteurs, la mise en place.
 ${MODULES.map((m) => `- [Module ${m.nom}](${SITE}/modules/${m.slug}) : ${m.chapeau.replace(/’/g, "'")}`).join('\n')}
 - [Politique de confidentialité](${SITE}/confidentialite) : données traitées, hébergement, usage des accès Google, droits.
 - [Mentions légales](${SITE}/mentions-legales) : éditeur et hébergeur.
