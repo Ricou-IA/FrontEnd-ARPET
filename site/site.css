@@ -1370,8 +1370,13 @@ a:hover {
   scroll-margin-top: 5rem;
 }
 
-@media (min-width: 84rem) {
+.ecran a {
+  display: block;
+  cursor: zoom-in;
+}
+
+@media (min-width: 75rem) {
   .ecran-hero {
-    margin-inline: -7rem;
+    margin-inline: calc(50% - min(50vw - 1.5rem, 46rem));
   }
 }
