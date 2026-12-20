@@ -222,7 +222,7 @@ const accueil = () =>
             <a class="bouton bouton-principal" href="${DEMO}">Demander une démonstration</a>
             <a class="bouton bouton-second" href="#socle">Découvrir le socle</a>
           </div>
-          ${ecran('planning-semaine', 1528, 665, 'Écran du planning d’Arpet : la semaine de trois techniciens, avec des entretiens, des dépannages et une pose de deux jours.', true)}
+          ${ecran('planning-semaine', 1288, 450, 'Écran du planning d’Arpet : la semaine de trois techniciens, avec des entretiens, des dépannages et une pose de deux jours.', true)}
           <p class="note-ecran">Écran réel d’Arpet. Les clients et les rendez-vous sont ceux d’une entreprise de démonstration.</p>
         </div>
       </section>
@@ -239,28 +239,28 @@ const accueil = () =>
             'Clients et équipements',
             'L’historique d’un client est dispersé entre un classeur, un tableur et la mémoire de celui qui est passé chez lui.',
             'Une fiche par client réunit ses appareils, son contrat, ses interventions, ses devis et ses documents. Le logiciel garde la trace de qui a modifié quoi, et quand.',
-            ecran('fiche-client', 1312, 646, 'Fiche d’une cliente dans Arpet : contrat actif, deux équipements, historique des modifications, coordonnées et trajet depuis le siège.'),
+            ecran('fiche-client', 821, 456, 'Fiche d’une cliente dans Arpet : contrat actif, deux équipements, historique des modifications, coordonnées et trajet depuis le siège.'),
           )}
 
           ${bloc(
             'Planning',
             'Un rendez-vous déplacé au téléphone n’arrive pas jusqu’au technicien, qui se présente à la mauvaise heure.',
             'Toute l’équipe voit le même planning, à jour. Chaque technicien a sa journée et son itinéraire sur sa tablette ou son téléphone.',
-            ecran('planning-jour', 1308, 595, 'Journée du lundi dans le planning d’Arpet : cinq rendez-vous d’entretien et de dépannage répartis entre trois techniciens.'),
+            ecran('planning-jour', 545, 278, 'Journée du lundi dans le planning d’Arpet : cinq rendez-vous d’entretien et de dépannage répartis entre trois techniciens.'),
           )}
 
           ${bloc(
             'Demandes et devis',
             'Un devis envoyé reste sans réponse et personne ne pense à relancer.',
             'Chaque demande est suivie du premier appel à la signature. Les devis sans réponse depuis trois semaines ressortent dans la liste de ce qui reste à traiter.',
-            ecran('leads', 1264, 295, 'Suivi des demandes dans Arpet : quatre colonnes, de la nouvelle demande au devis envoyé, avec le montant de chaque projet.'),
+            ecran('leads', 1130, 246, 'Suivi des demandes dans Arpet : quatre colonnes, de la nouvelle demande au devis envoyé, avec le montant de chaque projet.'),
           )}
 
           ${bloc(
             'Chantiers',
             'La pose est planifiée alors que le matériel n’est pas arrivé.',
             'Un devis accepté ouvre son chantier. Commandes et réceptions y sont suivies, une pose reste signalée comme provisoire tant que le matériel n’est pas reçu, et le client signe le procès-verbal de réception en ligne.',
-            ecran('chantiers', 1308, 228, 'Suivi des chantiers dans Arpet : un chantier à commander et un chantier planifié, dont l’équipement et les matériaux sont reçus.'),
+            ecran('chantiers', 780, 181, 'Suivi des chantiers dans Arpet : un chantier à commander et un chantier planifié, dont l’équipement et les matériaux sont reçus.'),
           )}
 
           ${bloc(
@@ -304,7 +304,7 @@ const accueil = () =>
         <div class="cadre">
           <h2>Modules généraux et outils métier</h2>
           <p class="intro">Chaque module s’appuie sur le socle et s’active pour votre entreprise quand vous en avez besoin.</p>
-          ${ecran('entretiens', 1258, 650, 'Module Entretiens et contrats d’Arpet : dix contrats actifs, huit entretiens planifiés avec leur date, leur prix et le certificat à remplir.')}
+          ${ecran('entretiens', 786, 460, 'Module Entretiens et contrats d’Arpet : dix contrats actifs, huit entretiens planifiés avec leur date, leur prix et le certificat à remplir.')}
           <p class="note-ecran">Le module <a href="/modules/entretiens-contrats">Entretiens et contrats</a> : les entretiens de l’année, à planifier, planifiés et réalisés.</p>
           ${listesModules()}
         </div>
