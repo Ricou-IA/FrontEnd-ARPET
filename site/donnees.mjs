@@ -177,10 +177,10 @@ export const MODULES = [
 
 /** Ce que l'IA apporte, là où elle existe dans le logiciel. */
 export const IA = [
-  ['Sur la fiche d’un client', 'Posez une question sur ses appareils. La réponse vient de leurs notices et cite le document et la page.'],
-  ['En dépannage', 'L’IA cherche la référence d’une pièce ou la marche à suivre dans la notice du fabricant.'],
-  ['Dans vos articles', 'L’offre de prix d’un fournisseur, reçue en PDF, est lue et rangée dans vos articles.'],
-  ['Dans vos messages', 'Une campagne d’e-mails est rédigée en premier jet, que vous corrigez avant l’envoi.'],
+  ['Vous demandez, il trouve', 'Écrivez votre question comme vous la poseriez à un collègue : « Quels clients n’ont pas eu leur entretien cette année ? ». La liste s’affiche et chaque ligne ouvre sa fiche.'],
+  ['Il lit les notices', 'La référence d’une pièce, la marche à suivre d’un dépannage : la réponse vient de la notice du fabricant et cite la page.'],
+  ['Il range vos prix', 'L’offre de prix d’un fournisseur arrive en PDF. Arpet la lit et met vos articles à jour.'],
+  ['Il écrit le premier jet', 'Votre campagne d’e-mails est rédigée. Vous corrigez, puis vous envoyez.'],
 ]
 
 export const QUESTIONS = [

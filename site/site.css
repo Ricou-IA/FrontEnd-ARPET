@@ -1380,3 +1380,7 @@ a:hover {
     margin-inline: calc(50% - min(50vw - 1.5rem, 46rem));
   }
 }
+
+.relance {
+  margin-top: 3rem;
+}

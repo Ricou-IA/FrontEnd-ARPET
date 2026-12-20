@@ -142,7 +142,7 @@ function page({ chemin, titre, description, corps, ld = null, profondeur = 0 }) 
 `
 }
 
-const appel = (titre = 'Voir Arpet sur un cas de votre entreprise') => `<section class="appel">
+const appel = (titre = 'Voyez Arpet travailler sur un cas de votre entreprise') => `<section class="appel">
         <div class="cadre">
           <h2>${titre}</h2>
           <p>Écrivez-nous en indiquant votre métier et la taille de votre équipe. Nous vous répondons sous deux jours ouvrés.</p>
@@ -182,7 +182,7 @@ const EDITEUR = {
 }
 
 const descriptionSite =
-  'Arpet est un logiciel français de gestion pour les artisans et les entreprises du bâtiment : clients, planning, devis et chantiers dans un socle commun, des modules par métier, et l’intelligence artificielle intégrée à chacun.'
+  'Arpet est un logiciel français de gestion pour les artisans et les entreprises du bâtiment : clients, planning, devis et chantiers au même endroit, des modules par métier, et une intelligence artificielle qui lit les notices, les offres de prix et répond à vos questions.'
 
 const accueil = () =>
   page({
@@ -215,58 +215,72 @@ const accueil = () =>
     corps: `<main id="contenu">
       <section class="hero">
         <div class="cadre">
-          <h1>Le logiciel de gestion des artisans du bâtiment</h1>
+          <h1>Le logiciel de gestion des artisans, avec une IA qui fait le travail de bureau à votre place</h1>
           <p class="chapeau">
-            <span translate="no">Arpet</span> réunit vos clients, votre planning, vos devis et vos chantiers dans un socle commun.
-            Vous y ajoutez les modules de votre métier. Une entreprise de chauffage et de climatisation du Tarn l’utilise chaque jour.
+            Vous posez une question, <span translate="no">Arpet</span> répond. Il trouve la référence d’une pièce dans la notice du fabricant,
+            lit les offres de prix de vos fournisseurs et sort la liste des clients à rappeler.
+            Vos clients, votre planning, vos devis et vos chantiers sont au même endroit.
           </p>
           <div class="actions">
             <a class="bouton bouton-principal" href="${DEMO}">Demander une démonstration</a>
-            <a class="bouton bouton-second" href="#socle">Découvrir le socle</a>
+            <a class="bouton bouton-second" href="#ia">Voir ce que fait l’IA</a>
           </div>
           ${ecran('application', 1528, 648, 'Application Arpet, écran du planning : le menu, et la semaine de trois techniciens, avec des entretiens, des dépannages et une pose de deux jours.', true)}
           <p class="note-ecran">Écran réel d’Arpet. Les clients et les rendez-vous sont ceux d’une entreprise de démonstration.</p>
         </div>
       </section>
 
+      <section class="section section-ia" id="ia">
+        <div class="cadre">
+          <h2>Vous demandez, Arpet s’en occupe</h2>
+          <p class="intro">
+            <span translate="no">Arpet</span> a commencé comme un assistant pour les chantiers : il lisait les notices, les normes et les pièces d’un marché,
+            et répondait en citant sa source. Cette intelligence travaille maintenant dans chaque écran du logiciel.
+          </p>
+          <dl class="fonctions">
+            ${IA.map(([t, d]) => `<div>\n              <dt>${t}</dt>\n              <dd>${d}</dd>\n            </div>`).join('\n            ')}
+          </dl>
+        </div>
+      </section>
+
       <section class="section" id="socle">
         <div class="cadre">
-          <h2>Le socle, inclus pour chaque entreprise</h2>
+          <h2>Tout ce qui fait tourner votre entreprise, au même endroit</h2>
           <p class="intro">
-            Le socle décrit votre entreprise, vos clients et leurs appareils. Chaque information y est saisie une fois
-            et sert ensuite au planning, aux devis et aux chantiers.
+            Vous saisissez un client une fois. Sa fiche sert ensuite au planning, aux devis, aux chantiers et aux entretiens.
+            Ce socle est inclus pour chaque entreprise.
           </p>
 
           ${bloc(
-            'Clients et équipements',
+            'Toute l’histoire d’un client en dix secondes',
             'L’historique d’un client est dispersé entre un classeur, un tableur et la mémoire de celui qui est passé chez lui.',
             'Une fiche par client réunit ses appareils, son contrat, ses interventions, ses devis et ses documents. Le logiciel garde la trace de qui a modifié quoi, et quand.',
             ecran('fiche-client', 821, 456, 'Fiche d’une cliente dans Arpet : contrat actif, deux équipements, historique des modifications, coordonnées et trajet depuis le siège.'),
           )}
 
           ${bloc(
-            'Planning',
+            'Un seul planning, toujours juste',
             'Un rendez-vous déplacé au téléphone n’arrive pas jusqu’au technicien, qui se présente à la mauvaise heure.',
             'Toute l’équipe voit le même planning, à jour. Chaque technicien a sa journée et son itinéraire sur sa tablette ou son téléphone.',
             ecran('planning-semaine', 1284, 450, 'Semaine du planning d’Arpet, vue de près : chaque rendez-vous avec son horaire, son client et sa ville, et le résumé de la journée de chaque technicien.'),
           )}
 
           ${bloc(
-            'Demandes et devis',
+            'Plus un devis oublié',
             'Un devis envoyé reste sans réponse et personne ne pense à relancer.',
             'Chaque demande est suivie du premier appel à la signature. Les devis sans réponse depuis trois semaines ressortent dans la liste de ce qui reste à traiter.',
             ecran('leads', 1130, 246, 'Suivi des demandes dans Arpet : quatre colonnes, de la nouvelle demande au devis envoyé, avec le montant de chaque projet.'),
           )}
 
           ${bloc(
-            'Chantiers',
+            'Aucune pose sans le matériel',
             'La pose est planifiée alors que le matériel n’est pas arrivé.',
             'Un devis accepté ouvre son chantier. Commandes et réceptions y sont suivies, une pose reste signalée comme provisoire tant que le matériel n’est pas reçu, et le client signe le procès-verbal de réception en ligne.',
             ecran('chantiers', 780, 181, 'Suivi des chantiers dans Arpet : un chantier à commander et un chantier planifié, dont l’équipement et les matériaux sont reçus.'),
           )}
 
           ${bloc(
-            'Territoire',
+            'Moins de route, plus de rendez-vous',
             'Un rendez-vous accepté trop loin du dépôt coûte une demi-journée de route.',
             'Une carte montre vos clients et votre zone d’intervention, calculée en minutes de route depuis votre siège.',
             ecran('carte', 1287, 557, 'Carte d’Arpet : les clients et les demandes autour d’Albi, et le contour de la zone d’intervention.'),
@@ -286,26 +300,14 @@ const accueil = () =>
               <dd>Devis, certificats et procès-verbaux portent votre logo, vos mentions et votre signature.</dd>
             </div>
           </dl>
-        </div>
-      </section>
-
-      <section class="section section-ia" id="ia">
-        <div class="cadre">
-          <h2>L’intelligence artificielle, dans chaque outil</h2>
-          <p class="intro">
-            Dans Arpet, l’IA est intégrée aux écrans où elle fait gagner du temps. Elle lit vos notices, vos offres de prix et vos documents,
-            et chaque réponse indique d’où elle vient.
-          </p>
-          <dl class="fonctions">
-            ${IA.map(([t, d]) => `<div>\n              <dt>${t}</dt>\n              <dd>${d}</dd>\n            </div>`).join('\n            ')}
-          </dl>
+          <p class="relance"><a class="bouton bouton-principal" href="${DEMO}">Demander une démonstration</a></p>
         </div>
       </section>
 
       <section class="section" id="modules">
         <div class="cadre">
-          <h2>Modules généraux et outils métier</h2>
-          <p class="intro">Chaque module s’appuie sur le socle et s’active pour votre entreprise quand vous en avez besoin.</p>
+          <h2>Les modules de votre métier</h2>
+          <p class="intro">Entretiens, solaire, thermique, climatisation, fumisterie : vous activez ce qui sert à votre activité, quand vous en avez besoin.</p>
           ${ecran('entretiens', 786, 460, 'Module Entretiens et contrats d’Arpet : dix contrats actifs, huit entretiens planifiés avec leur date, leur prix et le certificat à remplir.')}
           <p class="note-ecran">Le module <a href="/modules/entretiens-contrats">Entretiens et contrats</a> : les entretiens de l’année, à planifier, planifiés et réalisés.</p>
           ${listesModules()}
@@ -316,7 +318,7 @@ const accueil = () =>
         <div class="cadre deux">
           <div>
             <h2>Mise en place</h2>
-            <p class="intro">Arpet s’ouvre aux entreprises une par une, avec un accompagnement au démarrage.</p>
+            <p class="intro">Nous reprenons votre fichier de clients et nous réglons Arpet avec vous. Vous commencez avec vos vraies données.</p>
             <ol class="etapes">
               <li>
                 <h3>Démonstration</h3>
