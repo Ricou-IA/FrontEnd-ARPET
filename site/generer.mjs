@@ -3,7 +3,7 @@
 import { mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { SITE, APP, DEMO, MODULES, FAMILLES, IA, QUESTIONS } from './donnees.mjs'
+import { SITE, APP, DEMO, AGENDA_URL, TELEPHONE, FORMULAIRE_ENDPOINT, MODULES, FAMILLES, IA, QUESTIONS } from './donnees.mjs'
 
 const ici = path.dirname(fileURLToPath(import.meta.url))
 const racine = path.resolve(ici, '..')
@@ -121,7 +121,7 @@ const pied = () => `<footer class="pied">
 ${FAMILLES.map((f) => `          <nav aria-label="${f.titre}">\n            <h2>${f.titre}</h2>\n            ${f.modules.map((m) => `<a href="/modules/${m.slug}">${m.nom}</a>`).join('\n            ')}\n          </nav>`).join('\n')}
           <nav aria-label="Société">
             <h2>Société</h2>
-            <a href="mailto:contact@arpet.ai">contact@arpet.ai</a>
+            <a href="mailto:contact@arpet.ai">contact@arpet.ai</a>${TELEPHONE ? `\n            <a href="tel:${TELEPHONE.replace(/\s/g, '')}">${TELEPHONE}</a>` : ''}
             <a href="${APP}">Se connecter</a>
             <a href="/confidentialite">Politique de confidentialité</a>
             <a href="/mentions-legales">Mentions légales</a>
@@ -171,10 +171,9 @@ function page({ chemin, titre, description, corps, ld = null, profondeur = 0 }) 
 const appel = (titre = 'Une démonstration sur un cas de votre entreprise') => `<section class="appel">
         <div class="cadre">
           <h2>${titre}</h2>
-          <p>Écrivez-nous votre métier et la taille de votre équipe. Nous vous répondons sous deux jours ouvrés.</p>
+          <p>20 minutes en visio sur un cas réel de votre entreprise. Vous voyez l’outil tourner, vous posez vos questions, vous décidez.</p>
           <div class="actions">
             <a class="bouton bouton-principal" href="${DEMO}">Demander une démonstration</a>
-            <a href="mailto:contact@arpet.ai">contact@arpet.ai</a>
           </div>
         </div>
       </section>`
@@ -258,14 +257,27 @@ const accueil = () =>
       </section>
 
       <section class="section section-origine" id="origine">
-        <div class="cadre deux">
-          <h2>Arpet vient d’une entreprise d’installation</h2>
-          <div class="texte">
-            <p>
-              <span translate="no">Arpet</span> a été développé chez Mayer Energie, qui installe et entretient des pompes à chaleur, des climatisations, des poêles et des panneaux photovoltaïques en Occitanie.
-              Ses techniciens s’en servent tous les jours pour leur planning, leurs poses et leurs entretiens.
-            </p>
-          </div>
+        <div class="cadre">
+          <h2>Un logiciel fait pour les installateurs</h2>
+          <p class="intro">
+            Les logiciels généralistes du bâtiment s’arrêtent au devis. Les gros logiciels de gestion se paient par utilisateur et les techniciens mettent des mois à les adopter.
+            <span translate="no">Arpet</span> est fait pour les entreprises qui vendent, posent, entretiennent et dépannent des équipements thermiques et solaires.
+          </p>
+          <!-- Volume de clients : à ajouter seulement avec un chiffre réel validé par Eric -->
+          <dl class="fonctions fonctions-trois">
+            <div>
+              <dt>Métier énergie et CVC</dt>
+              <dd>Pompes à chaleur, climatisation, poêles, fumisterie, photovoltaïque, contrats et SAV.</dd>
+            </div>
+            <div>
+              <dt>Démarrage accompagné</dt>
+              <dd>Nous reprenons votre fichier de clients, en Excel ou en CSV, avec un contrôle des doublons.</dd>
+            </div>
+            <div>
+              <dt>Sur mesure</dt>
+              <dd>Un besoin propre à votre entreprise devient un module Arpet, à partir de 500 € HT.</dd>
+            </div>
+          </dl>
         </div>
       </section>
 
@@ -353,7 +365,7 @@ const accueil = () =>
             <h3>Module sur mesure</h3>
             <p>
               Vous avez un certificat propre à votre activité, un calcul sur Excel ou un outil à relier. Nous développons le module dans Arpet.
-              La mise en place coûte à partir de 500 € HT selon la complexité, puis vous payez un abonnement mensuel.
+              La mise en place coûte à partir de 500 € HT selon la complexité, puis vous payez un abonnement mensuel.
             </p>
           </div>
         </div>
@@ -483,6 +495,94 @@ ${
   })
 }
 
+// ---------- Page de demande de démonstration ----------
+
+const METIERS = ['Pompes à chaleur et chauffage', 'Climatisation', 'Poêles et fumisterie', 'Photovoltaïque', 'Plusieurs métiers']
+const TAILLES = ['1 à 3', '4 à 10', '11 à 25', 'Plus de 25']
+
+const pageDemo = () =>
+  page({
+    chemin: '/demo',
+    titre: 'Demander une démonstration d’Arpet',
+    description: 'Une démonstration d’Arpet de 20 minutes, en visio, sur un cas réel de votre entreprise : une fiche client, une tournée d’entretien ou un chiffrage.',
+    corps: `<main id="contenu">
+      <section class="hero hero-module">
+        <div class="cadre deux">
+          <div>
+            <h1>Réservez votre démonstration de 20 minutes</h1>
+            <p class="chapeau">
+              Nous partons d’un cas réel de votre entreprise : une fiche client, une tournée d’entretien ou un chiffrage.
+              Vous voyez l’outil tourner, vous posez vos questions, vous décidez.
+            </p>
+            ${TELEPHONE ? `<p class="rassure">Vous préférez appeler ? <a href="tel:${TELEPHONE.replace(/\s/g, '')}">${TELEPHONE}</a></p>` : ''}
+          </div>
+          <form class="formulaire" id="demande" action="mailto:contact@arpet.ai" method="post" enctype="text/plain" novalidate>
+            <div class="champ">
+              <label for="nom">Nom et entreprise</label>
+              <input id="nom" name="nom" type="text" autocomplete="name" required />
+              <p class="erreur" id="erreur-nom" hidden>Erreur : indiquez votre nom et votre entreprise.</p>
+            </div>
+            <div class="champ">
+              <label for="contact">Téléphone ou e-mail</label>
+              <input id="contact" name="contact" type="text" required />
+              <p class="erreur" id="erreur-contact" hidden>Erreur : indiquez un téléphone ou un e-mail.</p>
+            </div>
+            <div class="champ">
+              <label for="metier">Votre métier</label>
+              <select id="metier" name="metier" required>
+                <option value="">Choisir</option>
+                ${METIERS.map((m) => `<option>${m}</option>`).join('\n                ')}
+              </select>
+              <p class="erreur" id="erreur-metier" hidden>Erreur : choisissez votre métier.</p>
+            </div>
+            <fieldset class="champ">
+              <legend>Taille de l’équipe</legend>
+              <div class="choix">
+                ${TAILLES.map((t, i) => `<label><input type="radio" name="taille" value="${t}"${i === 1 ? ' checked' : ''} /> <span>${t}</span></label>`).join('\n                ')}
+              </div>
+            </fieldset>
+            <button class="bouton bouton-principal" type="submit">${AGENDA_URL ? 'Être rappelé ou choisir mon créneau' : 'Envoyer ma demande'}</button>
+            <p class="note-formulaire">${AGENDA_URL ? '' : 'Nous vous rappelons pour fixer le créneau.'}</p>
+            <div class="suite" id="suite" role="status" aria-live="polite" hidden>
+              <p id="suite-texte"></p>
+              ${AGENDA_URL ? `<p><a class="bouton bouton-second" href="${AGENDA_URL}">Choisir mon créneau</a></p>` : ''}
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+    <script>
+      (function () {
+        var f = document.getElementById('demande');
+        var adresse = ${JSON.stringify(FORMULAIRE_ENDPOINT)};
+        f.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var premier = null;
+          ['nom', 'contact', 'metier'].forEach(function (n) {
+            var c = f.elements[n], vide = !c.value.trim();
+            document.getElementById('erreur-' + n).hidden = !vide;
+            c.setAttribute('aria-invalid', vide ? 'true' : 'false');
+            if (vide && !premier) premier = c;
+          });
+          if (premier) { premier.focus(); return; }
+          var v = { nom: f.elements.nom.value.trim(), contact: f.elements.contact.value.trim(), metier: f.elements.metier.value, taille: f.elements.taille.value };
+          var suite = document.getElementById('suite'), texte = document.getElementById('suite-texte');
+          function montrer(t) { texte.textContent = t; suite.hidden = false; }
+          if (adresse) {
+            var b = f.querySelector('button'); b.disabled = true; b.textContent = 'Envoi…';
+            fetch(adresse, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(v) })
+              .then(function (r) { if (!r.ok) throw 0; montrer('Demande reçue.'); b.textContent = 'Demande envoyée'; })
+              .catch(function () { b.disabled = false; b.textContent = 'Envoyer ma demande'; montrer('Erreur : la demande n’est pas partie. Réessayez ou écrivez à contact@arpet.ai.'); });
+          } else {
+            var corps = 'Nom et entreprise : ' + v.nom + '\n' + 'Téléphone ou e-mail : ' + v.contact + '\n' + 'Métier : ' + v.metier + '\n' + 'Taille de l’équipe : ' + v.taille;
+            location.href = 'mailto:contact@arpet.ai?subject=' + encodeURIComponent('Demande de démonstration Arpet') + '&body=' + encodeURIComponent(corps);
+            montrer('Votre messagerie s’ouvre avec votre demande. Envoyez le message pour la valider.');
+          }
+        });
+      })();
+    </script>`,
+  })
+
 // ---------- Pages de texte ----------
 
 const pageTexte = (chemin, fichier, titre, description) =>
@@ -510,6 +610,7 @@ const ecrire = (relatif, contenu) => {
 rmSync(path.join(racine, 'modules'), { recursive: true, force: true })
 ecrire('index.html', accueil())
 for (const m of MODULES) ecrire(`modules/${m.slug}.html`, pageModule(m))
+ecrire('demo.html', pageDemo())
 ecrire(
   'confidentialite.html',
   pageTexte(
@@ -529,7 +630,7 @@ ecrire(
   ),
 )
 
-const urls = ['/', ...MODULES.map((m) => `/modules/${m.slug}`), '/confidentialite', '/mentions-legales']
+const urls = ['/', '/demo', ...MODULES.map((m) => `/modules/${m.slug}`), '/confidentialite', '/mentions-legales']
 ecrire(
   'public/sitemap.xml',
   `<?xml version="1.0" encoding="UTF-8"?>
@@ -548,6 +649,7 @@ ecrire(
 
 - [Accueil](${SITE}/) : la gestion (clients, planning, devis, chantiers), l'intelligence artificielle, les connecteurs, la mise en place.
 ${MODULES.map((m) => `- [Module ${m.nom}](${SITE}/modules/${m.slug}) : ${m.chapeau.replace(/’/g, "'")}`).join('\n')}
+- [Demander une démonstration](${SITE}/demo) : démonstration de 20 minutes sur un cas de votre entreprise.
 - [Politique de confidentialité](${SITE}/confidentialite) : données traitées, hébergement, usage des accès Google, droits.
 - [Mentions légales](${SITE}/mentions-legales) : éditeur et hébergeur.
 

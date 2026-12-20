@@ -1565,3 +1565,110 @@ a:hover {
     max-width: none;
   }
 }
+
+@media (max-width: 39.99rem) {
+  .marque-plomb {
+    display: none;
+  }
+}
+
+@media (min-width: 52rem) {
+  .fonctions-trois {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ---------- Formulaire de démonstration ---------- */
+
+.formulaire {
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--blanc);
+  border: 1px solid var(--trait-fort);
+  border-radius: 16px;
+}
+
+.champ {
+  display: grid;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.champ label,
+.champ legend {
+  font-weight: 600;
+  padding: 0;
+}
+
+.champ input[type='text'],
+.champ select {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0 0.875rem;
+  font: inherit;
+  color: var(--texte);
+  background: var(--blanc);
+  border: 1px solid #a39a8e;
+  border-radius: 10px;
+}
+
+.champ input[aria-invalid='true'],
+.champ select[aria-invalid='true'] {
+  border-width: 2px;
+  border-color: var(--texte);
+}
+
+.choix {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.375rem;
+}
+
+.choix label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 0.875rem;
+  font-weight: 400;
+  border: 1px solid var(--trait-fort);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.choix input {
+  accent-color: var(--vert);
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.erreur {
+  margin: 0;
+  font-weight: 600;
+}
+
+.note-formulaire,
+.suite p {
+  margin: 0;
+  color: var(--texte-2);
+}
+
+.note-formulaire:empty {
+  display: none;
+}
+
+.suite {
+  padding-top: 1rem;
+  border-top: 1px solid var(--trait-fort);
+  display: grid;
+  gap: 0.75rem;
+}
+
+.suite[hidden] {
+  display: none;
+}

@@ -5,7 +5,13 @@
 
 export const SITE = 'https://www.arpet.ai'
 export const APP = 'https://app.arpet.ai/login'
-export const DEMO = 'mailto:contact@arpet.ai?subject=Demande%20de%20d%C3%A9monstration%20Arpet'
+export const DEMO = '/demo'
+
+// Réglages de la page /demo. Une valeur vide retire le bloc correspondant, le site reste utilisable.
+export const AGENDA_URL = '' // lien de prise de rendez-vous (créneaux de 20 minutes)
+export const TELEPHONE = '' // numéro direct, affiché sur /demo et en pied de page
+export const FORMULAIRE_ENDPOINT = '' // adresse qui reçoit le formulaire (POST JSON) ; vide : la messagerie s'ouvre avec la demande
+export const VIDEO_URL = '' // vidéo de démonstration
 
 /**
  * Modules présentés sur le site, dans l'ordre du menu.
@@ -165,6 +171,10 @@ export const QUESTIONS = [
     'Arpet s’adresse aux artisans et aux entreprises du bâtiment qui installent, entretiennent et dépannent des équipements : chauffage, climatisation, pompes à chaleur, poêles, photovoltaïque.',
   ],
   [
+    'Pourquoi Arpet plutôt qu’un logiciel du bâtiment généraliste ?',
+    'Un logiciel de devis généraliste ne gère ni le parc d’appareils, ni les tournées d’entretien par secteur, ni les études de pompe à chaleur, de solaire, de climatisation ou de fumisterie, ni le matériel reçu avant la pose. Arpet couvre tout le cycle du client d’un installateur.',
+  ],
+  [
     'Qu’est-ce qui est inclus, et que sont les modules ?',
     'Chaque entreprise dispose des clients et de leurs équipements, du planning, des demandes et des devis, des chantiers, des articles et de la gestion de l’équipe. S’y ajoutent des modules généraux (entretiens et contrats, communication) et des outils métier (solaire, thermique, climatisation, fumisterie), selon votre activité.',
   ],
@@ -178,7 +188,11 @@ export const QUESTIONS = [
   ],
   [
     'Puis-je demander une fonction propre à mon entreprise ?',
-    'Oui. Si un besoin manque, nous développons un module pour votre entreprise, directement dans Arpet : mise en place à partir de 500 € HT selon la complexité, puis un abonnement mensuel.',
+    'Oui. Si un besoin manque, nous développons un module pour votre entreprise, directement dans Arpet : mise en place à partir de 500 € HT selon la complexité, puis un abonnement mensuel.',
+  ],
+  [
+    'Comment voir Arpet ?',
+    'Demandez une démonstration de 20 minutes. Nous testons Arpet sur un cas concret de votre entreprise.',
   ],
   [
     'Où sont enregistrées les données de mon entreprise ?',

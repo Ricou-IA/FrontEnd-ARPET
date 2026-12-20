@@ -9,6 +9,7 @@ function pagesDuSite(): Record<string, string> {
     index: path.resolve(__dirname, 'index.html'),
     confidentialite: path.resolve(__dirname, 'confidentialite.html'),
     'mentions-legales': path.resolve(__dirname, 'mentions-legales.html'),
+    demo: path.resolve(__dirname, 'demo.html'),
     app: path.resolve(__dirname, 'app.html'),
   }
   const dossier = path.resolve(__dirname, 'modules')
