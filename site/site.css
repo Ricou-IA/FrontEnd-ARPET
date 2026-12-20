@@ -1432,7 +1432,7 @@ a:hover {
 }
 
 .hero-accueil {
-  --maille: 0.875rem;
+  --carreau: 8.5rem;
   --bord: 38.5rem;
   position: relative;
   text-align: center;
@@ -1440,33 +1440,28 @@ a:hover {
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15'%3E%3Cpath d='M7.5 0v15M0 7.5h15' stroke='%231c1915' stroke-opacity='.45' stroke-width='1'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15'%3E%3Cpath d='M7.5 0v15M0 7.5h15' stroke='%231c1915' stroke-opacity='.45' stroke-width='1'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15'%3E%3Cpath d='M7.5 0v15M0 7.5h15' stroke='%231c1915' stroke-opacity='.45' stroke-width='1'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15'%3E%3Cpath d='M7.5 0v15M0 7.5h15' stroke='%231c1915' stroke-opacity='.45' stroke-width='1'/%3E%3C/svg%3E"),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .17 0 0 0 0 .12 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E"),
-    radial-gradient(ellipse 46rem 22rem at 50% 15rem, rgba(250, 249, 246, 0.96) 0%, rgba(250, 249, 246, 0.7) 45%, rgba(250, 249, 246, 0) 100%),
+    radial-gradient(ellipse 44rem 20rem at 50% 15rem, rgba(250, 249, 246, 1) 0%, rgba(250, 249, 246, 0.85) 50%, rgba(250, 249, 246, 0) 100%),
+    radial-gradient(ellipse 22rem 16rem at 12% 78%, rgba(250, 249, 246, 0.95) 0%, rgba(250, 249, 246, 0) 100%),
+    radial-gradient(ellipse 26rem 14rem at 90% 22%, rgba(250, 249, 246, 0.95) 0%, rgba(250, 249, 246, 0) 100%),
+    radial-gradient(ellipse 20rem 14rem at 78% 96%, rgba(250, 249, 246, 0.9) 0%, rgba(250, 249, 246, 0) 100%),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .26 0 0 0 .5 -.14'/%3E%3C/filter%3E%3Crect width='900' height='900' filter='url(%23n)'/%3E%3C/svg%3E"),
-    linear-gradient(to right, rgba(28, 25, 21, 0.085) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(28, 25, 21, 0.085) 1px, transparent 1px),
-    linear-gradient(to right, rgba(28, 25, 21, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(28, 25, 21, 0.045) 1px, transparent 1px),
-    linear-gradient(to right, rgba(28, 25, 21, 0.022) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(28, 25, 21, 0.022) 1px, transparent 1px);
-  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat, no-repeat, repeat, repeat, repeat, repeat, repeat, repeat, repeat;
+    linear-gradient(to right, rgba(28, 25, 21, 0.075) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(28, 25, 21, 0.075) 1px, transparent 1px);
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat, repeat;
   background-size:
     15px 15px, 15px 15px, 15px 15px, 15px 15px,
     220px 220px,
-    100% 100%,
+    100% 100%, 100% 100%, 100% 100%, 100% 100%,
     900px 900px,
-    calc(var(--maille) * 10) calc(var(--maille) * 10),
-    calc(var(--maille) * 10) calc(var(--maille) * 10),
-    calc(var(--maille) * 5) calc(var(--maille) * 5),
-    calc(var(--maille) * 5) calc(var(--maille) * 5),
-    var(--maille) var(--maille),
-    var(--maille) var(--maille);
+    var(--carreau) var(--carreau),
+    var(--carreau) var(--carreau);
   background-position:
     calc(50% - 36rem) 2.6rem,
     calc(50% + 36rem) 2.6rem,
     calc(50% - 44rem) calc(100% - 5rem),
     calc(50% + 44rem) calc(100% - 5rem),
-    0 0, 0 0, center top,
-    center top, center top, center top, center top, center top, center top;
+    0 0, 0 0, 0 0, 0 0, 0 0, center top,
+    center top, center top;
   border-bottom: 1px solid var(--trait-fort);
 }
 
@@ -1540,10 +1535,14 @@ a:hover {
     inset: 0 calc(50% - var(--bord) - 12px);
     pointer-events: none;
     background:
-      repeating-linear-gradient(to bottom, rgba(28, 25, 21, 0.4) 0 1px, transparent 1px 40px) left 0 top 6.5rem / 11px 22rem no-repeat,
-      repeating-linear-gradient(to bottom, rgba(28, 25, 21, 0.3) 0 1px, transparent 1px 8px) left 5px top 6.5rem / 6px 22rem no-repeat,
-      repeating-linear-gradient(to bottom, rgba(28, 25, 21, 0.4) 0 1px, transparent 1px 40px) right 0 top 10.5rem / 11px 28rem no-repeat,
-      repeating-linear-gradient(to bottom, rgba(28, 25, 21, 0.3) 0 1px, transparent 1px 8px) right 5px top 10.5rem / 6px 28rem no-repeat;
+      repeating-linear-gradient(to bottom, rgba(28, 25, 21, 0.4) 0 1px, transparent 1px 40px) left 0 top 6rem / 11px 9rem no-repeat,
+      repeating-linear-gradient(to bottom, rgba(28, 25, 21, 0.28) 0 1px, transparent 1px 8px) left 5px top 6rem / 6px 9rem no-repeat,
+      repeating-linear-gradient(to bottom, rgba(28, 25, 21, 0.4) 0 1px, transparent 1px 40px) left 0 top 19rem / 11px 7.5rem no-repeat,
+      repeating-linear-gradient(to bottom, rgba(28, 25, 21, 0.28) 0 1px, transparent 1px 8px) left 5px top 19rem / 6px 7.5rem no-repeat,
+      repeating-linear-gradient(to bottom, rgba(28, 25, 21, 0.4) 0 1px, transparent 1px 40px) right 0 top 10.5rem / 11px 13rem no-repeat,
+      repeating-linear-gradient(to bottom, rgba(28, 25, 21, 0.28) 0 1px, transparent 1px 8px) right 5px top 10.5rem / 6px 13rem no-repeat,
+      repeating-linear-gradient(to bottom, rgba(28, 25, 21, 0.4) 0 1px, transparent 1px 40px) right 0 top 27rem / 11px 8rem no-repeat,
+      repeating-linear-gradient(to bottom, rgba(28, 25, 21, 0.28) 0 1px, transparent 1px 8px) right 5px top 27rem / 6px 8rem no-repeat;
   }
 
   .hero-plomb {
