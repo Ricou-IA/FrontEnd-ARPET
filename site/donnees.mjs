@@ -193,6 +193,10 @@ export const QUESTIONS = [
     'Le socle est toujours inclus : clients et équipements, planning, demandes et devis, chantiers, articles, équipe. S’y ajoutent des modules généraux (entretiens et contrats, communication) et des outils métier (solaire, thermique, climatisation, fumisterie), selon votre activité.',
   ],
   [
+    'Arpet fonctionne-t-il sans intelligence artificielle ?',
+    'Oui. Clients, planning, devis, chantiers et modules fonctionnent sans IA. L’IA est une option qui s’ajoute à votre abonnement : elle lit les notices et les offres de prix, répond à vos questions et rédige vos e-mails.',
+  ],
+  [
     'Où sont enregistrées les données de mon entreprise ?',
     'Les données de votre entreprise sont enregistrées dans une base de données hébergée à Paris. Chaque entreprise ne voit que ses propres données.',
   ],

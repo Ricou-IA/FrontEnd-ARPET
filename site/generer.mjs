@@ -182,7 +182,7 @@ const EDITEUR = {
 }
 
 const descriptionSite =
-  'Arpet est un logiciel français de gestion pour les artisans et les entreprises du bâtiment : clients, planning, devis et chantiers au même endroit, des modules par métier, et une intelligence artificielle qui lit les notices, les offres de prix et répond à vos questions.'
+  'Arpet est un logiciel français de gestion pour les artisans et les entreprises du bâtiment : clients, planning, devis et chantiers au même endroit, des modules par métier, et une intelligence artificielle en option, qui lit les notices, les offres de prix et répond à vos questions.'
 
 const accueil = () =>
   page({
@@ -215,31 +215,18 @@ const accueil = () =>
     corps: `<main id="contenu">
       <section class="hero">
         <div class="cadre">
-          <h1>Le logiciel de gestion des artisans, avec une IA qui fait le travail de bureau à votre place</h1>
+          <h1>Le logiciel de gestion des artisans. Avec l’IA, il fait aussi le travail de bureau.</h1>
           <p class="chapeau">
-            Vous posez une question, <span translate="no">Arpet</span> répond. Il trouve la référence d’une pièce dans la notice du fabricant,
+            Vos clients, votre planning, vos devis et vos chantiers sont au même endroit, et tout fonctionne sans IA.
+            Ajoutez l’option IA : <span translate="no">Arpet</span> trouve la référence d’une pièce dans la notice du fabricant,
             lit les offres de prix de vos fournisseurs et sort la liste des clients à rappeler.
-            Vos clients, votre planning, vos devis et vos chantiers sont au même endroit.
           </p>
           <div class="actions">
             <a class="bouton bouton-principal" href="${DEMO}">Demander une démonstration</a>
-            <a class="bouton bouton-second" href="#ia">Voir ce que fait l’IA</a>
+            <a class="bouton bouton-second" href="#ia">Voir l’option IA</a>
           </div>
           ${ecran('application', 1528, 648, 'Application Arpet, écran du planning : le menu, et la semaine de trois techniciens, avec des entretiens, des dépannages et une pose de deux jours.', true)}
           <p class="note-ecran">Écran réel d’Arpet. Les clients et les rendez-vous sont ceux d’une entreprise de démonstration.</p>
-        </div>
-      </section>
-
-      <section class="section section-ia" id="ia">
-        <div class="cadre">
-          <h2>Vous demandez, Arpet s’en occupe</h2>
-          <p class="intro">
-            <span translate="no">Arpet</span> a commencé comme un assistant pour les chantiers : il lisait les notices, les normes et les pièces d’un marché,
-            et répondait en citant sa source. Cette intelligence travaille maintenant dans chaque écran du logiciel.
-          </p>
-          <dl class="fonctions">
-            ${IA.map(([t, d]) => `<div>\n              <dt>${t}</dt>\n              <dd>${d}</dd>\n            </div>`).join('\n            ')}
-          </dl>
         </div>
       </section>
 
@@ -301,6 +288,20 @@ const accueil = () =>
             </div>
           </dl>
           <p class="relance"><a class="bouton bouton-principal" href="${DEMO}">Demander une démonstration</a></p>
+        </div>
+      </section>
+
+      <section class="section section-ia" id="ia">
+        <div class="cadre">
+          <h2>L’option IA : vous demandez, Arpet s’en occupe</h2>
+          <p class="intro">
+            <span translate="no">Arpet</span> a commencé comme un assistant pour les chantiers : il lisait les notices, les normes et les pièces d’un marché,
+            et répondait en citant sa source. Cette intelligence s’ajoute maintenant au logiciel, en option.
+            Sans elle, Arpet garde toutes ses fonctions de gestion.
+          </p>
+          <dl class="fonctions">
+            ${IA.map(([t, d]) => `<div>\n              <dt>${t}</dt>\n              <dd>${d}</dd>\n            </div>`).join('\n            ')}
+          </dl>
         </div>
       </section>
 
