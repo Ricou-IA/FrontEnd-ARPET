@@ -229,7 +229,7 @@ const accueil = () =>
       <section class="hero hero-accueil">
         <div class="hero-plomb" aria-hidden="true">${plomb('')}</div>
         <div class="cadre">
-          <p class="surtitre">Logiciel de gestion et assistant IA pour les installateurs</p>
+          <p class="surtitre">Logiciel de gestion &amp; assistant IA pour les installateurs</p>
           <h1>Pilotez vos chantiers, vos devis et vos équipes.</h1>
           <p class="chapeau">
             <span translate="no">Arpet</span> est le logiciel de gestion des installateurs de chauffage, de climatisation et de solaire.
