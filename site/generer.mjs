@@ -44,13 +44,26 @@ const listesModules = (sauf = null) =>
     return `<div class="famille">\n            <h3>${f.titre}</h3>\n            <p>${f.intro}</p>\n            <div class="liste-modules">\n              ${liens.map(lienModule).join('\n              ')}\n            </div>\n          </div>`
   }).join('\n          ')
 
-const plomb = (classe, fil = true) => `<svg class="${classe}" viewBox="${fil ? '0 0 16 64' : '0 35 16 29'}" aria-hidden="true" focusable="false">
-            ${fil ? '<line x1="8" y1="0" x2="8" y2="36" stroke="#1c1915" stroke-width="1.2" />' : ''}
-            <circle cx="8" cy="37.5" r="2" fill="none" stroke="#b08a3c" stroke-width="1.2" />
-            <rect x="5" y="39.5" width="6" height="2.5" fill="#b08a3c" />
-            <path d="M2.5 44.5 L8 42 L13.5 44.5 L9.6 59 L6.4 59 Z" fill="#c9a557" />
-            <path d="M8 42 L13.5 44.5 L9.6 59 L8 59 Z" fill="#a9873a" />
-            <path d="M6.4 59 L9.6 59 L8 64 Z" fill="#1c1915" />
+// Plomb de maçon du logo, redessiné d'après l'image de marque. Avec `fil`, le fil part du point du logo.
+const plomb = (classe, fil = true) => `<svg class="${classe}" viewBox="${fil ? '0 -270 100 470' : '0 12 100 188'}" aria-hidden="true" focusable="false">
+            <circle cx="50" cy="25" r="8.5" fill="none" stroke="#c2a060" stroke-width="5" />
+            <path d="M43.5 19.5a8.5 8.5 0 0 0-2 5.5" fill="none" stroke="#e3c684" stroke-width="2.2" />
+            <line x1="50" y1="${fil ? -270 : 12}" x2="50" y2="26" stroke="#1c1915" stroke-width="${fil ? 7 : 2.8}" stroke-linecap="round" />
+            <rect x="30" y="32" width="40" height="8" fill="#c7a15e" />
+            <rect x="37" y="32" width="7" height="8" fill="#e3c684" />
+            <rect x="62" y="32" width="8" height="8" fill="#a98646" />
+            <rect x="35" y="40" width="30" height="10" fill="#bd9853" />
+            <rect x="40" y="40" width="5" height="10" fill="#dcbf7c" />
+            <rect x="58" y="40" width="7" height="10" fill="#a07e41" />
+            <path d="M35 50H65L88 68H12Z" fill="#c7a15e" />
+            <path d="M36 50H43L37 68H22Z" fill="#e3c684" />
+            <path d="M58 50H65L88 68H66Z" fill="#a98646" />
+            <path d="M12 68H88V70.5H12Z" fill="#e8cf93" />
+            <path d="M12 70.5H88L60 162H40Z" fill="#c7a15e" />
+            <path d="M24 70.5H38L46 162H42.5Z" fill="#e3c684" />
+            <path d="M68 70.5H88L60 162H56Z" fill="#a98646" />
+            <path d="M40 162H60L50 197Z" fill="#454952" />
+            <path d="M50 162H60L50 197Z" fill="#2e3138" />
           </svg>`
 
 const entete = () => `<a class="evitement" href="#contenu">Aller au contenu</a>
