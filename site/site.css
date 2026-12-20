@@ -1279,3 +1279,99 @@ a:hover {
     gap: 2.5rem;
   }
 }
+
+/* ---------- Vrais écrans de l'application ---------- */
+
+.ecran {
+  margin: 2rem 0 0;
+  background: var(--blanc);
+  border: 1px solid var(--trait-fort);
+  border-radius: 14px;
+  box-shadow: 0 24px 48px -28px rgba(28, 25, 21, 0.4);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+}
+
+.ecran img {
+  display: block;
+  width: 100%;
+  min-width: 44rem;
+  height: auto;
+}
+
+.ecran-hero {
+  margin-top: clamp(2rem, 5vw, 3.25rem);
+}
+
+.note-ecran {
+  margin-top: 0.75rem;
+  font-size: 0.9375rem;
+  color: var(--texte-2);
+}
+
+/* ---------- Blocs du socle : problème, réponse, écran ---------- */
+
+.bloc {
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--trait-fort);
+}
+
+.section .intro + .bloc {
+  margin-top: 2.5rem;
+}
+
+.bloc h3 {
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+.bloc-texte {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.bloc-texte p {
+  max-width: 54ch;
+}
+
+.bloc-texte p span {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 0.125rem;
+}
+
+@media (min-width: 56rem) {
+  .bloc {
+    padding: 3.5rem 0;
+  }
+  .bloc-texte {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+}
+
+.bloc + .fonctions {
+  margin-top: 0;
+}
+
+.deux .intro {
+  margin-top: 1rem;
+  color: var(--texte-2);
+}
+
+.deux .etapes {
+  grid-template-columns: 1fr;
+}
+
+#connecteurs {
+  scroll-margin-top: 5rem;
+}
+
+@media (min-width: 84rem) {
+  .ecran-hero {
+    margin-inline: -7rem;
+  }
+}

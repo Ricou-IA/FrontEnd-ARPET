@@ -8,7 +8,7 @@ import { SITE, APP, DEMO, MODULES, FAMILLES, IA, QUESTIONS } from './donnees.mjs
 const ici = path.dirname(fileURLToPath(import.meta.url))
 const racine = path.resolve(ici, '..')
 const lire = (nom) => readFileSync(path.join(ici, 'contenu', nom), 'utf8')
-const jour = '2026-12-13'
+const jour = '2026-12-20'
 
 const PLAUSIBLE = `<script async src="https://plausible.io/js/pa-UeZa-i7Ch8fwWU1WKEsJS.js"></script>
     <script>
@@ -155,6 +155,21 @@ const appel = (titre = 'Voir Arpet sur un cas de votre entreprise') => `<section
 
 // ---------- Accueil : le socle ----------
 
+// Vrai écran de l'application (entreprise de démonstration, données fictives). Fichiers dans public/ecrans.
+const ecran = (nom, largeur, hauteur, alt, premier = false) =>
+  `<figure class="ecran${premier ? ' ecran-hero' : ''}">
+            <img src="/ecrans/${nom}.webp" width="${largeur}" height="${hauteur}" alt="${alt}" ${premier ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'} />
+          </figure>`
+
+const bloc = (titre, probleme, reponse, image) => `<article class="bloc">
+            <h3>${titre}</h3>
+            <div class="bloc-texte">
+              <p class="douleur"><span>Le problème</span>${probleme}</p>
+              <p class="reponse-module"><span>Avec Arpet</span>${reponse}</p>
+            </div>
+            ${image}
+          </article>`
+
 const EDITEUR = {
   '@type': 'Organization',
   '@id': `${SITE}/#editeur`,
@@ -207,7 +222,8 @@ const accueil = () =>
             <a class="bouton bouton-principal" href="${DEMO}">Demander une démonstration</a>
             <a class="bouton bouton-second" href="#socle">Découvrir le socle</a>
           </div>
-${lire('apercu-accueil.html')}
+          ${ecran('planning-semaine', 1528, 665, 'Écran du planning d’Arpet : la semaine de trois techniciens, avec des entretiens, des dépannages et une pose de deux jours.', true)}
+          <p class="note-ecran">Écran réel d’Arpet. Les clients et les rendez-vous sont ceux d’une entreprise de démonstration.</p>
         </div>
       </section>
 
@@ -219,78 +235,40 @@ ${lire('apercu-accueil.html')}
             et sert ensuite au planning, aux devis et aux chantiers.
           </p>
 
-          <div class="rangee">
-            <div class="texte">
-              <h3>Clients et équipements</h3>
-              <p class="douleur"><span>Le problème</span>L’historique d’un client est dispersé entre un classeur, un tableur et la mémoire de celui qui est passé chez lui.</p>
-              <p class="reponse-module"><span>Avec Arpet</span>Une fiche par client réunit ses appareils, son contrat, ses interventions, ses devis et ses documents. Le logiciel garde la trace de qui a modifié quoi, et quand.</p>
-            </div>
-            <div class="fragment" role="img" aria-label="Exemple de fiche client, avec des données fictives : deux appareils, un contrat actif et la dernière intervention.">
-              <div aria-hidden="true">
-                <p class="fragment-titre">Mme Lacoste <small>Albi · cliente depuis 2019</small></p>
-                <ul>
-                  <li><span>Poêle à granulés, posé en 2019</span><span class="etat etat-ok">Contrat actif</span></li>
-                  <li><span>Climatisation réversible, posée en 2023</span><span class="etat etat-neutre">Sans contrat</span></li>
-                  <li><span>Dernier entretien</span><b>12 janvier</b></li>
-                  <li><span>Devis en cours</span><b>1</b></li>
-                </ul>
-              </div>
-            </div>
-          </div>
+          ${bloc(
+            'Clients et équipements',
+            'L’historique d’un client est dispersé entre un classeur, un tableur et la mémoire de celui qui est passé chez lui.',
+            'Une fiche par client réunit ses appareils, son contrat, ses interventions, ses devis et ses documents. Le logiciel garde la trace de qui a modifié quoi, et quand.',
+            ecran('fiche-client', 1312, 646, 'Fiche d’une cliente dans Arpet : contrat actif, deux équipements, historique des modifications, coordonnées et trajet depuis le siège.'),
+          )}
 
-          <div class="rangee rangee-inverse">
-            <div class="texte">
-              <h3>Planning</h3>
-              <p class="douleur"><span>Le problème</span>Un rendez-vous déplacé au téléphone n’arrive pas jusqu’au technicien, qui se présente à la mauvaise heure.</p>
-              <p class="reponse-module"><span>Avec Arpet</span>Toute l’équipe voit le même planning, à jour. Chaque technicien a sa journée et son itinéraire sur sa tablette ou son téléphone.</p>
-            </div>
-            <div class="fragment" role="img" aria-label="Exemple de journée d’un technicien, avec des données fictives : trois rendez-vous et les temps de trajet.">
-              <div aria-hidden="true">
-                <p class="fragment-titre">Journée de Philippe <small>mardi 12 janvier</small></p>
-                <ul class="trajet">
-                  <li><time>8 h 00</time><span>Départ du dépôt</span></li>
-                  <li><time>8 h 30</time><span><b>Mme Lacoste</b>, Albi</span><small>25 min de route</small></li>
-                  <li><time>10 h 15</time><span><b>M. Vidal</b>, Lescure-d’Albigeois</span><small>12 min de route</small></li>
-                  <li><time>16 h 30</time><span><b>M. Ferrand</b>, Lisle-sur-Tarn</span><small>35 min de route</small></li>
-                </ul>
-              </div>
-            </div>
-          </div>
+          ${bloc(
+            'Planning',
+            'Un rendez-vous déplacé au téléphone n’arrive pas jusqu’au technicien, qui se présente à la mauvaise heure.',
+            'Toute l’équipe voit le même planning, à jour. Chaque technicien a sa journée et son itinéraire sur sa tablette ou son téléphone.',
+            ecran('planning-jour', 1308, 595, 'Journée du lundi dans le planning d’Arpet : cinq rendez-vous d’entretien et de dépannage répartis entre trois techniciens.'),
+          )}
 
-          <div class="rangee">
-            <div class="texte">
-              <h3>Demandes et devis</h3>
-              <p class="douleur"><span>Le problème</span>Un devis envoyé reste sans réponse et personne ne pense à relancer.</p>
-              <p class="reponse-module"><span>Avec Arpet</span>Chaque demande est suivie du premier appel à la signature. Les devis sans réponse depuis trois semaines ressortent dans la liste de ce qui reste à traiter.</p>
-            </div>
-            <div class="fragment" role="img" aria-label="Exemple de suivi des demandes, avec des données fictives : quatre colonnes, de la demande au devis signé.">
-              <div class="colonnes" aria-hidden="true">
-                <div><p>Nouveau <b>3</b></p><span>M. Blanc<small>Pompe à chaleur</small></span><span>Mme Py<small>Poêle</small></span></div>
-                <div><p>Visite <b>2</b></p><span>M. Roussel<small>Climatisation</small></span></div>
-                <div><p>Devis envoyé <b>5</b></p><span>SCI Lauga<small>8 400 € HT</small></span><span>M. Costes<small>4 150 € HT</small></span></div>
-                <div><p>Gagné <b>4</b></p><span>Mme Aubry<small>12 900 € HT</small></span></div>
-              </div>
-            </div>
-          </div>
+          ${bloc(
+            'Demandes et devis',
+            'Un devis envoyé reste sans réponse et personne ne pense à relancer.',
+            'Chaque demande est suivie du premier appel à la signature. Les devis sans réponse depuis trois semaines ressortent dans la liste de ce qui reste à traiter.',
+            ecran('leads', 1264, 295, 'Suivi des demandes dans Arpet : quatre colonnes, de la nouvelle demande au devis envoyé, avec le montant de chaque projet.'),
+          )}
 
-          <div class="rangee rangee-inverse">
-            <div class="texte">
-              <h3>Chantiers</h3>
-              <p class="douleur"><span>Le problème</span>La pose est planifiée alors que le matériel n’est pas arrivé.</p>
-              <p class="reponse-module"><span>Avec Arpet</span>Un devis accepté ouvre son chantier. Commandes et réceptions y sont suivies, une pose reste signalée comme provisoire tant que le matériel n’est pas reçu, et le client signe le procès-verbal de réception en ligne.</p>
-            </div>
-            <div class="fragment" role="img" aria-label="Exemple de chantier, avec des données fictives : matériel reçu, matériaux en attente, pose provisoire.">
-              <div aria-hidden="true">
-                <p class="fragment-titre">Pompe à chaleur, Mme Aubry <small>Gaillac · 12 900 € HT</small></p>
-                <ul>
-                  <li><span>Équipement</span><span class="etat etat-ok">Reçu</span></li>
-                  <li><span>Matériaux</span><span class="etat etat-attente">Commandé</span></li>
-                  <li><span>Pose, 2 jours à 2 personnes</span><span class="etat etat-info">Provisoire</span></li>
-                  <li><span>Procès-verbal de réception</span><span class="etat etat-neutre">À signer</span></li>
-                </ul>
-              </div>
-            </div>
-          </div>
+          ${bloc(
+            'Chantiers',
+            'La pose est planifiée alors que le matériel n’est pas arrivé.',
+            'Un devis accepté ouvre son chantier. Commandes et réceptions y sont suivies, une pose reste signalée comme provisoire tant que le matériel n’est pas reçu, et le client signe le procès-verbal de réception en ligne.',
+            ecran('chantiers', 1308, 228, 'Suivi des chantiers dans Arpet : un chantier à commander et un chantier planifié, dont l’équipement et les matériaux sont reçus.'),
+          )}
+
+          ${bloc(
+            'Territoire',
+            'Un rendez-vous accepté trop loin du dépôt coûte une demi-journée de route.',
+            'Une carte montre vos clients et votre zone d’intervention, calculée en minutes de route depuis votre siège.',
+            ecran('carte', 1287, 557, 'Carte d’Arpet : les clients et les demandes autour d’Albi, et le contour de la zone d’intervention.'),
+          )}
 
           <dl class="fonctions">
             <div>
@@ -300,10 +278,6 @@ ${lire('apercu-accueil.html')}
             <div>
               <dt>Équipe et droits</dt>
               <dd>Chaque personne a son rôle. Vous réglez qui voit et qui modifie les clients, les devis ou les marges.</dd>
-            </div>
-            <div>
-              <dt>Territoire</dt>
-              <dd>Une carte montre vos clients et votre zone d’intervention, calculée en minutes de route depuis votre siège.</dd>
             </div>
             <div>
               <dt>Modèles de documents</dt>
@@ -330,45 +304,46 @@ ${lire('apercu-accueil.html')}
         <div class="cadre">
           <h2>Modules généraux et outils métier</h2>
           <p class="intro">Chaque module s’appuie sur le socle et s’active pour votre entreprise quand vous en avez besoin.</p>
+          ${ecran('entretiens', 1258, 650, 'Module Entretiens et contrats d’Arpet : dix contrats actifs, huit entretiens planifiés avec leur date, leur prix et le certificat à remplir.')}
+          <p class="note-ecran">Le module <a href="/modules/entretiens-contrats">Entretiens et contrats</a> : les entretiens de l’année, à planifier, planifiés et réalisés.</p>
           ${listesModules()}
         </div>
       </section>
 
-      <section class="section" id="connecteurs">
-        <div class="cadre">
-          <h2>Connecteurs</h2>
-          <p class="intro">Arpet échange avec les outils que vous utilisez déjà. Chaque liaison est facultative.</p>
-          <dl class="fonctions">
-            <div>
-              <dt>Pennylane</dt>
-              <dd>Clients, devis et factures d’entretien circulent entre Arpet et votre comptabilité, sans double saisie.</dd>
-            </div>
-            <div>
-              <dt>Google Agenda</dt>
-              <dd>Chaque personne peut retrouver ses rendez-vous Arpet dans son agenda Google. Arpet ne lit pas ses autres événements. <a href="/confidentialite#google">Détail</a></dd>
-            </div>
-          </dl>
-        </div>
-      </section>
-
       <section class="section" id="demarrer">
-        <div class="cadre">
-          <h2>Mise en place</h2>
-          <p class="intro">Arpet s’ouvre aux entreprises une par une, avec un accompagnement au démarrage.</p>
-          <ol class="etapes">
-            <li>
-              <h3>Démonstration</h3>
-              <p>Nous vous montrons le logiciel sur des cas de votre métier et nous répondons à vos questions.</p>
-            </li>
-            <li>
-              <h3>Reprise de vos clients</h3>
-              <p>Votre fichier de clients, exporté en Excel ou en CSV, est importé avec un contrôle des doublons.</p>
-            </li>
-            <li>
-              <h3>Réglages de votre entreprise</h3>
-              <p>Identité, équipe, types d’appareils et modèles de documents se règlent dans les paramètres.</p>
-            </li>
-          </ol>
+        <div class="cadre deux">
+          <div>
+            <h2>Mise en place</h2>
+            <p class="intro">Arpet s’ouvre aux entreprises une par une, avec un accompagnement au démarrage.</p>
+            <ol class="etapes">
+              <li>
+                <h3>Démonstration</h3>
+                <p>Nous vous montrons le logiciel sur des cas de votre métier et nous répondons à vos questions.</p>
+              </li>
+              <li>
+                <h3>Reprise de vos clients</h3>
+                <p>Votre fichier de clients, exporté en Excel ou en CSV, est importé avec un contrôle des doublons.</p>
+              </li>
+              <li>
+                <h3>Réglages de votre entreprise</h3>
+                <p>Identité, équipe, types d’appareils et modèles de documents se règlent dans les paramètres.</p>
+              </li>
+            </ol>
+          </div>
+          <div id="connecteurs">
+            <h2>Connecteurs</h2>
+            <p class="intro">Arpet échange avec les outils que vous utilisez déjà. Chaque liaison est facultative.</p>
+            <dl class="fonctions fonctions-une">
+              <div>
+                <dt>Pennylane</dt>
+                <dd>Clients, devis et factures d’entretien circulent entre Arpet et votre comptabilité, sans double saisie.</dd>
+              </div>
+              <div>
+                <dt>Google Agenda</dt>
+                <dd>Chaque personne peut retrouver ses rendez-vous Arpet dans son agenda Google. Arpet ne lit pas ses autres événements. <a href="/confidentialite#google">Détail</a></dd>
+              </div>
+            </dl>
+          </div>
         </div>
       </section>
 
