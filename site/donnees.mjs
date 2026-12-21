@@ -111,6 +111,8 @@ export const MODULES = [
   },
   {
     slug: 'fumisterie',
+    ecran: ['fumisterie', 1912, 1372, 'Métré d’un conduit de fumée dans Arpet : à gauche, la coupe cotée de la maison et du conduit ; à droite, le relevé avec le diamètre, les hauteurs et les niveaux traversés.'],
+    ecranNote: 'Le relevé et la coupe cotée d’un conduit, dans Arpet. Le chantier et les prix sont fictifs.',
     famille: 'metier',
     nom: 'Fumisterie',
     court: 'Métré des conduits de fumée',
@@ -146,8 +148,8 @@ export const MODULES = [
   },
   {
     slug: 'dpe',
-    ecran: ['carte', 1287, 557, 'Carte d’Arpet : les clients et les demandes autour d’Albi, et le contour de la zone d’intervention.'],
-    ecranNote: 'La carte des clients et de la zone d’intervention dans Arpet.',
+    ecran: ['dpe', 1720, 1008, 'Bloc Logement d’une fiche client dans Arpet : étiquette E, 112 m², chauffage au gaz, isolation par poste, pertes de chaleur en barres avec leur pourcentage et coût annuel.'],
+    ecranNote: 'Le DPE du logement sur la fiche client, dans Arpet. Le logement et les valeurs sont fictifs.',
     nom: 'DPE du logement',
     court: 'Le logement du client avant la visite',
     titre: 'Le DPE du logement avant la visite',
