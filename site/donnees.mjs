@@ -189,11 +189,11 @@ export const QUESTIONS = [
   ],
   [
     'Qu’est-ce qui est inclus, et que sont les modules ?',
-    'Chaque entreprise dispose des clients et de leurs équipements, du planning, des demandes et des devis, des chantiers, des articles et de la gestion de l’équipe. S’y ajoutent des modules généraux (entretiens et contrats, communication) et des outils métier (solaire, thermique, climatisation, fumisterie), selon votre activité.',
+    'Chaque entreprise dispose des clients et de leurs équipements, du planning, des demandes et des devis, des chantiers, des articles et de la gestion de l’équipe. S’y ajoutent des modules généraux (<a href="/modules/entretiens-contrats">entretiens et contrats</a>, <a href="/modules/communication">communication</a>) et des outils métier (<a href="/modules/solaire">solaire</a>, <a href="/modules/thermique">thermique</a>, <a href="/modules/climatisation">climatisation</a>, <a href="/modules/fumisterie">fumisterie</a>), selon votre activité.',
   ],
   [
     'Arpet fonctionne-t-il sans intelligence artificielle ?',
-    'Oui. Clients, planning, devis, chantiers et modules fonctionnent sans IA. L’IA est une option qui s’ajoute à votre abonnement : elle lit les notices et les offres de prix, répond à vos questions et rédige vos e-mails.',
+    'Oui. Clients, planning, devis, chantiers et modules fonctionnent sans IA. L’<a href="/#ia">IA</a> est une option qui s’ajoute à votre abonnement : elle lit les notices et les offres de prix, répond à vos questions et rédige vos e-mails.',
   ],
   [
     'Mes techniciens vont-ils réussir à s’en servir ?',
@@ -205,11 +205,11 @@ export const QUESTIONS = [
   ],
   [
     'Comment est construit le prix ?',
-    'Un socle pour gérer l’entreprise, des options Pro et Premium selon votre activité, et des modules sur mesure dès 500 € HT de mise en place. Le détail est sur la page Tarifs.',
+    'Un socle pour gérer l’entreprise, des options Pro et Premium selon votre activité, et des modules sur mesure dès 500 € HT de mise en place. Le détail est sur la page <a href="/tarifs">Tarifs</a>.',
   ],
   [
     'Comment rejoindre Arpet ?',
-    'Réservez une démonstration de 20 minutes : nous testons Arpet sur un cas concret de votre entreprise.',
+    '<a href="/demo">Réservez une démonstration de 20 minutes</a> : nous testons Arpet sur un cas concret de votre entreprise.',
   ],
   [
     'Où sont enregistrées les données de mon entreprise ?',
@@ -221,7 +221,7 @@ export const QUESTIONS = [
   ],
   [
     'Arpet fonctionne-t-il avec Pennylane ?',
-    'Oui, par un connecteur. Une entreprise qui utilise Pennylane y retrouve ses clients, ses devis et ses factures d’entretien. Arpet s’utilise aussi sans Pennylane.',
+    'Oui, par un <a href="/#connecteurs">connecteur</a>. Une entreprise qui utilise Pennylane y retrouve ses clients, ses devis et ses factures d’entretien. Arpet s’utilise aussi sans Pennylane.',
   ],
   [
     'Arpet se relie-t-il à Google Agenda ?',
@@ -264,12 +264,12 @@ export const OFFRE = {
     ['Clients, équipements, historique et carte de zone', [1, 1, 1, 0]],
     ['Planning partagé, vue mobile du technicien, Google Agenda', [1, 1, 1, 0]],
     ['Demandes, devis, relances, chantiers et réceptions', [1, 1, 1, 0]],
-    ['Entretiens, contrats, tournées, certificats et SAV', [0, 1, 1, 0]],
-    ['Communication automatique (confirmations, rappels, campagnes)', [0, 1, 1, 0]],
-    ['Outils métier (Solaire, Thermique EN 12831, Climatisation, Fumisterie)', [0, 1, 1, 0]],
+    ['<a href="/modules/entretiens-contrats">Entretiens et contrats</a> : tournées, certificats et SAV', [0, 1, 1, 0]],
+    ['<a href="/modules/communication">Communication</a> automatique (confirmations, rappels, campagnes)', [0, 1, 1, 0]],
+    ['Outils métier (<a href="/modules/solaire">Solaire</a>, <a href="/modules/thermique">Thermique</a> EN 12831, <a href="/modules/climatisation">Climatisation</a>, <a href="/modules/fumisterie">Fumisterie</a>)', [0, 1, 1, 0]],
     ['Mensualisation des contrats (en cours de développement)', [0, 1, 1, 0]],
     ['Assistant IA (questions sur vos données, notices, tarifs PDF)', [0, 0, 1, 0]],
-    ['Visibilité locale Google et DPE avant la visite', [0, 0, 1, 0]],
+    ['<a href="/modules/visibilite-locale">Visibilité locale</a> Google et <a href="/modules/dpe">DPE</a> avant la visite', [0, 0, 1, 0]],
     ['Module développé pour votre entreprise', [0, 0, 0, 1]],
   ],
 }

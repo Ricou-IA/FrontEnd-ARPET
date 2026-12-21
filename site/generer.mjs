@@ -220,13 +220,29 @@ const video = (nom, titre) =>
             <button type="button" class="lire" data-lire>Voir la démonstration</button>
           </figure>`
 
-const bloc = (titre, probleme, reponse, image) => `<article class="bloc">
+// Lien vers la page d'un module, par son slug, avec le nom du module pour texte.
+const versModule = (slug) => {
+  const m = MODULES.find((x) => x.slug === slug)
+  return `<a href="/modules/${m.slug}">${m.nom}</a>`
+}
+
+// Vidéos de démonstration de l'accueil, déclarées aux moteurs de recherche. `youtube` : adresse de la vidéo sur YouTube, une fois publiée.
+const VIDEOS = [
+  { nom: 'fiche', titre: 'La fiche client dans Arpet', texte: 'La fiche d’un client réunit ses appareils, son contrat, ses interventions et ses devis. Chaque modification est tracée.', duree: 'PT24S', youtube: '' },
+  { nom: 'planning', titre: 'Le planning dans Arpet', texte: 'Toute l’équipe voit le même planning. Chaque technicien ouvre sa journée avec sa tournée, ses temps de trajet et la durée de ses interventions.', duree: 'PT24S', youtube: '' },
+  { nom: 'demandes', titre: 'Demandes et devis dans Arpet', texte: 'Chaque demande avance étape par étape, du premier contact à la signature. Rendez-vous, relances et devis sont notés et datés.', duree: 'PT33S', youtube: '' },
+  { nom: 'chantiers', titre: 'Les chantiers dans Arpet', texte: 'Dès qu’un devis est accepté, vous planifiez l’intervention en suivant l’approvisionnement. La pose reste provisoire tant que le matériel n’est pas reçu.', duree: 'PT25S', youtube: '' },
+  { nom: 'carte', titre: 'La carte des clients dans Arpet', texte: 'Une carte montre vos clients et votre zone d’intervention, pour regrouper les interventions et repérer les clients trop éloignés.', duree: 'PT24S', youtube: '' },
+]
+
+const bloc = (titre, probleme, reponse, image, liens = '') => `<article class="bloc">
             <h3>${titre}</h3>
             <div class="bloc-texte">
               <p class="douleur"><span>Le problème</span>${probleme}</p>
               <p class="reponse-module"><span>Avec Arpet</span>${reponse}</p>
             </div>
-            ${image}
+            ${image}${liens ? `
+            <p class="note-ecran">${liens}</p>` : ''}
           </article>`
 
 const EDITEUR = {
@@ -251,6 +267,18 @@ const accueil = () =>
       '@graph': [
         EDITEUR,
         { '@type': 'WebSite', '@id': `${SITE}/#site`, url: `${SITE}/`, name: 'Arpet', inLanguage: 'fr-FR', publisher: { '@id': `${SITE}/#editeur` } },
+        ...VIDEOS.map((v) => ({
+          '@type': 'VideoObject',
+          name: v.titre,
+          description: v.texte,
+          thumbnailUrl: `${SITE}/videos/${v.nom}.jpg`,
+          contentUrl: `${SITE}/videos/${v.nom}.mp4`,
+          uploadDate: '2026-12-21',
+          duration: v.duree,
+          inLanguage: 'fr-FR',
+          publisher: { '@id': `${SITE}/#editeur` },
+          ...(v.youtube ? { sameAs: v.youtube } : {}),
+        })),
         {
           '@type': 'SoftwareApplication',
           '@id': `${SITE}/#logiciel`,
@@ -265,7 +293,7 @@ const accueil = () =>
         },
         {
           '@type': 'FAQPage',
-          mainEntity: QUESTIONS.map(([q, r]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: r } })),
+          mainEntity: QUESTIONS.map(([q, r]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: r.replace(/<[^>]+>/g, '') } })),
         },
       ],
     },
@@ -326,6 +354,7 @@ const accueil = () =>
             'L’historique d’un client est dans un classeur, dans un tableur ou dans la tête du technicien qui est passé chez lui.',
             'La fiche d’un client réunit ses appareils, son contrat, ses interventions, ses devis et ses documents. Chaque modification est tracée : vous voyez qui a changé quoi, et quand.',
             video('fiche', 'la fiche du client'),
+            `Les contrats et les entretiens du client se gèrent dans le module ${versModule('entretiens-contrats')}. Avant une visite, le module ${versModule('dpe')} retrouve l’étiquette énergétique du logement.`,
           )}
 
           ${bloc(
@@ -333,6 +362,7 @@ const accueil = () =>
             'Un rendez-vous déplacé au téléphone n’arrive pas jusqu’au technicien, qui se présente à la mauvaise heure.',
             'Toute l’équipe voit le même planning. Chaque technicien ouvre sa journée et son itinéraire sur son téléphone.',
             video('planning', 'le planning'),
+            `Les tournées d’entretien se préparent dans le module ${versModule('entretiens-contrats')}. Les confirmations et les rappels de rendez-vous partent avec le module ${versModule('communication')}.`,
           )}
 
           ${bloc(
@@ -340,6 +370,7 @@ const accueil = () =>
             'Un devis part, et ensuite plus personne ne sait où en est le client.',
             'Chaque demande avance étape par étape, du premier contact à la signature. Le rendez-vous, les relances et le devis y sont notés et datés. Un devis sans relance depuis trois semaines ressort dans ce qui reste à traiter.',
             video('demandes', 'les demandes et les devis'),
+            `Le chiffrage s’appuie sur les outils métier : ${['solaire', 'thermique', 'climatisation', 'fumisterie'].map(versModule).join(', ')}. Les relances de devis partent seules avec le module ${versModule('communication')}.`,
           )}
 
           ${bloc(
@@ -354,6 +385,7 @@ const accueil = () =>
             'Un rendez-vous accepté trop loin du dépôt coûte une demi-journée de route.',
             'Une carte montre vos clients et votre zone d’intervention, calculée en minutes de route depuis votre siège. Vous regroupez vos interventions et vos tournées, et vous repérez les clients trop éloignés pour ajuster vos offres.',
             video('carte', 'la carte des clients'),
+            `Pour savoir où votre entreprise apparaît sur Google dans cette zone, voyez le module ${versModule('visibilite-locale')}.`,
           )}
 
           <dl class="fonctions">
