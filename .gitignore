@@ -57,3 +57,6 @@ yarn-error.log*
 /demo.html
 /tarifs.html
 /modules/
+
+# Vidéos de démonstration (montage, hors dépôt)
+/video/

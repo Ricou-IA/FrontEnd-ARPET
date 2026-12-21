@@ -28,6 +28,13 @@ const SCRIPT_MENU = `<script>
         function fil() { racine.classList.toggle('defile', window.scrollY > 12); }
         window.addEventListener('scroll', fil, { passive: true });
         fil();
+        // Vidéos de démonstration : le bouton lance la lecture puis s'efface.
+        document.querySelectorAll('[data-lire]').forEach(function (b) {
+          var v = b.parentNode.querySelector('video');
+          v.controls = false;
+          b.addEventListener('click', function () { v.controls = true; v.play(); });
+          v.addEventListener('play', function () { b.hidden = true; });
+        });
         document.addEventListener('keydown', function (e) {
           if (e.key !== 'Escape') return;
           menus.forEach(function (m) { if (m.open) { m.open = false; m.querySelector('summary').focus(); } });
@@ -204,6 +211,15 @@ const ecran = (nom, largeur, hauteur, alt, premier = false) =>
             </a>
           </figure>`
 
+// Vidéo de démonstration d'un module (fichiers dans public/videos). Rien n'est chargé avant le clic.
+const video = (nom, titre) =>
+  `<figure class="ecran video">
+            <video controls preload="none" playsinline width="1280" height="720" poster="/videos/${nom}.jpg" aria-label="Vidéo de démonstration : ${titre}">
+              <source src="/videos/${nom}.mp4" type="video/mp4" />
+            </video>
+            <button type="button" class="lire" data-lire>Voir la démonstration</button>
+          </figure>`
+
 const bloc = (titre, probleme, reponse, image) => `<article class="bloc">
             <h3>${titre}</h3>
             <div class="bloc-texte">
@@ -308,36 +324,36 @@ const accueil = () =>
           ${bloc(
             'La fiche du client',
             'L’historique d’un client est dans un classeur, dans un tableur ou dans la tête du technicien qui est passé chez lui.',
-            'La fiche d’un client réunit ses appareils, son contrat, ses interventions, ses devis et ses documents. Chaque modification est datée et porte le nom de son auteur.',
-            ecran('fiche-client', 821, 456, 'Fiche d’une cliente dans Arpet : contrat actif, deux équipements, historique des modifications, coordonnées et trajet depuis le siège.'),
+            'La fiche d’un client réunit ses appareils, son contrat, ses interventions, ses devis et ses documents. Chaque modification est tracée : vous voyez qui a changé quoi, et quand.',
+            video('fiche', 'la fiche du client'),
           )}
 
           ${bloc(
             'Le planning',
             'Un rendez-vous déplacé au téléphone n’arrive pas jusqu’au technicien, qui se présente à la mauvaise heure.',
             'Toute l’équipe voit le même planning. Chaque technicien ouvre sa journée et son itinéraire sur son téléphone.',
-            ecran('planning-semaine', 1284, 450, 'Semaine du planning d’Arpet, vue de près : chaque rendez-vous avec son horaire, son client et sa ville, et le résumé de la journée de chaque technicien.'),
+            video('planning', 'le planning'),
           )}
 
           ${bloc(
             'Les demandes et les devis',
-            'Un devis envoyé reste sans réponse et personne ne pense à relancer.',
-            'Chaque demande est suivie du premier appel à la signature. Les devis sans réponse depuis trois semaines ressortent dans la liste de ce qui reste à traiter.',
-            ecran('leads', 1130, 246, 'Suivi des demandes dans Arpet : quatre colonnes, de la nouvelle demande au devis envoyé, avec le montant de chaque projet.'),
+            'Un devis part, et ensuite plus personne ne sait où en est le client.',
+            'Chaque demande avance étape par étape, du premier contact à la signature. Le rendez-vous, les relances et le devis y sont notés et datés. Un devis sans relance depuis trois semaines ressort dans ce qui reste à traiter.',
+            video('demandes', 'les demandes et les devis'),
           )}
 
           ${bloc(
             'Les chantiers',
             'La pose est planifiée alors que le matériel n’est pas arrivé.',
-            'Un devis accepté ouvre un chantier. Vous y suivez les commandes et les réceptions. La pose reste provisoire au planning tant que le matériel n’est pas reçu. Le client signe le procès-verbal de réception en ligne.',
-            ecran('chantiers', 780, 181, 'Suivi des chantiers dans Arpet : un chantier à commander et un chantier planifié, dont l’équipement et les matériaux sont reçus.'),
+            'Dès qu’un devis est accepté, vous planifiez l’intervention, tout en gardant un œil sur l’approvisionnement. La pose reste provisoire tant que le matériel n’est pas reçu. Le client signe le procès-verbal de réception en ligne.',
+            video('chantiers', 'les chantiers'),
           )}
 
           ${bloc(
             'La carte des clients',
             'Un rendez-vous accepté trop loin du dépôt coûte une demi-journée de route.',
-            'Une carte montre vos clients et votre zone d’intervention, calculée en minutes de route depuis votre siège.',
-            ecran('carte', 1287, 557, 'Carte d’Arpet : les clients et les demandes autour d’Albi, et le contour de la zone d’intervention.'),
+            'Une carte montre vos clients et votre zone d’intervention, calculée en minutes de route depuis votre siège. Vous regroupez vos interventions et vos tournées, et vous repérez les clients trop éloignés pour ajuster vos offres.',
+            video('carte', 'la carte des clients'),
           )}
 
           <dl class="fonctions">
