@@ -1,9 +1,9 @@
 // Mesure d'audience Google Analytics 4 et suivi de provenance (UTM) des pages publiques.
-// GA4 n'est posé que sur la production Vercel (VERCEL_ENV=production) et si NEXT_PUBLIC_GA_ID est renseigné.
+// GA4 n'est posé que si NEXT_PUBLIC_GA_ID est renseigné (sur Vercel : environnement Production seulement), jamais sur un aperçu.
 // Le nom de la variable vient de la note de configuration ; le site n'est pas en Next.js, elle est lue à la construction.
 const id = (process.env.NEXT_PUBLIC_GA_ID || '').trim()
 if (id && !/^G-[A-Z0-9]+$/.test(id)) throw new Error(`NEXT_PUBLIC_GA_ID invalide : ${id}`)
-export const GA_ID = process.env.VERCEL_ENV === 'production' ? id : ''
+export const GA_ID = ['preview', 'development'].includes(process.env.VERCEL_ENV) ? '' : id
 
 // Les paramètres utm_* de la page d'arrivée suivent le visiteur sur les liens du site et vers app.arpet.ai.
 // Rien n'est enregistré dans le navigateur : ils passent d'une adresse à l'autre.
