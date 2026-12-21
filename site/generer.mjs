@@ -11,12 +11,6 @@ const racine = path.resolve(ici, '..')
 const lire = (nom) => readFileSync(path.join(ici, 'contenu', nom), 'utf8')
 const jour = '2026-12-22'
 
-const PLAUSIBLE = `<script async src="https://plausible.io/js/pa-UeZa-i7Ch8fwWU1WKEsJS.js"></script>
-    <script>
-      window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
-      plausible.init()
-    </script>`
-
 // Ferme les menus déroulants au clic ailleurs et à la touche Échap. Sans script, les menus s'ouvrent quand même (<details>).
 const SCRIPT_MENU = `<script>
       (function () {
@@ -187,7 +181,6 @@ function page({ chemin, titre, description, corps, ld = null, profondeur = 0 }) 
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="/site/site.css" />
     ${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ''}
-    ${PLAUSIBLE}
   </head>
   <body>
     ${entete()}
