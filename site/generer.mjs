@@ -23,6 +23,11 @@ const SCRIPT_MENU = `<script>
         document.addEventListener('click', function (e) {
           menus.forEach(function (m) { if (m.open && !m.contains(e.target)) m.open = false; });
         });
+        // Le fil à plomb du logo se rembobine dans l'en-tête dès que la page défile.
+        var racine = document.documentElement;
+        function fil() { racine.classList.toggle('defile', window.scrollY > 12); }
+        window.addEventListener('scroll', fil, { passive: true });
+        fil();
         document.addEventListener('keydown', function (e) {
           if (e.key !== 'Escape') return;
           menus.forEach(function (m) { if (m.open) { m.open = false; m.querySelector('summary').focus(); } });

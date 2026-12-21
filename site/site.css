@@ -1793,3 +1793,21 @@ a:hover {
 .tarifs td {
   font-weight: 700;
 }
+
+/* Fil à plomb du logo : il se rembobine dans l'en-tête quand la page défile. */
+.entete .marque-plomb {
+  transform-origin: 50% 0;
+  clip-path: inset(0 0 0 0);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), clip-path 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.defile .entete .marque-plomb {
+  transform: scale(0.85) translateY(-61%);
+  clip-path: inset(61% 0 0 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entete .marque-plomb {
+    transition: none;
+  }
+}
