@@ -1068,6 +1068,50 @@ a:hover {
   background: var(--blanc);
 }
 
+.promesse-ia {
+  margin-top: 0.75rem;
+  font-family: var(--titres);
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
+  line-height: 1.35;
+  color: var(--cuivre-fonce);
+}
+
+.sources-ia {
+  margin-top: 2rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--trait-fort);
+  border-radius: 10px;
+  background: var(--papier);
+  font-size: 0.9375rem;
+}
+
+.sources-ia p {
+  font-weight: 600;
+}
+
+.sources-ia ul {
+  list-style: none;
+  margin: 0.625rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  color: var(--texte-2);
+}
+
+.sources-ia li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sources-ia svg {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--cuivre);
+}
+
 /* ---------- Liste des modules ---------- */
 
 .liste-modules {

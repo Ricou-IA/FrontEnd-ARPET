@@ -3,7 +3,7 @@
 import { mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { SITE, APP, DEMO, AGENDA_URL, TELEPHONE, FORMULAIRE_ENDPOINT, OFFRE, MODULES, FAMILLES, IA, QUESTIONS } from './donnees.mjs'
+import { SITE, APP, DEMO, AGENDA_URL, TELEPHONE, FORMULAIRE_ENDPOINT, OFFRE, MODULES, FAMILLES, IA, QUESTIONS, SOURCES_IA } from './donnees.mjs'
 
 const ici = path.dirname(fileURLToPath(import.meta.url))
 const racine = path.resolve(ici, '..')
@@ -48,6 +48,14 @@ const listesModules = (sauf = null) =>
     if (!liens.length) return ''
     return `<div class="famille">\n            <h3>${f.titre}</h3>\n            <p>${f.intro}</p>\n            <div class="liste-modules">\n              ${liens.map(lienModule).join('\n              ')}\n            </div>\n          </div>`
   }).join('\n          ')
+
+// Icônes au trait du bandeau de l'option IA.
+const ICONES_IA = {
+  norme: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z" /><path d="M4 20.5A2.5 2.5 0 0 0 6.5 21H20v-3M8.5 8h7M8.5 11.5h5" />',
+  notice: '<path d="M14.7 6.3a4 4 0 0 0 5 5l-8.4 8.4a2.1 2.1 0 0 1-3-3z" /><path d="M14.7 6.3a4 4 0 0 1 4-2.8l-2 2.6 1.2 1.2 2.6-2a4 4 0 0 1-.8 6" />',
+  pdf: '<path d="M14 3H6v18h12V7z" /><path d="M14 3v4h4M9 12h6M9 15.5h6" />',
+}
+const iconeIa = (nom) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONES_IA[nom]}</svg>`
 
 // Plomb de maçon du logo, redessiné d'après l'image de marque. Avec `fil`, le fil part du point du logo.
 const plomb = (classe, fil = true) => `<svg class="${classe}" viewBox="${fil ? '0 -270 100 470' : '0 12 100 188'}" aria-hidden="true" focusable="false">
@@ -352,11 +360,18 @@ const accueil = () =>
 
       <section class="section section-ia" id="ia">
         <div class="cadre">
-          <h2>L’assistant IA métier : il lit vos notices, vos tarifs et vos dossiers</h2>
+          <h2>L’option IA, la version augmentée d’<span translate="no">Arpet</span></h2>
+          <p class="promesse-ia">Il cherche les réponses, vous prenez les décisions.</p>
           <p class="intro">
-            <span translate="no">Arpet</span> a d’abord été un assistant de chantier, qui lisait les notices, les normes et les pièces d’un marché et citait ses sources.
-            Cette IA est maintenant une option du logiciel. Arpet fonctionne sans elle.
+            <span translate="no">Arpet</span> n’est pas un vieux logiciel auquel on aurait collé un chatbot. Il a été conçu dès le premier jour pour travailler avec l’IA : vos clients, vos devis, vos notices et vos normes parlent le même langage.
+            <span translate="no">Arpet</span> fonctionne déjà très bien seul ; avec l’option IA, vous ne stockez plus vos données, vous les exploitez, directement dans vos outils, sans changer vos habitudes.
           </p>
+          <div class="sources-ia">
+            <p>Appuyé sur des sources fiables et citées</p>
+            <ul>
+              ${SOURCES_IA.map(([icone, texte]) => `<li>${iconeIa(icone)}${texte.replace('&', '&amp;')}</li>`).join('\n              ')}
+            </ul>
+          </div>
           <dl class="fonctions">
             ${IA.map(([t, d]) => `<div>\n              <dt>${t}</dt>\n              <dd>${d}</dd>\n            </div>`).join('\n            ')}
           </dl>

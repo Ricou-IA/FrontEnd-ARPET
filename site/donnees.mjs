@@ -165,10 +165,17 @@ export const MODULES = [
 
 /** Ce que l'IA apporte, là où elle existe dans le logiciel. */
 export const IA = [
-  ['Questions sur vos clients', 'Vous écrivez « Quels clients n’ont pas eu leur entretien cette année ? ». Arpet affiche la liste, et chaque ligne ouvre la fiche du client.'],
-  ['Notices des fabricants', 'Vous cherchez la référence d’une pièce ou la marche à suivre d’un dépannage. Arpet répond à partir de la notice du fabricant et indique la page.'],
-  ['Prix des fournisseurs', 'Un fournisseur vous envoie son offre de prix en PDF. Arpet la lit et met à jour les prix d’achat de vos articles.'],
-  ['Campagnes d’e-mails', 'Arpet rédige une première version de votre campagne. Vous la corrigez avant l’envoi.'],
+  ['Pilotez vos clients en langage naturel', 'Posez votre question comme à un collaborateur : « Quels clients n’ont pas eu leur entretien cette année ? ». Arpet interroge votre base en temps réel et affiche la liste cliquable, directement liée à chaque fiche client.'],
+  ['DTU, normes et notices à portée de clic', 'Une tolérance DTU, une référence de pièce ou une procédure de dépannage ? Arpet fouille les DTU, les normes et les notices fabricants, répond en quelques secondes et indique le document et la page à vérifier.'],
+  ['Offres fournisseurs en PDF lues automatiquement', 'Un fournisseur vous envoie son offre de prix en PDF : Arpet extrait les lignes, normalise les références et met à jour les prix d’achat de votre catalogue sans ressaisie.'],
+  ['Rédaction et campagnes prêtes à valider', 'Campagnes et e-mails de relance : déléguez la première version à Arpet, relisez en 30 secondes et gardez toujours la main avant l’envoi.'],
+]
+
+/** Bandeau de réassurance de l'option IA : [icône, texte]. Icônes sobres, aucun logo de tiers. */
+export const SOURCES_IA = [
+  ['norme', 'Référentiel DTU & normes'],
+  ['notice', 'Notices techniques & pièces'],
+  ['pdf', 'Vos tarifs fournisseurs et documents chantier'],
 ]
 
 export const QUESTIONS = [
