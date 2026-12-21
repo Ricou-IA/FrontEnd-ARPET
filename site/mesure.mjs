@@ -34,19 +34,35 @@ const BANDEAU = `<section class="consentement" id="consentement" aria-label="Coo
 // Le script de Google n'est chargé qu'après « Accepter ». Le choix est gardé six mois, les cookies treize mois au plus.
 const scriptGa = () => `<script>
       (function () {
-        var ID = '${GA_ID}', CLE = 'arpet-mesure', SIX_MOIS = 182 * 864e5, charge = false;
+        var ID = '${GA_ID}', CLE = 'arpet-mesure', SIX_MOIS = 182 * 864e5, TREIZE_MOIS = 390 * 864e5, charge = false;
         var bandeau = document.getElementById('consentement'), gerer = document.getElementById('gerer-cookies');
         function lire() { try { var c = JSON.parse(localStorage.getItem(CLE)); return c && Date.now() - c.le < SIX_MOIS ? c.choix : null; } catch (e) { return null; } }
         function garder(choix) { try { localStorage.setItem(CLE, JSON.stringify({ choix: choix, le: Date.now() })); } catch (e) {} }
+        // Google ignore la durée passée à gtag et vise deux ans : on la plafonne à treize mois après l'accord, à l'écriture du cookie.
+        function plafonner() {
+          var natif = Object.getOwnPropertyDescriptor(Document.prototype, 'cookie'), accord = Date.now();
+          try { accord = JSON.parse(localStorage.getItem(CLE)).le; } catch (e) {}
+          Object.defineProperty(document, 'cookie', {
+            configurable: true,
+            get: function () { return natif.get.call(document); },
+            set: function (v) {
+              if (/^_ga/.test(v)) v = v.replace(/expires=([^;]+)/i, function (tout, date) {
+                return 'expires=' + new Date(Math.min(new Date(date), accord + TREIZE_MOIS)).toUTCString();
+              });
+              natif.set.call(document, v);
+            },
+          });
+        }
         function charger() {
           window['ga-disable-' + ID] = false;
           if (charge) return;
           charge = true;
+          plafonner();
           window.dataLayer = window.dataLayer || [];
           window.gtag = function () { dataLayer.push(arguments); };
           gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
           gtag('js', new Date());
-          gtag('config', ID, { cookie_expires: 33696000, cookie_update: false, allow_google_signals: false, allow_ad_personalization_signals: false });
+          gtag('config', ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
           var s = document.createElement('script');
           s.async = true;
           s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
@@ -79,7 +95,7 @@ const scriptGa = () => `<script>
         });
         var choix = lire();
         if (choix === 'oui') charger();
-        else if (!choix) bandeau.hidden = false;
+        else if (!choix) { retirer(); bandeau.hidden = false; }
       })();
     </script>`
 
