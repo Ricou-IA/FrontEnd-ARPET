@@ -151,6 +151,7 @@ ${FAMILLES.map((f) => `          <nav aria-label="${f.titre}">\n            <h2>
             <h2>Société</h2>
             <a href="mailto:contact@arpet.ai">contact@arpet.ai</a>${TELEPHONE ? `\n            <a href="tel:${TELEPHONE.replace(/\s/g, '')}">${TELEPHONE}</a>` : ''}
             <a href="${APP}">Se connecter</a>
+            <a href="https://www.youtube.com/playlist?list=PLHEUOS8f9kF8" rel="noopener">Démonstrations sur YouTube</a>
             <a href="/confidentialite">Politique de confidentialité</a>
             <a href="/mentions-legales">Mentions légales</a>
           </nav>
@@ -233,11 +234,11 @@ const versModule = (slug) => {
 
 // Vidéos de démonstration de l'accueil, déclarées aux moteurs de recherche. `youtube` : adresse de la vidéo sur YouTube, une fois publiée.
 const VIDEOS = [
-  { nom: 'fiche', titre: 'La fiche client dans Arpet', texte: 'La fiche d’un client réunit ses appareils, son contrat, ses interventions et ses devis. Chaque modification est tracée.', duree: 'PT24S', youtube: '' },
-  { nom: 'planning', titre: 'Le planning dans Arpet', texte: 'Toute l’équipe voit le même planning. Chaque technicien ouvre sa journée avec sa tournée, ses temps de trajet et la durée de ses interventions.', duree: 'PT24S', youtube: '' },
-  { nom: 'demandes', titre: 'Demandes et devis dans Arpet', texte: 'Chaque demande avance étape par étape, du premier contact à la signature. Rendez-vous, relances et devis sont notés et datés.', duree: 'PT33S', youtube: '' },
-  { nom: 'chantiers', titre: 'Les chantiers dans Arpet', texte: 'Dès qu’un devis est accepté, vous planifiez l’intervention en suivant l’approvisionnement. La pose reste provisoire tant que le matériel n’est pas reçu.', duree: 'PT25S', youtube: '' },
-  { nom: 'carte', titre: 'La carte des clients dans Arpet', texte: 'Une carte montre vos clients et votre zone d’intervention, pour regrouper les interventions et repérer les clients trop éloignés.', duree: 'PT24S', youtube: '' },
+  { nom: 'fiche', titre: 'La fiche client dans Arpet', texte: 'La fiche d’un client réunit ses appareils, son contrat, ses interventions et ses devis. Chaque modification est tracée.', duree: 'PT24S', youtube: 'https://youtu.be/6fxIpMhznHo' },
+  { nom: 'planning', titre: 'Le planning dans Arpet', texte: 'Toute l’équipe voit le même planning. Chaque technicien ouvre sa journée avec sa tournée, ses temps de trajet et la durée de ses interventions.', duree: 'PT24S', youtube: 'https://youtu.be/WrUovAD0-GE' },
+  { nom: 'demandes', titre: 'Demandes et devis dans Arpet', texte: 'Chaque demande avance étape par étape, du premier contact à la signature. Rendez-vous, relances et devis sont notés et datés.', duree: 'PT33S', youtube: 'https://youtu.be/yT-crC057bU' },
+  { nom: 'chantiers', titre: 'Les chantiers dans Arpet', texte: 'Dès qu’un devis est accepté, vous planifiez l’intervention en suivant l’approvisionnement. La pose reste provisoire tant que le matériel n’est pas reçu.', duree: 'PT25S', youtube: 'https://youtu.be/03jnAYmFuAY' },
+  { nom: 'carte', titre: 'La carte des clients dans Arpet', texte: 'Une carte montre vos clients et votre zone d’intervention, pour regrouper les interventions et repérer les clients trop éloignés.', duree: 'PT24S', youtube: 'https://youtu.be/PQKXZ5bRfNM' },
 ]
 
 const bloc = (titre, probleme, reponse, image, liens = '') => `<article class="bloc">
@@ -282,7 +283,7 @@ const accueil = () =>
           duration: v.duree,
           inLanguage: 'fr-FR',
           publisher: { '@id': `${SITE}/#editeur` },
-          ...(v.youtube ? { sameAs: v.youtube } : {}),
+          ...(v.youtube ? { sameAs: v.youtube, embedUrl: v.youtube.replace('youtu.be/', 'www.youtube.com/embed/') } : {}),
         })),
         {
           '@type': 'SoftwareApplication',
