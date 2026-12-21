@@ -40,6 +40,8 @@ export const MODULES = [
   },
   {
     slug: 'communication',
+    ecran: ['leads', 1130, 246, 'Suivi des demandes dans Arpet : quatre colonnes, de la nouvelle demande au devis envoyé, avec le montant de chaque projet.'],
+    ecranNote: 'Le suivi des demandes et des devis dans Arpet. Les relances partent de cet écran.',
     nom: 'Communication',
     court: 'E-mails, SMS et campagnes',
     titre: 'Confirmations, rappels et relances envoyés automatiquement',
@@ -127,6 +129,8 @@ export const MODULES = [
   },
   {
     slug: 'visibilite-locale',
+    ecran: ['carte', 1287, 557, 'Carte d’Arpet : les clients et les demandes autour d’Albi, et le contour de la zone d’intervention.'],
+    ecranNote: 'La carte des clients et de la zone d’intervention dans Arpet.',
     nom: 'Visibilité locale',
     court: 'Votre position sur Google, commune par commune',
     titre: 'Votre position sur Google, commune par commune',
@@ -142,6 +146,8 @@ export const MODULES = [
   },
   {
     slug: 'dpe',
+    ecran: ['carte', 1287, 557, 'Carte d’Arpet : les clients et les demandes autour d’Albi, et le contour de la zone d’intervention.'],
+    ecranNote: 'La carte des clients et de la zone d’intervention dans Arpet.',
     nom: 'DPE du logement',
     court: 'Le logement du client avant la visite',
     titre: 'Le DPE du logement avant la visite',

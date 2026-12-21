@@ -475,10 +475,10 @@ const pageModule = (m) => {
 
 ${m.ecran ? `      <section class="section section-ecran">
         <div class="cadre">
-          ${ecran(...m.ecran)}
+          ${ecran(...m.ecran)}${m.ecranNote ? `\n          <p class="note-ecran">${m.ecranNote}</p>` : ''}
         </div>
       </section>
-` : ''}
+` : '      <!-- Capture à fournir : écran réel du module -->\n'}
       <section class="section">
         <div class="cadre deux">
           <div class="texte">
