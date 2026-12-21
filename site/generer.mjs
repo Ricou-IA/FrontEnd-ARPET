@@ -124,6 +124,10 @@ const entete = () => `<a class="evitement" href="#contenu">Aller au contenu</a>
       </div>
     </header>`
 
+// Logo officiel « Identifié par CSTB’Lab » (fichier du site du CSTB, non retouché).
+const cstbLab = (classe = '') =>
+  `<p class="distinction${classe ? ` ${classe}` : ''}"><a href="https://www.cstb.fr/recherche-expertise/incubateur-start-ups" rel="noopener"><img src="/logos/cstb-lab-identifie.jpg" width="389" height="128" alt="Identifié par CSTB’Lab, l’incubateur de start-up du CSTB" loading="lazy" decoding="async" /></a></p>`
+
 const pied = () => `<footer class="pied">
       <div class="cadre">
         <div class="pied-colonnes">
@@ -131,6 +135,7 @@ const pied = () => `<footer class="pied">
             <a class="marque" href="/" translate="no" aria-label="Arpet">Arpet.${plomb('marque-plomb')}</a>
             <p>Le logiciel de gestion des artisans du bâtiment.</p>
             <p>Édité par Confer SAS, Toulouse.</p>
+            ${cstbLab()}
           </div>
           <nav aria-label="Produit">
             <h2>Produit</h2>
@@ -312,6 +317,7 @@ const accueil = () =>
             <a class="bouton bouton-second" href="#ia">Voir l’assistant IA</a>
           </div>
           <p class="rassure">Rejoignez la communauté <span translate="no">Arpet</span> · Pensé pour les PME chauffage, PAC, clim, bois et photovoltaïque · Données hébergées à Paris · Connecté à Pennylane</p>
+          ${cstbLab('distinction-hero')}
           ${ecran('application', 1528, 648, 'Application Arpet, écran du planning : le menu, et la semaine de trois techniciens, avec des entretiens, des dépannages et une pose de deux jours.', true)}
           <p class="note-ecran">Écran réel d’Arpet. Les clients et les rendez-vous sont ceux d’une entreprise de démonstration.</p>
         </div>

@@ -1909,3 +1909,31 @@ a:hover {
     margin-bottom: 3.25rem;
   }
 }
+
+/* Logo d'un tiers (CSTB'Lab) : fichier officiel sur fond blanc, posé dans un cartouche blanc. */
+.distinction {
+  margin-top: 1.25rem;
+}
+
+.distinction a {
+  display: inline-block;
+  padding: 0.6rem 0.9rem;
+  background: var(--blanc);
+  border: 1px solid var(--trait-fort);
+  border-radius: 10px;
+}
+
+.distinction img {
+  display: block;
+  width: auto;
+  height: 3.25rem;
+}
+
+.distinction-hero {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.distinction-hero img {
+  height: 4rem;
+}
