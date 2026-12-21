@@ -1949,3 +1949,48 @@ a:hover {
 .distinction-hero img {
   height: 4rem;
 }
+
+/* Choix des cookies de mesure d'audience : deux boutons de même poids, en bas de l'écran. */
+.consentement {
+  position: fixed;
+  z-index: 60;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  max-width: 34rem;
+  padding: 1rem 1.125rem;
+  background: var(--blanc);
+  border: 1px solid var(--trait-fort);
+  border-radius: 14px;
+  box-shadow: 0 24px 48px -20px rgba(28, 25, 21, 0.45);
+}
+
+.consentement[hidden] {
+  display: none;
+}
+
+.consentement p {
+  font-size: 0.9375rem;
+}
+
+.consentement .actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 0.875rem;
+}
+
+.lien-pied {
+  min-height: 2.25rem;
+  padding: 0;
+  font: inherit;
+  color: var(--texte-2);
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.lien-pied:hover {
+  text-decoration: underline;
+}

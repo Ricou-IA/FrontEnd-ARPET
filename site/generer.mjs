@@ -4,6 +4,7 @@ import { mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { SITE, APP, DEMO, AGENDA_URL, TELEPHONE, FORMULAIRE_ENDPOINT, OFFRE, MODULES, FAMILLES, IA, QUESTIONS, SOURCES_IA } from './donnees.mjs'
+import { GA_ID, lienCookies, mesure } from './mesure.mjs'
 
 const ici = path.dirname(fileURLToPath(import.meta.url))
 const racine = path.resolve(ici, '..')
@@ -153,12 +154,13 @@ ${FAMILLES.map((f) => `          <nav aria-label="${f.titre}">\n            <h2>
             <a href="${APP}">Se connecter</a>
             <a href="https://www.youtube.com/playlist?list=PLHEUOS8f9kF8" rel="noopener">Démonstrations sur YouTube</a>
             <a href="/confidentialite">Politique de confidentialité</a>
-            <a href="/mentions-legales">Mentions légales</a>
+            <a href="/mentions-legales">Mentions légales</a>${lienCookies()}
           </nav>
         </div>
       </div>
     </footer>
-    ${SCRIPT_MENU}`
+    ${SCRIPT_MENU}
+    ${mesure()}`
 
 function page({ chemin, titre, description, corps, ld = null, profondeur = 0 }) {
   const url = chemin === '/' ? `${SITE}/` : `${SITE}${chemin}`
@@ -181,6 +183,7 @@ function page({ chemin, titre, description, corps, ld = null, profondeur = 0 }) 
     <meta property="og:image" content="${SITE}/partage.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Arpet, le logiciel de gestion des artisans du bâtiment : écran du planning" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="/site/site.css" />
     ${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ''}
@@ -661,14 +664,17 @@ const pageDemo = () =>
           var v = { nom: f.elements.nom.value.trim(), contact: f.elements.contact.value.trim(), metier: f.elements.metier.value, taille: f.elements.taille.value };
           var suite = document.getElementById('suite'), texte = document.getElementById('suite-texte');
           function montrer(t) { texte.textContent = t; suite.hidden = false; }
+          // Demande de démo comptée comme conversion, sans aucune donnée saisie.
+          function compter(voie) { if (window.arpetMesure) arpetMesure('generate_lead', { voie: voie }); }
           if (adresse) {
             var b = f.querySelector('button'); b.disabled = true; b.textContent = 'Envoi…';
             fetch(adresse, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(v) })
-              .then(function (r) { if (!r.ok) throw 0; montrer('Demande reçue.'); b.textContent = 'Demande envoyée'; })
+              .then(function (r) { if (!r.ok) throw 0; compter('formulaire'); montrer('Demande reçue.'); b.textContent = 'Demande envoyée'; })
               .catch(function () { b.disabled = false; b.textContent = 'Envoyer ma demande'; montrer('Erreur : la demande n’est pas partie. Réessayez ou écrivez à contact@arpet.ai.'); });
           } else {
             var corps = 'Nom et entreprise : ' + v.nom + '\\n' + 'Téléphone ou e-mail : ' + v.contact + '\\n' + 'Métier : ' + v.metier + '\\n' + 'Taille de l’équipe : ' + v.taille;
             location.href = 'mailto:contact@arpet.ai?subject=' + encodeURIComponent('Demande de démonstration Arpet') + '&body=' + encodeURIComponent(corps);
+            compter('messagerie');
             montrer('Votre messagerie s’ouvre avec votre demande. Envoyez le message pour la valider.');
           }
         });
@@ -793,4 +799,4 @@ ${MODULES.map((m) => `- [Module ${m.nom}](${SITE}/modules/${m.slug}) : ${m.chape
 - Contact : contact@arpet.ai
 `,
 )
-console.log(`Site : ${urls.length} pages produites.`)
+console.log(`Site : ${urls.length} pages produites. GA4 : ${GA_ID || 'inactif (hors production ou NEXT_PUBLIC_GA_ID absent)'}.`)
