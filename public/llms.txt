@@ -14,7 +14,7 @@
 - [Module Visibilité locale](https://www.arpet.ai/modules/visibilite-locale) : La position de votre entreprise est relevée dans chaque commune de votre secteur, pour chaque recherche qui compte, et comparée d'un relevé à l'autre.
 - [Module DPE du logement](https://www.arpet.ai/modules/dpe) : À partir de l'adresse du client, Arpet retrouve le diagnostic de performance énergétique : étiquette, pertes de chaleur et équipements déclarés.
 - [Tarifs](https://www.arpet.ai/tarifs) : contenu du socle, des options Pro et Premium, et des modules sur mesure.
-- [Demander une démonstration](https://www.arpet.ai/demo) : démonstration de 20 minutes sur un cas de votre entreprise.
+- [Réserver une démonstration](https://www.arpet.ai/demo) : démonstration de 20 minutes sur un cas de votre entreprise.
 - [Politique de confidentialité](https://www.arpet.ai/confidentialite) : données traitées, hébergement, usage des accès Google, droits.
 - [Mentions légales](https://www.arpet.ai/mentions-legales) : éditeur et hébergeur.
 

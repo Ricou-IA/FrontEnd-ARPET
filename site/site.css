@@ -146,7 +146,7 @@ a:hover {
 .entete .cadre {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1.25rem;
   min-height: 4.25rem;
 }
 
@@ -858,7 +858,8 @@ a:hover {
   }
 }
 
-@media (min-width: 64rem) {
+/* Sous 70rem, le menu complet et le bouton ne tiennent pas dans le cadre : menu replié. */
+@media (min-width: 70rem) {
   .menu {
     display: flex;
   }
@@ -1276,7 +1277,17 @@ a:hover {
 }
 
 .menu {
-  margin-left: 1rem;
+  gap: 0;
+  margin-left: 0;
+}
+
+.menu > a,
+.deroulant > summary {
+  padding-inline: 0.5rem;
+}
+
+.entete .lien-connexion {
+  padding-inline: 0.75rem;
 }
 
 @media (min-width: 56rem) {
@@ -1825,6 +1836,7 @@ a:hover {
 }
 
 .tableau-defilant {
+  position: relative; /* retient les textes .sr-only du tableau, sinon la page déborde sur téléphone */
   overflow-x: auto;
   border: 1px solid var(--trait-fort);
   border-radius: 14px;

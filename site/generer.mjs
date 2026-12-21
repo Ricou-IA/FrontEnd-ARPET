@@ -8,7 +8,7 @@ import { SITE, APP, DEMO, AGENDA_URL, TELEPHONE, FORMULAIRE_ENDPOINT, OFFRE, MOD
 const ici = path.dirname(fileURLToPath(import.meta.url))
 const racine = path.resolve(ici, '..')
 const lire = (nom) => readFileSync(path.join(ici, 'contenu', nom), 'utf8')
-const jour = '2026-12-20'
+const jour = '2026-12-22'
 
 const PLAUSIBLE = `<script async src="https://plausible.io/js/pa-UeZa-i7Ch8fwWU1WKEsJS.js"></script>
     <script>
@@ -106,7 +106,7 @@ const entete = () => `<a class="evitement" href="#contenu">Aller au contenu</a>
         </nav>
         <div class="actions">
           <a class="bouton bouton-second lien-connexion" href="${APP}">Se connecter</a>
-          <a class="bouton bouton-principal bouton-demo" href="${DEMO}">Demander une démonstration</a>
+          <a class="bouton bouton-principal bouton-demo" href="${DEMO}">Réserver une démo</a>
           <details class="menu-mobile" data-menu>
             <summary aria-label="Ouvrir le menu"><span></span></summary>
             <nav class="panneau" aria-label="Menu">
@@ -117,7 +117,7 @@ const entete = () => `<a class="evitement" href="#contenu">Aller au contenu</a>
               <a href="/tarifs"><b>Tarifs</b></a>
               ${FAMILLES.map((f) => `<p>${f.titre}</p>\n              ${f.modules.map(lienModule).join('\n              ')}`).join('\n              ')}
               <a class="bouton bouton-second" href="${APP}">Se connecter</a>
-              <a class="bouton bouton-principal" href="${DEMO}">Demander une démonstration</a>
+              <a class="bouton bouton-principal" href="${DEMO}">Réserver une démo</a>
             </nav>
           </details>
         </div>
@@ -197,12 +197,12 @@ function page({ chemin, titre, description, corps, ld = null, profondeur = 0 }) 
 `
 }
 
-const appel = (titre = 'Rejoignez les installateurs qui pilotent leur entreprise avec Arpet.') => `<section class="appel">
+const appel = (titre = 'Voir Arpet à l’œuvre dans votre métier') => `<section class="appel">
         <div class="cadre">
           <h2>${titre}</h2>
           <p>20 minutes en visio sur un cas réel de votre entreprise. Vous voyez l’outil tourner, vous décidez.</p>
           <div class="actions">
-            <a class="bouton bouton-principal" href="${DEMO}">Réserver ma démo (20 min)</a>
+            <a class="bouton bouton-principal" href="${DEMO}">Réserver une démo</a>
           </div>
         </div>
       </section>`
@@ -266,8 +266,8 @@ const descriptionSite =
 const accueil = () =>
   page({
     chemin: '/',
-    titre: 'Arpet, logiciel de gestion pour les installateurs de chauffage, de climatisation et de solaire',
-    description: descriptionSite,
+    titre: 'Arpet, logiciel pour installateurs chauffage, clim et solaire',
+    description: 'Logiciel de gestion pour les installateurs de chauffage, climatisation, poêles et solaire : clients, planning, devis, chantiers, entretiens. IA en option.',
     ld: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -307,17 +307,17 @@ const accueil = () =>
       <section class="hero hero-accueil">
         <div class="hero-plomb" aria-hidden="true">${plomb('', false)}</div>
         <div class="cadre">
-          <p class="surtitre">La référence des installateurs chauffage · climatisation · solaire</p>
+          <p class="surtitre">Pour les installateurs chauffage · climatisation · solaire</p>
           <h1>L’outil qui structure les entreprises d’installation exigeantes.</h1>
           <p class="chapeau">
             Conçu pour les professionnels du chauffage, de la climatisation, du bois et du photovoltaïque.
-            Clients, planning, devis, chantiers, tournées d’entretien et assistant IA métier réunis dans un seul outil, pensé pour les équipes terrain de 3 à 30 personnes.
+            Clients, planning, devis, chantiers et tournées d’entretien réunis dans un seul outil, pensé pour les équipes terrain de 3 à 30 personnes. L’assistant IA est en option.
           </p>
           <div class="actions">
-            <a class="bouton bouton-principal" href="${DEMO}">Réserver ma démo (20 min)</a>
+            <a class="bouton bouton-principal" href="${DEMO}">Réserver une démo</a>
             <a class="bouton bouton-second" href="#ia">Voir l’assistant IA</a>
           </div>
-          <p class="rassure">Rejoignez la communauté <span translate="no">Arpet</span> · Pensé pour les PME chauffage, PAC, clim, bois et photovoltaïque · Données hébergées à Paris · Connecté à Pennylane</p>
+          <p class="rassure">Pour les PME chauffage, PAC, clim, bois et photovoltaïque · Données hébergées à Paris · Connecté à Pennylane</p>
           ${cstbLab('distinction-hero')}
           ${ecran('application', 1528, 648, 'Application Arpet, écran du planning : le menu, et la semaine de trois techniciens, avec des entretiens, des dépannages et une pose de deux jours.', true)}
           <p class="note-ecran">Écran réel d’Arpet. Les clients et les rendez-vous sont ceux d’une entreprise de démonstration.</p>
@@ -326,10 +326,10 @@ const accueil = () =>
 
       <section class="section section-origine" id="origine">
         <div class="cadre">
-          <h2>Rejoignez la communauté des installateurs qui ont tourné la page d’Excel et des logiciels usines à gaz.</h2>
+          <h2>Pour les installateurs qui veulent quitter Excel et les logiciels trop lourds</h2>
           <p class="intro">
-            Les logiciels généralistes du bâtiment s’arrêtent au devis. Les gros logiciels de gestion se paient par utilisateur et les techniciens mettent des mois à les adopter.
             <span translate="no">Arpet</span> est fait pour les entreprises qui vendent, posent, entretiennent et dépannent des équipements thermiques et solaires.
+            Le même dossier suit le client du premier appel au dépannage, en passant par le devis et la pose.
           </p>
           <!-- Volume de clients : à ajouter seulement avec un chiffre réel validé par Eric -->
           <dl class="fonctions fonctions-trois">
@@ -409,7 +409,7 @@ const accueil = () =>
               <dd>Devis, certificats et procès-verbaux portent votre logo, vos mentions et votre signature.</dd>
             </div>
           </dl>
-          <p class="relance"><a class="bouton bouton-principal" href="${DEMO}">Demander une démonstration</a></p>
+          <p class="relance"><a class="bouton bouton-principal" href="${DEMO}">Réserver une démo</a></p>
         </div>
       </section>
 
@@ -418,8 +418,8 @@ const accueil = () =>
           <h2>L’option IA, la version augmentée d’<span translate="no">Arpet</span></h2>
           <p class="promesse-ia">Il cherche les réponses, vous prenez les décisions.</p>
           <p class="intro">
-            <span translate="no">Arpet</span> n’est pas un vieux logiciel auquel on aurait collé un chatbot. Il a été conçu dès le premier jour pour travailler avec l’IA : vos clients, vos devis, vos notices et vos normes parlent le même langage.
-            <span translate="no">Arpet</span> fonctionne déjà très bien seul ; avec l’option IA, vous ne stockez plus vos données, vous les exploitez, directement dans vos outils, sans changer vos habitudes.
+            L’assistant cherche dans vos clients, vos devis, les notices et les normes. Vous l’utilisez dans <span translate="no">Arpet</span>, sans ouvrir un autre logiciel.
+            L’option s’ajoute à votre abonnement, et <span translate="no">Arpet</span> fonctionne aussi sans elle.
           </p>
           <div class="sources-ia">
             <p>Appuyé sur des sources fiables et citées</p>
@@ -537,7 +537,7 @@ const pageModule = (m) => {
           <h1>${m.titre}</h1>
           <p class="chapeau">${m.chapeau}</p>
           <div class="actions">
-            <a class="bouton bouton-principal" href="${DEMO}">Demander une démonstration</a>
+            <a class="bouton bouton-principal" href="${DEMO}">Réserver une démo</a>
             <a class="bouton bouton-second" href="/#gestion">Voir tout le logiciel</a>
           </div>
         </div>
@@ -596,7 +596,7 @@ const TAILLES = ['1 à 3', '4 à 10', '11 à 25', 'Plus de 25']
 const pageDemo = () =>
   page({
     chemin: '/demo',
-    titre: 'Demander une démonstration d’Arpet',
+    titre: 'Réserver une démonstration d’Arpet',
     description: 'Une démonstration d’Arpet de 20 minutes, en visio, sur un cas réel de votre entreprise : une fiche client, une tournée d’entretien ou un chiffrage.',
     corps: `<main id="contenu">
       <section class="hero hero-module">
@@ -667,7 +667,7 @@ const pageDemo = () =>
               .then(function (r) { if (!r.ok) throw 0; montrer('Demande reçue.'); b.textContent = 'Demande envoyée'; })
               .catch(function () { b.disabled = false; b.textContent = 'Envoyer ma demande'; montrer('Erreur : la demande n’est pas partie. Réessayez ou écrivez à contact@arpet.ai.'); });
           } else {
-            var corps = 'Nom et entreprise : ' + v.nom + '\n' + 'Téléphone ou e-mail : ' + v.contact + '\n' + 'Métier : ' + v.metier + '\n' + 'Taille de l’équipe : ' + v.taille;
+            var corps = 'Nom et entreprise : ' + v.nom + '\\n' + 'Téléphone ou e-mail : ' + v.contact + '\\n' + 'Métier : ' + v.metier + '\\n' + 'Taille de l’équipe : ' + v.taille;
             location.href = 'mailto:contact@arpet.ai?subject=' + encodeURIComponent('Demande de démonstration Arpet') + '&body=' + encodeURIComponent(corps);
             montrer('Votre messagerie s’ouvre avec votre demande. Envoyez le message pour la valider.');
           }
@@ -783,7 +783,7 @@ ecrire(
 - [Accueil](${SITE}/) : la gestion (clients, planning, devis, chantiers), l'intelligence artificielle, les connecteurs, la mise en place.
 ${MODULES.map((m) => `- [Module ${m.nom}](${SITE}/modules/${m.slug}) : ${m.chapeau.replace(/’/g, "'")}`).join('\n')}
 - [Tarifs](${SITE}/tarifs) : contenu du socle, des options Pro et Premium, et des modules sur mesure.
-- [Demander une démonstration](${SITE}/demo) : démonstration de 20 minutes sur un cas de votre entreprise.
+- [Réserver une démonstration](${SITE}/demo) : démonstration de 20 minutes sur un cas de votre entreprise.
 - [Politique de confidentialité](${SITE}/confidentialite) : données traitées, hébergement, usage des accès Google, droits.
 - [Mentions légales](${SITE}/mentions-legales) : éditeur et hébergeur.
 
