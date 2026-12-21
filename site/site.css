@@ -1418,8 +1418,8 @@ a:hover {
 
 .marque-plomb {
   position: absolute;
-  right: -0.01em;
-  top: 70%;
+  right: -0.155em;
+  top: 66%;
   width: 0.5em;
   height: 2.35em;
   pointer-events: none;
