@@ -1798,6 +1798,11 @@ a:hover {
 
 /* ---------- Formules et tableau des tarifs ---------- */
 
+/* Champ caché du formulaire de démonstration, rempli par les robots seulement. */
+.piege {
+  display: none;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;

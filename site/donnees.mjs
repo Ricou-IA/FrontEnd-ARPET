@@ -10,7 +10,7 @@ export const DEMO = '/demo'
 // Réglages de la page /demo. Une valeur vide retire le bloc correspondant, le site reste utilisable.
 export const AGENDA_URL = '' // lien de prise de rendez-vous (créneaux de 20 minutes)
 export const TELEPHONE = '' // numéro direct, affiché sur /demo et en pied de page
-export const FORMULAIRE_ENDPOINT = '' // adresse qui reçoit le formulaire (POST JSON) ; vide : la messagerie s'ouvre avec la demande
+export const FORMULAIRE_ENDPOINT = 'https://ejqqqwudmizqisdkxohw.supabase.co/functions/v1/demande-demo' // adresse qui reçoit le formulaire (POST JSON) ; vide : la messagerie s'ouvre avec la demande
 export const VIDEO_URL = '' // vidéo de démonstration
 
 /**

@@ -610,12 +610,12 @@ const pageDemo = () =>
           <form class="formulaire" id="demande" action="mailto:contact@arpet.ai" method="post" enctype="text/plain" novalidate>
             <div class="champ">
               <label for="nom">Nom et entreprise</label>
-              <input id="nom" name="nom" type="text" autocomplete="name" required />
+              <input id="nom" name="nom" type="text" autocomplete="name" maxlength="150" required />
               <p class="erreur" id="erreur-nom" hidden>Erreur : indiquez votre nom et votre entreprise.</p>
             </div>
             <div class="champ">
               <label for="contact">Téléphone ou e-mail</label>
-              <input id="contact" name="contact" type="text" required />
+              <input id="contact" name="contact" type="text" maxlength="150" required />
               <p class="erreur" id="erreur-contact" hidden>Erreur : indiquez un téléphone ou un e-mail.</p>
             </div>
             <div class="champ">
@@ -632,6 +632,10 @@ const pageDemo = () =>
                 ${TAILLES.map((t, i) => `<label><input type="radio" name="taille" value="${t}"${i === 1 ? ' checked' : ''} /> <span>${t}</span></label>`).join('\n                ')}
               </div>
             </fieldset>
+            <div class="piege" aria-hidden="true">
+              <label for="complement">Ne pas remplir</label>
+              <input id="complement" name="complement" type="text" tabindex="-1" autocomplete="off" />
+            </div>
             <button class="bouton bouton-principal" type="submit">${AGENDA_URL ? 'Être rappelé ou choisir mon créneau' : 'Envoyer ma demande'}</button>
             <p class="note-formulaire">${AGENDA_URL ? '' : 'Nous vous rappelons pour fixer le créneau.'}</p>
             <div class="suite" id="suite" role="status" aria-live="polite" hidden>
@@ -656,7 +660,7 @@ const pageDemo = () =>
             if (vide && !premier) premier = c;
           });
           if (premier) { premier.focus(); return; }
-          var v = { nom: f.elements.nom.value.trim(), contact: f.elements.contact.value.trim(), metier: f.elements.metier.value, taille: f.elements.taille.value };
+          var v = { nom: f.elements.nom.value.trim(), contact: f.elements.contact.value.trim(), metier: f.elements.metier.value, taille: f.elements.taille.value, complement: f.elements.complement.value };
           var suite = document.getElementById('suite'), texte = document.getElementById('suite-texte');
           function montrer(t) { texte.textContent = t; suite.hidden = false; }
           // Demande de démo comptée comme conversion, sans aucune donnée saisie.
