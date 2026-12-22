@@ -255,7 +255,7 @@ const EDITEUR = {
   name: 'Confer SAS',
   url: 'https://www.confer-sas.fr',
   email: 'contact@arpet.ai',
-  address: { '@type': 'PostalAddress', addressLocality: 'Toulouse', addressCountry: 'FR' },
+  address: { '@type': 'PostalAddress', postalCode: '31320', addressLocality: 'Castanet-Tolosan', addressCountry: 'FR' },
 }
 
 const descriptionSite =
