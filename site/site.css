@@ -11,9 +11,10 @@
   --blanc: #ffffff;
   --trait: #e8e4dc;
   --trait-fort: #ddd7cd;
+  --bordure-champ: #857c70; /* 4,11:1 sur blanc, 3,77:1 sur papier (seuil 3:1 pour un champ) */
   --texte: #1c1915;
   --texte-2: #5e564c;
-  --cuivre: #c2532b;
+  --cuivre: #c2532b; /* icônes et bordures seulement : 4,22:1 sur papier. Un texte cuivré prend --cuivre-fonce (5,86:1). */
   --cuivre-fonce: #a0421f;
   --cuivre-pale: #fdf3ee;
   --info: #2d5bc7;
@@ -1460,6 +1461,7 @@ a:hover {
   font-weight: 600;
   cursor: pointer;
   box-shadow: 0 16px 32px -16px rgba(28, 25, 21, 0.7);
+  white-space: nowrap;
 }
 
 .ecran.video .lire::before {
@@ -1507,8 +1509,18 @@ a:hover {
   max-width: 46rem;
 }
 
+.sur-mesure h2,
 .sur-mesure h3 {
   margin-bottom: 0.5rem;
+}
+
+.sur-mesure h2 {
+  font-size: 1.25rem;
+}
+
+.sur-mesure .prix {
+  margin-top: 0.5rem;
+  font-weight: 600;
 }
 
 .section-ecran {
@@ -1714,7 +1726,7 @@ a:hover {
   font: inherit;
   color: var(--texte);
   background: var(--blanc);
-  border: 1px solid #a39a8e;
+  border: 1px solid var(--bordure-champ);
   border-radius: 10px;
 }
 
@@ -1897,6 +1909,44 @@ a:hover {
   font-weight: 700;
 }
 
+.coche {
+  width: 1.375rem;
+  height: 1.375rem;
+  vertical-align: middle;
+}
+
+/* Téléphone : les trois formules tiennent dans l'écran, sans défilement. */
+@media (max-width: 39.99rem) {
+  .tarifs {
+    min-width: 0;
+    table-layout: fixed;
+  }
+
+  .tarifs th,
+  .tarifs td {
+    padding: 0.75rem 0.125rem;
+  }
+
+  .tarifs th[scope='row'],
+  .tarifs thead th:first-child {
+    padding-left: 0.875rem;
+  }
+
+  .tarifs thead th {
+    width: 20%;
+    font-size: 0.875rem;
+  }
+
+  .tarifs thead th:first-child {
+    width: 40%;
+    font-size: 1rem;
+  }
+
+  .tarifs thead .prix-attente {
+    display: none;
+  }
+}
+
 /* Fil à plomb du logo : il se rembobine dans l'en-tête quand la page défile. */
 .entete .marque-plomb {
   transform-origin: 50% 0;
@@ -1978,6 +2028,29 @@ a:hover {
   grid-template-columns: 1fr 1fr;
   gap: 0.75rem;
   margin-top: 0.875rem;
+}
+
+/* Ordinateur : une barre basse, pour laisser voir le premier écran et le tableau des tarifs. */
+@media (min-width: 64rem) {
+  .consentement {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    max-width: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    padding: 0.625rem 1.5rem;
+    border-width: 1px 0 0;
+    border-radius: 0;
+    box-shadow: 0 -12px 32px -24px rgba(28, 25, 21, 0.45);
+  }
+
+  .consentement .actions {
+    flex: none;
+    margin-top: 0;
+  }
 }
 
 .lien-pied {

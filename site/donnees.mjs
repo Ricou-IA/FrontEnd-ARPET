@@ -22,6 +22,7 @@ export const MODULES = [
     slug: 'entretiens-contrats',
     ecran: ['entretiens', 786, 460, 'Module Entretiens et contrats d’Arpet : dix contrats actifs, huit entretiens planifiés avec leur date, leur prix et le certificat à remplir.'],
     nom: 'Entretiens et contrats',
+    descriptionSeo: 'Entretiens programmés par secteur, tournées qui comptent les trajets, certificats signés sur tablette et SAV suivi jusqu’à la facture.',
     court: 'Contrats, tournées, certificats et SAV',
     titre: 'Les entretiens, les contrats et le SAV de vos clients',
     chapeau:
@@ -32,7 +33,8 @@ export const MODULES = [
       ['Contrats', 'Le prix se calcule selon la zone et le type d’appareil. La proposition part par e-mail et le client la signe en ligne.'],
       ['Programmation de l’année', 'Les contrats sont regroupés par secteur. Ce qui est fait, planifié et à planifier se lit sur un seul écran.'],
       ['Tournées', 'Chaque journée se remplit en comptant les trajets et le temps de travail de chaque appareil.'],
-      ['Certificat d’entretien', 'Le technicien le remplit sur sa tablette, le client signe sur place et reçoit le document par e-mail.'],
+      ['Rendez-vous en ligne', 'Vous envoyez un lien au client. Il choisit sa demi-journée parmi celles où un technicien peut passer.'],
+      ['Certificat d’entretien', 'Le technicien le remplit sur sa tablette, avec le ramonage ou le contrôle F-Gaz selon l’appareil. Le client signe sur place et reçoit le document par e-mail.'],
       ['SAV', 'Chaque demande est enregistrée avec son urgence : devis accepté en ligne, pièces à commander, intervention, rapport remis au client.'],
       ['Facturation', 'La facture d’un entretien réalisé se prépare en un clic, avec les lignes et les prix du contrat.'],
     ],
@@ -43,6 +45,7 @@ export const MODULES = [
     ecran: ['leads', 1130, 246, 'Suivi des demandes dans Arpet : quatre colonnes, de la nouvelle demande au devis envoyé, avec le montant de chaque projet.'],
     ecranNote: 'Le suivi des demandes et des devis dans Arpet. Les relances partent de cet écran.',
     nom: 'Communication',
+    titreSeo: 'Confirmations, rappels et relances automatiques',
     court: 'E-mails, SMS et campagnes',
     titre: 'Confirmations, rappels et relances envoyés automatiquement',
     chapeau:
@@ -183,7 +186,7 @@ export const SOURCES_IA = [
 export const QUESTIONS = [
   [
     'À quels métiers Arpet s’adresse-t-il ?',
-    'Arpet s’adresse aux artisans et aux entreprises du bâtiment qui installent, entretiennent et dépannent des équipements : chauffage, climatisation, pompes à chaleur, poêles, photovoltaïque.',
+    'Arpet s’adresse aux installateurs de chauffage, climatisation, pompes à chaleur, poêles et photovoltaïque, qui posent, entretiennent et dépannent ces équipements.',
   ],
   [
     'Pourquoi Arpet plutôt qu’un logiciel du bâtiment généraliste ?',
@@ -195,7 +198,7 @@ export const QUESTIONS = [
   ],
   [
     'Arpet fonctionne-t-il sans intelligence artificielle ?',
-    'Oui. Clients, planning, devis, chantiers et modules fonctionnent sans IA. L’<a href="/#ia">IA</a> est une option qui s’ajoute à votre abonnement : elle lit les notices et les offres de prix, répond à vos questions et rédige vos e-mails.',
+    'Oui. Clients, planning, devis, chantiers et modules fonctionnent sans IA. L’<a href="/#ia">assistant IA</a> est une option, comprise dans l’<a href="/tarifs">option Premium</a> : il lit les notices et les offres de prix, répond à vos questions et prépare vos e-mails.',
   ],
   [
     'Mes techniciens vont-ils réussir à s’en servir ?',
@@ -253,25 +256,24 @@ export const FAMILLES = [
 
 /**
  * Offre commerciale. `prix` vide : la page affiche « Tarif sur démonstration ».
- * `inclus` suit l'ordre des formules : Socle, Option Pro, Option Premium, Sur mesure.
+ * Le tableau de /tarifs compare les trois premières formules, dans l'ordre : Socle, Option Pro, Option Premium.
+ * `complement: true` : formule présentée sous le tableau, car elle s'ajoute aux autres.
  */
 export const OFFRE = {
   formules: [
     { nom: 'Socle', prix: '', resume: 'Clients, planning, devis et chantiers.' },
     { nom: 'Option Pro', prix: '', resume: 'Le socle, les entretiens et contrats, la communication et les outils métier.' },
     { nom: 'Option Premium', prix: '', resume: 'L’option Pro, l’assistant IA, la visibilité locale et le DPE.' },
-    { nom: 'Sur mesure', prix: 'Dès 500 € HT de mise en place, selon la complexité, puis abonnement mensuel', resume: 'Un module développé pour votre entreprise.' },
+    { nom: 'Sur mesure', complement: true, prix: 'Dès 500 € HT de mise en place, selon la complexité, puis abonnement mensuel', resume: 'Un module développé pour votre entreprise.' },
   ],
   lignes: [
-    ['Clients, équipements, historique et carte de zone', [1, 1, 1, 0]],
-    ['Planning partagé, vue mobile du technicien, Google Agenda', [1, 1, 1, 0]],
-    ['Demandes, devis, relances, chantiers et réceptions', [1, 1, 1, 0]],
-    ['<a href="/modules/entretiens-contrats">Entretiens et contrats</a> : tournées, certificats et SAV', [0, 1, 1, 0]],
-    ['<a href="/modules/communication">Communication</a> automatique (confirmations, rappels, campagnes)', [0, 1, 1, 0]],
-    ['Outils métier (<a href="/modules/solaire">Solaire</a>, <a href="/modules/thermique">Thermique</a> EN 12831, <a href="/modules/climatisation">Climatisation</a>, <a href="/modules/fumisterie">Fumisterie</a>)', [0, 1, 1, 0]],
-    ['Mensualisation des contrats (en cours de développement)', [0, 1, 1, 0]],
-    ['Assistant IA (questions sur vos données, notices, tarifs PDF)', [0, 0, 1, 0]],
-    ['<a href="/modules/visibilite-locale">Visibilité locale</a> Google et <a href="/modules/dpe">DPE</a> avant la visite', [0, 0, 1, 0]],
-    ['Module développé pour votre entreprise', [0, 0, 0, 1]],
+    ['Clients, équipements, historique et carte de zone', [1, 1, 1]],
+    ['Planning partagé, vue mobile du technicien, Google Agenda', [1, 1, 1]],
+    ['Demandes, devis, relances, chantiers et réceptions', [1, 1, 1]],
+    ['<a href="/modules/entretiens-contrats">Entretiens et contrats</a> : tournées, certificats et SAV', [0, 1, 1]],
+    ['<a href="/modules/communication">Communication</a> automatique (confirmations, rappels, campagnes)', [0, 1, 1]],
+    ['Outils métier (<a href="/modules/solaire">Solaire</a>, <a href="/modules/thermique">Thermique</a> EN 12831, <a href="/modules/climatisation">Climatisation</a>, <a href="/modules/fumisterie">Fumisterie</a>)', [0, 1, 1]],
+    ['Assistant IA (questions sur vos données, notices, tarifs PDF)', [0, 0, 1]],
+    ['<a href="/modules/visibilite-locale">Visibilité locale</a> Google et <a href="/modules/dpe">DPE</a> avant la visite', [0, 0, 1]],
   ],
 }

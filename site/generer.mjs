@@ -106,7 +106,7 @@ const entete = () => `<a class="evitement" href="#contenu">Aller au contenu</a>
             <summary aria-label="Ouvrir le menu"><span></span></summary>
             <nav class="panneau" aria-label="Menu">
               <a href="/#gestion"><b>La gestion</b></a>
-              <a href="/#ia"><b>IA</b></a>
+              <a href="/#ia"><b>Assistant IA</b></a>
               <a href="/#connecteurs"><b>Connecteurs</b></a>
               <a href="/#demarrer"><b>Mise en place</b></a>
               <a href="/tarifs"><b>Tarifs</b></a>
@@ -128,14 +128,14 @@ const pied = () => `<footer class="pied">
         <div class="pied-colonnes">
           <div>
             <a class="marque" href="/" translate="no" aria-label="Arpet">Arpet.${plomb('marque-plomb')}</a>
-            <p>Le logiciel de gestion des artisans du bâtiment.</p>
+            <p>Le logiciel de gestion des installateurs chauffage, climatisation, poêles et photovoltaïque.</p>
             <p>Édité par Confer SAS, Toulouse.</p>
             ${cstbLab()}
           </div>
           <nav aria-label="Produit">
             <h2>Produit</h2>
             <a href="/#gestion">La gestion</a>
-            <a href="/#ia">Intelligence artificielle</a>
+            <a href="/#ia">Assistant IA</a>
             <a href="/#connecteurs">Connecteurs</a>
             <a href="/#demarrer">Mise en place</a>
             <a href="/tarifs">Tarifs</a>
@@ -177,7 +177,7 @@ function page({ chemin, titre, description, corps, ld = null, profondeur = 0 }) 
     <meta property="og:image" content="${SITE}/partage.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Arpet, le logiciel de gestion des artisans du bâtiment : écran du planning" />
+    <meta property="og:image:alt" content="Arpet, le logiciel des installateurs : écran du planning" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="/site/site.css" />
     ${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ''}
@@ -214,13 +214,15 @@ const ecran = (nom, largeur, hauteur, alt, premier = false) =>
           </figure>`
 
 // Vidéo de démonstration d'un module (fichiers dans public/videos). Rien n'est chargé avant le clic.
-const video = (nom, titre) =>
-  `<figure class="ecran video">
+const video = (nom, titre) => {
+  const secondes = VIDEOS.find((v) => v.nom === nom).duree.match(/^PT(\d+)S$/)[1]
+  return `<figure class="ecran video">
             <video controls preload="none" playsinline width="1280" height="720" poster="/videos/${nom}.jpg" aria-label="Vidéo de démonstration : ${titre}">
               <source src="/videos/${nom}.mp4" type="video/mp4" />
             </video>
-            <button type="button" class="lire" data-lire>Voir la démonstration</button>
+            <button type="button" class="lire" data-lire>Voir la démonstration (${secondes}&nbsp;s)</button>
           </figure>`
+}
 
 // Lien vers la page d'un module, par son slug, avec le nom du module pour texte.
 const versModule = (slug) => {
@@ -290,7 +292,7 @@ const accueil = () =>
           operatingSystem: 'Web',
           inLanguage: 'fr-FR',
           description: descriptionSite,
-          audience: { '@type': 'BusinessAudience', audienceType: 'Artisans et entreprises du bâtiment' },
+          audience: { '@type': 'BusinessAudience', audienceType: 'Installateurs chauffage, climatisation, poêles et photovoltaïque' },
           publisher: { '@id': `${SITE}/#editeur` },
         },
         {
@@ -379,7 +381,7 @@ const accueil = () =>
           ${bloc(
             'Les chantiers',
             'La pose est planifiée alors que le matériel n’est pas arrivé.',
-            'Dès qu’un devis est accepté, vous planifiez l’intervention, tout en gardant un œil sur l’approvisionnement. La pose reste provisoire tant que le matériel n’est pas reçu. Le client signe le procès-verbal de réception en ligne.',
+            'Dès qu’un devis est accepté, vous planifiez l’intervention, tout en gardant un œil sur l’approvisionnement. La pose reste provisoire tant que le matériel n’est pas reçu. Le client signe en ligne le procès-verbal de réception, puis la levée des réserves s’il y en a. Vous lui demandez ensuite un avis Google par SMS, depuis la fiche du chantier.',
             video('chantiers', 'les chantiers'),
           )}
 
@@ -415,7 +417,7 @@ const accueil = () =>
           <p class="promesse-ia">Il cherche les réponses, vous prenez les décisions.</p>
           <p class="intro">
             L’assistant cherche dans vos clients, vos devis, les notices et les normes. Vous l’utilisez dans <span translate="no">Arpet</span>, sans ouvrir un autre logiciel.
-            L’option s’ajoute à votre abonnement, et <span translate="no">Arpet</span> fonctionne aussi sans elle.
+            Il est compris dans l’<a href="/tarifs">option Premium</a>, et <span translate="no">Arpet</span> fonctionne aussi sans lui.
           </p>
           <div class="sources-ia">
             <p>Appuyé sur des sources fiables et citées</p>
@@ -510,22 +512,21 @@ const accueil = () =>
     </main>`,
   })
 
+// Fil d'Ariane déclaré aux moteurs : l'accueil, puis chaque [nom, chemin].
+const filAriane = (...etapes) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [['Arpet', '/'], ...etapes].map(([name, chemin], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${SITE}${chemin}` })),
+})
+
 // ---------- Page d'un module ----------
 
 const pageModule = (m) => {
   return page({
     chemin: `/modules/${m.slug}`,
-    titre: `${m.titre} | Arpet`,
-    description: m.chapeau,
-    ld: {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Arpet', item: `${SITE}/` },
-        { '@type': 'ListItem', position: 2, name: 'Modules', item: `${SITE}/#modules` },
-        { '@type': 'ListItem', position: 3, name: m.nom, item: `${SITE}/modules/${m.slug}` },
-      ],
-    },
+    titre: `${m.titreSeo || m.titre} | Arpet`,
+    description: m.descriptionSeo || m.chapeau,
+    ld: filAriane(['Modules', '/#modules'], [m.nom, `/modules/${m.slug}`]),
     corps: `<main id="contenu">
       <section class="hero hero-module">
         <div class="cadre">
@@ -594,6 +595,7 @@ const pageDemo = () =>
     chemin: '/demo',
     titre: 'Réserver une démonstration d’Arpet',
     description: 'Une démonstration d’Arpet de 20 minutes, en visio, sur un cas réel de votre entreprise : une fiche client, une tournée d’entretien ou un chiffrage.',
+    ld: filAriane(['Démonstration', '/demo']),
     corps: `<main id="contenu">
       <section class="hero hero-module">
         <div class="cadre deux">
@@ -677,11 +679,15 @@ const pageDemo = () =>
 
 // ---------- Page des tarifs ----------
 
+const COCHE = '<svg class="coche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg><span class="sr-only">Inclus</span>'
+const SUR_MESURE = OFFRE.formules.find((f) => f.complement)
+
 const pageTarifs = () =>
   page({
     chemin: '/tarifs',
     titre: 'Tarifs d’Arpet : socle, options Pro et Premium, sur mesure',
     description: 'Ce que contient chaque formule d’Arpet : le socle de gestion, les options Pro et Premium, et les modules sur mesure à partir de 500 € HT de mise en place.',
+    ld: filAriane(['Tarifs', '/tarifs']),
     corps: `<main id="contenu">
       <section class="hero hero-module">
         <div class="cadre">
@@ -698,15 +704,20 @@ const pageTarifs = () =>
               <thead>
                 <tr>
                   <th scope="col">Capacités</th>
-                  ${OFFRE.formules.map((f) => `<th scope="col">${f.nom}<span class="prix">${f.prix || 'Tarif sur démonstration'}</span></th>`).join('\n                  ')}
+                  ${OFFRE.formules.filter((f) => !f.complement).map((f) => `<th scope="col">${f.nom}<span class="prix${f.prix ? '' : ' prix-attente'}">${f.prix || 'Tarif sur démonstration'}</span></th>`).join('\n                  ')}
                 </tr>
               </thead>
               <tbody>
-                ${OFFRE.lignes.map(([l, c]) => `<tr>\n                  <th scope="row">${l}</th>\n                  ${c.map((x) => (x ? '<td><span aria-hidden="true">X</span><span class="sr-only">Inclus</span></td>' : '<td><span aria-hidden="true">—</span><span class="sr-only">Non inclus</span></td>')).join('\n                  ')}\n                </tr>`).join('\n                ')}
+                ${OFFRE.lignes.map(([l, c]) => `<tr>\n                  <th scope="row">${l}</th>\n                  ${c.map((x) => (x ? `<td>${COCHE}</td>` : '<td><span aria-hidden="true">—</span><span class="sr-only">Non inclus</span></td>')).join('\n                  ')}\n                </tr>`).join('\n                ')}
               </tbody>
             </table>
           </div>
-          <p class="note-ecran">X : inclus. — : non inclus.</p>
+          <p class="note-ecran">En préparation : le paiement des contrats d’entretien en plusieurs fois.</p>
+          <div class="sur-mesure">
+            <h2>${SUR_MESURE.nom}, en complément du socle</h2>
+            <p>${SUR_MESURE.resume}</p>
+            <p class="prix">${SUR_MESURE.prix}</p>
+          </div>
         </div>
       </section>
 
