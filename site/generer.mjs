@@ -166,7 +166,11 @@ function page({ chemin, titre, description, corps, ld = null, profondeur = 0 }) 
     <title>${titre}</title>
     <meta name="description" content="${description}" />
     <link rel="canonical" href="${url}" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#F7F5F1" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="${url}" />
@@ -277,7 +281,7 @@ const accueil = () =>
           description: v.texte,
           thumbnailUrl: `${SITE}/videos/${v.nom}.jpg`,
           contentUrl: `${SITE}/videos/${v.nom}.mp4`,
-          uploadDate: '2026-12-21',
+          uploadDate: '2026-12-21T00:00:00+01:00',
           duration: v.duree,
           inLanguage: 'fr-FR',
           publisher: { '@id': `${SITE}/#editeur` },
